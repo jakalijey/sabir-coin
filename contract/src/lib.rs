@@ -7,8 +7,9 @@
 //! The Exit: burn SABIR for a share of the vault. Breaking a soul returns the deposit minus a tax
 //! that shrinks with age and never reaches zero, so whoever leaves first pays whoever leaves last.
 //!
-//! All parameters are set at launch. There is no owner. The creator's only power over the contract
-//! is moving the address soul pictures are served from.
+//! All parameters are set at launch. There is no owner. The creator receives a fixed service fee
+//! on every entry and every exit and a cut of soul sales; its only power over the contract is
+//! moving the address soul pictures are served from.
 use near_contract_standards::fungible_token::core::FungibleTokenCore;
 use near_contract_standards::fungible_token::events::{FtBurn, FtMint, FtTransfer};
 use near_contract_standards::fungible_token::metadata::{
@@ -80,7 +81,7 @@ pub struct Params {
     pub gate_secs: u64,
     /// Toll at the moment of entry. It falls linearly to zero over `gate_secs`.
     pub toll_start: U128,
-    /// Paid on entry. All of it except the storage stays inside the walker's soul.
+    /// Paid on entry. All of it except the storage and the service fee stays inside the walker's soul.
     pub entry_fee: U128,
     /// SABIR one living soul earns per day. The same for every soul.
     pub daily_sabir: U128,
@@ -98,8 +99,11 @@ pub struct Params {
     pub sale_vault_bps: u16,
     /// Cut of every soul sale that goes to `creator`, in basis points.
     pub sale_creator_bps: u16,
-    /// Receives `sale_creator_bps` of every sale. Its only other power is `set_media_base`.
+    /// Receives `sale_creator_bps` of every sale and the service fee. Its only other power is `set_media_base`.
     pub creator: AccountId,
+    /// NEAR taken for `creator` on every entry and on every exit: breaking a soul or leaving
+    /// through the vault. Fixed at launch; zero turns it off.
+    pub service_fee: U128,
     /// Soul pictures are served from `<media_base><token_id>.svg`.
     pub media_base: String,
 }
@@ -159,6 +163,8 @@ pub struct State {
     pub souls_listed: u32,
     pub sales: u32,
     pub sale_volume: U128,
+    /// NEAR paid to the creator as the service fee.
+    pub service_fees: U128,
 }
 
 /// Who gave up, when and why. Written by the chain, readable by anyone.
@@ -227,6 +233,7 @@ pub struct Sabir {
     sales: u32,
     sale_volume: u128,
     book: ExitBook,
+    service_fees: u128,
 }
 
 #[near]
@@ -240,6 +247,11 @@ impl Sabir {
         require!((params.max_tax_bps as u128) < BPS, "max_tax_bps must be below 100%");
         require!(params.min_tax_bps <= params.max_tax_bps, "min tax above max tax");
         require!(params.entry_fee.0 > ENTRY_STORAGE, "entry_fee must cover storage");
+        require!(params.service_fee.0 <= params.entry_fee.0 / 10, "service_fee is too large");
+        require!(
+            params.entry_fee.0 > ENTRY_STORAGE + params.service_fee.0,
+            "entry_fee must cover storage and the service fee"
+        );
         require!(params.seed.0 > 0, "seed must be positive");
         require!(
             params.sale_vault_bps as u128 + params.sale_creator_bps as u128 <= BPS / 4,
@@ -286,6 +298,7 @@ impl Sabir {
             sales: 0,
             sale_volume: 0,
             book: ExitBook::default(),
+            service_fees: 0,
         };
         this.holders.insert(me.clone(), Holder { balance: seed, clock: now });
         FtMint { owner_id: &me, amount: U128(seed), memo: Some("seed") }.emit();
@@ -294,7 +307,8 @@ impl Sabir {
 
     // ---------- The Gate ----------
 
-    /// Step onto the bridge and start the wait. The fee stays the walker's.
+    /// Step onto the bridge and start the wait. The fee stays the walker's, except the storage
+    /// and the service fee.
     #[payable]
     pub fn enter_gate(&mut self) {
         let who = env::predecessor_account_id();
@@ -303,7 +317,9 @@ impl Sabir {
         let fee = self.params.entry_fee.0;
         let attached = env::attached_deposit().as_yoctonear();
         require!(attached >= fee, "attach the entry fee");
-        let deposit = fee - ENTRY_STORAGE;
+        let service = self.params.service_fee.0;
+        let deposit = fee - ENTRY_STORAGE - service;
+        self.take_service(service);
         self.waiting += deposit;
         self.entrants += 1;
         self.tickets.insert(
@@ -408,11 +424,14 @@ impl Sabir {
         self.burned += amount;
         self.vault -= payout;
         self.exits += 1;
-        self.push_log("leave", &who, amount, payout, tax_bps as u64);
+        let service = self.service_on(payout);
+        let paid = payout - service;
+        self.take_service(service);
+        self.push_log("leave", &who, amount, paid, tax_bps as u64);
         FtBurn { owner_id: &who, amount: U128(amount), memo: Some("left through the vault") }.emit();
         Promise::new(who)
-            .transfer(NearToken::from_yoctonear(payout))
-            .then(Self::ext(env::current_account_id()).with_static_gas(GAS_ON_PAYOUT).on_payout(U128(payout)))
+            .transfer(NearToken::from_yoctonear(paid))
+            .then(Self::ext(env::current_account_id()).with_static_gas(GAS_ON_PAYOUT).on_payout(U128(paid)))
     }
 
     /// A failed payout goes back to the vault.
@@ -451,6 +470,7 @@ impl Sabir {
             souls_listed: self.listings.len(),
             sales: self.sales,
             sale_volume: U128(self.sale_volume),
+            service_fees: U128(self.service_fees),
         }
     }
 
@@ -475,7 +495,10 @@ impl Sabir {
             held_secs: held,
             rank: self.rank_after(held).to_string(),
             tax_bps: tax,
-            exit_value: U128(self.exit_value(balance, tax)),
+            exit_value: U128({
+                let gross = self.exit_value(balance, tax);
+                gross - self.service_on(gross)
+            }),
             ticket,
             toll_now: U128(toll_now),
         }
@@ -586,6 +609,21 @@ impl Sabir {
         }
         let weighted = U256::from(old_balance) * U256::from(old_clock) + U256::from(added) * U256::from(added_clock);
         (weighted / U256::from(total)).as_u64()
+    }
+
+    /// The service fee on an exit of `amount`. Taken only when the exit is worth more than twice
+    /// the fee, so that a small exit is never eaten by it.
+    fn service_on(&self, amount: u128) -> u128 {
+        let fee = self.params.service_fee.0;
+        if fee > 0 && amount > 2 * fee { fee } else { 0 }
+    }
+
+    /// Sends the service fee to the creator. A failed payment goes to the vault, like any other.
+    fn take_service(&mut self, amount: u128) {
+        if amount > 0 {
+            self.service_fees += amount;
+            Self::pay(self.params.creator.clone(), amount);
+        }
     }
 
     fn push_log(&mut self, kind: &str, who: &AccountId, tokens: u128, near: u128, detail: u64) {
@@ -812,3 +850,5 @@ mod tests;
 mod tests_coin;
 #[cfg(test)]
 mod tests_souls;
+#[cfg(test)]
+mod tests_fee;

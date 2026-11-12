@@ -1057,13 +1057,20 @@ struct World {
     passed: HashSet<String>,
     alive: u128,
     soul_secs: u128,
+    /// NEAR a walker on the bridge has inside: the entry fee minus storage and the service fee.
+    stake: u128,
 }
 
 impl World {
     fn new(crowd: usize, bridge_days: u64) -> Self {
+        Self::with_fee(crowd, bridge_days, 0)
+    }
+
+    fn with_fee(crowd: usize, bridge_days: u64, fee: u128) -> Self {
         ctx("deployer.testnet", START, 0);
         let mut p = params();
         p.bridge_secs = bridge_days * DAY;
+        p.service_fee = U128(fee);
         let c = Sabir::new(p);
         let mut names: Vec<String> = (0..crowd)
             .map(|i| if i % 5 == 0 { format!("{:064x}", i) } else { format!("p{i}.testnet") })
@@ -1080,6 +1087,7 @@ impl World {
             passed: HashSet::new(),
             alive: 0,
             soul_secs: 0,
+            stake: STAKE - fee,
         };
         w.ensure_registered(MARKET);
         w
@@ -1377,7 +1385,7 @@ impl World {
         let deposits: u128 = souls.iter().map(|v| v.deposit.0).sum();
         assert_eq!(deposits, s.deposits.0, "step {step}: deposits");
         let on_the_bridge = (self.entered.len() - self.passed.len()) as u128;
-        assert_eq!(on_the_bridge * STAKE, s.waiting.0, "step {step}: waiting");
+        assert_eq!(on_the_bridge * self.stake, s.waiting.0, "step {step}: waiting");
 
         assert_eq!(souls.len() as u128, self.c.nft_total_supply().0, "step {step}: live souls");
         assert_eq!(souls.len() as u128, self.alive, "step {step}: counted from outside");
@@ -1434,6 +1442,32 @@ fn a_random_crowd_never_breaks_the_books() {
                     "seed {seed}: minted {} sold {} broken {} exits {} vault {}",
                     s.souls_minted, s.sales, s.souls_broken, s.exits, s.vault.0
                 )
+            })
+        })
+        .collect();
+    for run in runs {
+        println!("{}", run.join().unwrap());
+    }
+}
+
+#[test]
+fn a_random_crowd_with_a_service_fee_never_breaks_the_books() {
+    let runs: Vec<_> = [7u64, 0xFEE, 424_242]
+        .into_iter()
+        .map(|seed| {
+            std::thread::spawn(move || {
+                let mut w = World::with_fee(34, 150, 5_830_000_000_000_000_000_000);
+                let mut r = Rng(seed);
+                for step in 0..1_500 {
+                    w.step(&mut r);
+                    w.reload();
+                    w.check(step);
+                }
+                let s = w.c.get_state();
+                assert!(s.service_fees.0 > 0, "seed {seed} never paid the fee");
+                assert!(s.souls_broken > 0, "seed {seed} never broke");
+                assert!(s.exits > 0, "seed {seed} never left");
+                format!("seed {seed}: fees {} broken {} exits {} vault {}", s.service_fees.0, s.souls_broken, s.exits, s.vault.0)
             })
         })
         .collect();

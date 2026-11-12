@@ -39,6 +39,7 @@ pub(crate) fn params() -> Params {
         sale_vault_bps: 200,
         sale_creator_bps: 100,
         creator: acc("creator.testnet"),
+        service_fee: U128(0),
         media_base: "https://souls.example/".to_string(),
     }
 }

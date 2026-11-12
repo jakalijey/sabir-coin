@@ -97,6 +97,8 @@ pub struct Broken {
     pub tax: U128,
     /// SABIR paid out with it.
     pub sabir: U128,
+    /// NEAR paid to the creator as the service fee.
+    pub service: U128,
 }
 
 #[near]
@@ -191,10 +193,12 @@ impl Sabir {
         let now = Self::now();
         let tax_bps = self.tax_after(now.saturating_sub(soul.clock));
         let tax = mul_div(soul.deposit, tax_bps as u128, BPS);
-        let refund = soul.deposit - tax;
+        let service = self.service_on(soul.deposit - tax);
+        let refund = soul.deposit - tax - service;
         self.deposits -= soul.deposit;
         self.vault += tax;
         self.taxes_paid += tax;
+        self.take_service(service);
 
         let reason = reason.filter(|r| (*r as usize) < self.book.broken_by_reason.len()).unwrap_or(0);
         let lived = now.saturating_sub(soul.born);
@@ -227,11 +231,12 @@ impl Sabir {
                     "reason": reason,
                     "tax": U128(tax),
                     "refund": U128(refund),
+                    "service": U128(service),
                 }],
             })
         ));
         Self::pay(who, refund);
-        Broken { refund: U128(refund), tax: U128(tax), sabir: U128(sabir) }
+        Broken { refund: U128(refund), tax: U128(tax), sabir: U128(sabir), service: U128(service) }
     }
 
     pub fn get_soul(&self, token_id: TokenId) -> Option<SoulView> {
@@ -323,7 +328,7 @@ impl Sabir {
     }
 
     /// A payout that fails goes back to the vault.
-    fn pay(to: AccountId, amount: u128) {
+    pub(crate) fn pay(to: AccountId, amount: u128) {
         if amount > 0 {
             Promise::new(to)
                 .transfer(NearToken::from_yoctonear(amount))
@@ -335,7 +340,8 @@ impl Sabir {
     /// NEAR the owner would get back by breaking the soul now.
     fn break_value(&self, soul: &Soul) -> u128 {
         let tax = self.tax_after(Self::now().saturating_sub(soul.clock));
-        soul.deposit - mul_div(soul.deposit, tax as u128, BPS)
+        let back = soul.deposit - mul_div(soul.deposit, tax as u128, BPS);
+        back - self.service_on(back)
     }
 
     fn owner_of(&self, token_id: &TokenId) -> AccountId {
