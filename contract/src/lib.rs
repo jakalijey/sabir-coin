@@ -29,6 +29,7 @@ use near_sdk::{
 
 mod souls;
 use souls::{Listing, Soul, MAX_SKETCH};
+mod web4;
 
 uint::construct_uint! {
     pub struct U256(4);
@@ -50,7 +51,7 @@ const GAS_KEPT: Gas = Gas::from_tgas(40);
 const GAS_MIN_RECEIVER: Gas = Gas::from_tgas(10);
 const GAS_RESOLVE: Gas = Gas::from_tgas(10);
 const GAS_ON_PAYOUT: Gas = Gas::from_tgas(5);
-const ICON: &str = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1712'/%3E%3Cpath d='M20 14h24l-9 18 9 18H20l9-18z' fill='%23D4A24A'/%3E%3C/svg%3E";
+const ICON: &str = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%237C3AED'/%3E%3Cpath d='M32 15.25A7.5 7.5 0 0 0 32 30.25' fill='none' stroke='%23FFFFFF' stroke-width='3.75'/%3E%3Cpath d='M32 32A9.375 9.375 0 0 1 32 50.75Z' fill='%23FFFFFF'/%3E%3C/svg%3E";
 
 fn mul_div(a: u128, b: u128, c: u128) -> u128 {
     if c == 0 {
@@ -852,3 +853,5 @@ mod tests_coin;
 mod tests_souls;
 #[cfg(test)]
 mod tests_fee;
+#[cfg(test)]
+mod tests_web4;
