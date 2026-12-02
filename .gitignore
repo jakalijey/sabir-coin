@@ -5,3 +5,7 @@ node_modules/
 *.pem
 *.key
 near-credentials/
+secrets/
+private/
+*-private*
+ADMIN_*

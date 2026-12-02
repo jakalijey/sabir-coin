@@ -10,7 +10,7 @@ The bridge runs on NEAR mainnet, in the contract [`sabircoin.near`](https://near
 
 - Front page: https://sabir.heylogram.com
 - App: https://dapp.sabir.heylogram.com (any NEAR wallet that works with NEAR Connect)
-- Straight from the chain: https://sabircoin.near.page, or `sabircoin.near` in a web4 browser
+- Through the contract's own name: https://sabircoin.near.page, or `sabircoin.near` in a web4 browser (the contract points them at the site)
 
 ## The name
 
@@ -49,9 +49,9 @@ Most memecoins pay whoever arrives first. Holding is a promise that nothing enfo
 - `leave` counts every SABIR earned so far, collected or not, so collecting early cannot take a larger share.
 - A soul changes hands only through `buy_soul`, which registers the buyer, so its earnings can always be paid. Listing and selling cannot strand a soul or its deposit.
 - Events follow NEP-297. `get_log` returns the latest 64 entries.
-- `web4_get` points every path at the site, so the contract serves its own front page. It reads no state and moves no money.
+- `web4_get` points every path at the site, so the contract's own name opens the front page. It reads no state and moves no money.
 
-What it does not guarantee: the account `sabircoin.near` keeps a full access key, held by Heylogram, so the code can be upgraded. Nothing inside the contract can move a deposit, but a new version of the code could. Watch the account's code hash on any explorer.
+What it does not guarantee: the account `sabircoin.near` keeps a full access key, held by Heylogram, so the code can be upgraded. The current code gives no one a way to take someone else's deposit, but a new version of the code could. Watch the account's code hash on any explorer.
 
 ## Parameters
 
@@ -86,7 +86,7 @@ Every soul has a page: `https://dapp.sabir.heylogram.com/?ruh=<number>`. The pic
 
 ## Simulation
 
-`node sim/simulate.mjs` runs the contract's formulas for one year: 1,000 people arrive over 30 days and leave on random days, except where noted. The figures are the average NEAR each person gets back for the 1 NEAR they put in, breaking the soul and burning all it earned. The full table is in `sim/results.json`. The simulation predates the service fee, which takes 0.00583 NEAR on entry and again on exit, so each figure is about 0.012 NEAR lower on the live contract.
+`node sim/simulate.mjs` runs the contract's formulas for one year: 1,000 people arrive over 30 days and leave on random days, except where noted. The figures are the average NEAR each person gets back for the 1 NEAR they put in, breaking the soul and burning all it earned. The full table is in `sim/results.json`. The simulation predates the service fee, which takes 0.00583 NEAR on entry and again on exit, so on the live contract every figure is a little lower.
 
 | Scenario | Gave up inside 40 days | Back: gave up early | Back: first quarter to leave | Back: last quarter to leave | Back: last 1% |
 | --- | --- | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ The behaviour of the crowd is an assumption in the script, not a measurement. Me
 
 ## Limits
 
-- **Winners and losers.** If nobody gives up early, the only money moving is the 5% each person pays on the way out. Whoever leaves first gets back less than they put in. This is a game, not a yield product.
+- **Winners and losers.** If nobody gives up early, the only money moving between players is the 5% each person pays on the way out. Whoever leaves first gets back less than they put in. This is a game, not a yield product.
 - **Many accounts.** One person can open many accounts. Each costs a full deposit, 0.016 NEAR of storage and the service fee, so it earns exactly what the same money would earn spread across other people.
 - **Patience is time.** A wallet with lost keys looks like a saint, and its deposit stays inside its soul.
 - **No DEX pool in v1.** A pool would pay the tax on every trade, so the vault is the exit.
@@ -117,7 +117,7 @@ The behaviour of the crowd is an assumption in the script, not a measurement. Me
 
 - Contract: `cd contract && cargo test --lib`. There are 155 unit tests. One of them runs a random crowd for 9,000 steps with the contract reloaded from storage at every step, counting NEAR, tokens and seconds from the outside. Build the wasm with `cargo near build non-reproducible-wasm`.
 - Page: `web/` is static and has no build step. `web/vendor/src` rebuilds the wallet bundle.
-- Soul service: `cd media && npm ci`, then `CONTRACT=sabircoin.near RPC=https://rpc.mainnet.fastnear.com RECORDS=./records node server.mjs`.
+- Soul service: `cd media && npm ci`, make a folder for the records, then `CONTRACT=sabircoin.near RPC=https://rpc.mainnet.fastnear.com RECORDS=./records node server.mjs`.
 
 ## Built with
 
