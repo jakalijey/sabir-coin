@@ -1,0 +1,8 @@
+{
+  "name": "sabir-souls",
+  "private": true,
+  "description": "Pictures, link cards and walk records for the souls of the SABIR bridge",
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
