@@ -25,6 +25,7 @@ pub(crate) fn ctx(who: &str, secs: u64, deposit: u128) {
     testing_env!(b.build());
 }
 
+/// The rules of `sabircoin.near` since `migrate_v2`, without the service fee, which has its own tests.
 pub(crate) fn params() -> Params {
     Params {
         gate_secs: 300,
@@ -33,7 +34,7 @@ pub(crate) fn params() -> Params {
         daily_sabir: U128(TOKEN),
         bridge_secs: 1001 * D,
         max_tax_bps: 5000,
-        min_tax_bps: 500,
+        min_tax_bps: 0,
         full_patience_secs: 40 * D,
         seed: U128(SEED),
         sale_vault_bps: 200,
@@ -47,6 +48,17 @@ pub(crate) fn params() -> Params {
 pub(crate) fn fresh() -> Sabir {
     ctx("deployer.testnet", START, 0);
     Sabir::new(params())
+}
+
+/// The launch rules, with the 5% floor that `migrate_v2` removed. Tests of the tax machinery use
+/// them, so that coins and souls of any age still pay something.
+pub(crate) fn params_with_floor() -> Params {
+    Params { min_tax_bps: 500, ..params() }
+}
+
+pub(crate) fn fresh_with_floor() -> Sabir {
+    ctx("deployer.testnet", START, 0);
+    Sabir::new(params_with_floor())
 }
 
 pub(crate) fn enter(c: &mut Sabir, who: &str, at: u64) {
@@ -353,8 +365,21 @@ fn time_after_the_close_does_not_inflate_the_total() {
 // ---------- The vault and the exit ----------
 
 #[test]
-fn tax_shrinks_with_age_and_never_reaches_zero() {
+fn tax_shrinks_with_age_and_is_gone_at_forty_days() {
     let mut c = fresh();
+    let id = join(&mut c, "a.testnet", START);
+    collect(&mut c, "a.testnet", START + D, &id);
+    for (day, bps) in [(0u64, 5000u16), (20, 2500), (39, 125), (40, 0), (41, 0), (1000, 0)] {
+        ctx("a.testnet", START + day * D, 0);
+        assert_eq!(c.get_holder(acc("a.testnet")).tax_bps, bps, "day {day}");
+    }
+    assert_eq!(c.tax_after(40 * D - 1), 1);
+    assert_eq!(c.tax_after(u64::MAX), 0);
+}
+
+#[test]
+fn a_floor_keeps_the_tax_above_zero() {
+    let mut c = fresh_with_floor();
     let id = join(&mut c, "a.testnet", START);
     collect(&mut c, "a.testnet", START + D, &id);
     for (day, bps) in [(0u64, 5000u16), (20, 2750), (40, 500), (41, 500), (1000, 500)] {
@@ -374,7 +399,7 @@ fn collecting_first_takes_no_larger_share() {
     ctx("a.testnet", t, 0);
     let v = c.get_holder(acc("a.testnet"));
     let age_days = (t - START) as u128;
-    let bps = 5000 - 4500 * age_days / (40 * D) as u128;
+    let bps = 5000 - 5000 * age_days / (40 * D) as u128;
     let gross = 10 * NEAR / 6; // 10 of the 60 SABIR that exist: seed 40, a 10, b 10
     assert_eq!(v.exit_value.0, gross - wide(gross, bps, 10_000));
 }
@@ -389,8 +414,8 @@ fn leaving_pays_out_and_burns() {
     ctx("a.testnet", t, 1);
     let _ = c.leave(U128(40 * TOKEN));
     let s = c.get_state();
-    // Half the SABIR is the seed. Half the vault, minus 5%, goes out.
-    assert_eq!(s.vault.0, 8 * NEAR - 4 * NEAR * 95 / 100);
+    // Half the SABIR is the seed. Half the vault goes out, untaxed at forty days.
+    assert_eq!(s.vault.0, 4 * NEAR);
     assert_eq!(s.total_supply.0, SEED);
     assert_eq!(s.burned.0, 40 * TOKEN);
     assert_eq!(s.exits, 1);
@@ -478,13 +503,13 @@ fn a_gift_goes_to_those_who_waited() {
     ctx("fan.testnet", t, 8 * NEAR);
     c.feed_vault();
     ctx("a.testnet", t, 0);
-    // 40 of the 80 SABIR are the seed: half the gift, minus the 5% floor.
+    // 40 of the 80 SABIR are the seed: half the gift, untaxed at forty days.
     assert_eq!(got, 40 * TOKEN);
-    assert_eq!(c.get_holder(acc("a.testnet")).exit_value.0, 4 * NEAR * 95 / 100);
+    assert_eq!(c.get_holder(acc("a.testnet")).exit_value.0, 4 * NEAR);
 }
 
 #[test]
-fn a_fast_copy_runs_the_same_rules_on_a_shorter_clock() {
+fn a_shorter_clock_runs_the_same_rules() {
     ctx("deployer.testnet", START, 0);
     let mut p = params();
     p.daily_sabir = U128(1440 * TOKEN);
@@ -494,7 +519,7 @@ fn a_fast_copy_runs_the_same_rules_on_a_shorter_clock() {
     ctx("a.testnet", START + 300 + 60, 0);
     assert_eq!(c.get_soul(id.clone()).unwrap().earned.0, TOKEN, "one minute, one SABIR");
     ctx("a.testnet", START + 2400, 0);
-    assert_eq!(c.get_soul(id).unwrap().tax_bps, 500, "forty minutes bring the floor");
+    assert_eq!(c.get_soul(id).unwrap().tax_bps, 0, "forty minutes bring the tax to zero");
 }
 
 // ---------- The coin ----------
@@ -510,7 +535,7 @@ fn transfer_burns_tax_and_blends_the_clock() {
     let supply = c.get_state().total_supply.0;
     ctx("a.testnet", t, 1);
     c.ft_transfer(acc("b.testnet"), U128(a_bal), None);
-    let tax = wide(a_bal, 2750, 10_000);
+    let tax = wide(a_bal, 2500, 10_000);
     assert_eq!(c.ft_balance_of(acc("a.testnet")).0, 0);
     assert_eq!(c.ft_balance_of(acc("b.testnet")).0, b_bal + a_bal - tax);
     assert_eq!(c.get_state().total_supply.0, supply - tax);
@@ -530,9 +555,10 @@ fn second_wallet_trick_costs_more() {
     ctx("a.testnet", t, 1);
     c.ft_transfer(acc("a2.testnet"), U128(g), None);
     ctx("a2.testnet", t, 0);
+    // At forty days the move itself is free, but the coins arrive new: leaving costs half again.
     let v = c.get_holder(acc("a2.testnet"));
     assert_eq!(v.tax_bps, 5000);
-    assert_eq!(v.balance.0, g - wide(g, 500, 10_000));
+    assert_eq!(v.balance.0, g);
 }
 
 #[test]

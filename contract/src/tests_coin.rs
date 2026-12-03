@@ -1,6 +1,10 @@
 //! The coin when it travels through other contracts, and the records behind it.
+//!
+//! The tests of the tax on the way run under the launch floor of 5%, so that every path of the tax
+//! shows. Without the floor the same paths run for coins younger than forty days, and
+//! `old_coins_travel_free_and_come_back_whole` checks the case where nothing is taxed.
 use super::*;
-use crate::tests::{acc, collect, ctx, fresh, join, D, NEAR, START, TOKEN};
+use crate::tests::{acc, collect, ctx, fresh, fresh_with_floor, join, params, D, NEAR, START, TOKEN};
 use near_sdk::mock::MockAction;
 use near_sdk::test_utils::{get_created_receipts, get_logs, VMContextBuilder};
 use near_sdk::{test_vm_config, testing_env, PromiseResult, RuntimeFeesConfig};
@@ -9,9 +13,10 @@ const ME: &str = "sabir.testnet";
 const A: &str = "a.testnet";
 const M: &str = "market.testnet";
 
-/// A holds 50 SABIR old enough for the floor tax of 5%. M is registered and holds nothing.
+/// Under the launch floor: A holds 50 SABIR old enough for the floor tax of 5%. M is registered
+/// and holds nothing.
 fn setup() -> (Sabir, u64) {
-    let mut c = fresh();
+    let mut c = fresh_with_floor();
     let id = join(&mut c, A, START);
     ctx(M, START, STORAGE_COST);
     c.storage_deposit(None, None);
@@ -211,9 +216,9 @@ fn what_the_receiver_already_spent_cannot_come_back() {
     books_add_up(&c);
 }
 
-/// Both hold 40 SABIR, old enough for the floor tax.
+/// Under the launch floor: both hold 40 SABIR, old enough for the floor tax.
 fn two_old_holders() -> (Sabir, u64) {
-    let mut c = fresh();
+    let mut c = fresh_with_floor();
     let a = join(&mut c, A, START);
     let m = join(&mut c, M, START);
     let t = START + 300 + 40 * D;
@@ -266,6 +271,28 @@ fn a_refund_to_a_sender_with_no_record_is_burned() {
     assert_eq!(c.total_supply, supply - net - tax);
     assert_eq!(c.burned, burned + net + tax);
     assert!(get_logs().iter().any(|l| l.contains("\"ft_burn\"") && l.contains("sender is gone")));
+}
+
+#[test]
+fn old_coins_travel_free_and_come_back_whole() {
+    let mut c = fresh();
+    let id = join(&mut c, A, START);
+    ctx(M, START, STORAGE_COST);
+    c.storage_deposit(None, None);
+    let t = START + 300 + 40 * D;
+    assert_eq!(collect(&mut c, A, t, &id), 40 * TOKEN);
+    ctx(A, t, 1);
+    let _ = c.ft_transfer_call(acc(M), U128(10 * TOKEN), None, "go".to_string());
+    assert_eq!(balance(&c, M), 10 * TOKEN, "forty days old: nothing is held back");
+    assert_eq!(resolve(&mut c, t, 10 * TOKEN, 0, answered(4 * TOKEN)), 6 * TOKEN);
+    assert_eq!(balance(&c, A), 34 * TOKEN);
+    assert_eq!(balance(&c, M), 6 * TOKEN);
+    ctx(A, t, 1);
+    let _ = c.ft_transfer_call(acc(M), U128(1), None, "go".to_string());
+    assert_eq!(resolve(&mut c, t, 1, 0, PromiseResult::Failed), 0);
+    assert_eq!(balance(&c, A), 34 * TOKEN);
+    assert_eq!(c.burned, 0);
+    books_add_up(&c);
 }
 
 #[test]
@@ -466,12 +493,16 @@ fn walk_out(c: &mut Sabir, who: &str, id: &str, t: u64) -> f64 {
     let out = c.break_soul(id.to_string(), None);
     ctx(who, t, 1);
     let v = c.get_holder(acc(who));
-    let _ = c.leave(v.balance);
+    if v.exit_value.0 > 0 {
+        let _ = c.leave(v.balance);
+    }
     ((out.refund.0 + v.exit_value.0) / 1_000_000_000_000_000_000) as f64 / 1e6
 }
 
+/// The page draws its two examples from the live parameters, the service fee included.
 fn the_page_says(days: [u64; 3], says: [f64; 3]) {
-    let mut c = fresh();
+    ctx("deployer.testnet", START, 0);
+    let mut c = Sabir::new(Params { service_fee: U128(5_830_000_000_000_000_000_000), ..params() });
     let people = ["p1.testnet", "p2.testnet", "p3.testnet"];
     let souls: Vec<_> = people.iter().map(|w| join(&mut c, w, START)).collect();
     for i in 0..3 {
@@ -482,10 +513,10 @@ fn the_page_says(days: [u64; 3], says: [f64; 3]) {
 
 #[test]
 fn the_page_example_where_two_give_up_is_true() {
-    the_page_says([3, 20, 60], [0.54, 0.84, 1.30]);
+    the_page_says([3, 20, 60], [0.53, 0.85, 1.30]);
 }
 
 #[test]
 fn the_page_example_where_nobody_gives_up_is_true() {
-    the_page_says([60, 60, 60], [0.95, 0.97, 0.99]);
+    the_page_says([60, 60, 60], [0.97, 0.97, 0.97]);
 }

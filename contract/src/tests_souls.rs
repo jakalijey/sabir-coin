@@ -613,7 +613,7 @@ fn breaking_returns_the_deposit_minus_the_tax() {
     ctx("a.testnet", t, 0);
     let value = soul(&c, &id).break_value.0;
     let out = smash(&mut c, "a.testnet", t, &id, None);
-    let tax = cut(STAKE, 2750);
+    let tax = cut(STAKE, 2500);
     assert_eq!(out.tax.0, tax);
     assert_eq!(out.refund.0, STAKE - tax);
     assert_eq!(out.refund.0, value);
@@ -633,9 +633,9 @@ fn breaking_returns_the_deposit_minus_the_tax() {
 }
 
 #[test]
-fn the_tax_on_a_soul_falls_to_a_floor() {
+fn the_tax_on_a_soul_is_gone_at_forty_days() {
     let mut c = fresh();
-    let cases = [(0u64, 5000u128), (10, 3875), (20, 2750), (40, 500), (400, 500)];
+    let cases = [(0u64, 5000u128), (10, 3750), (20, 2500), (40, 0), (400, 0)];
     let souls: Vec<_> = (0..cases.len()).map(|i| join(&mut c, &format!("p{i}.testnet"), START)).collect();
     for (i, (day, bps)) in cases.iter().enumerate() {
         let out = smash(&mut c, &format!("p{i}.testnet"), START + (day * DAY).max(300), &souls[i], None);
@@ -738,9 +738,9 @@ fn a_buyer_pays_the_tax_of_half_the_age() {
     ctx("b.testnet", t, 0);
     let v = soul(&c, &id);
     assert_eq!(v.age_secs, 10 * DAY);
-    assert_eq!(v.tax_bps, 3875);
+    assert_eq!(v.tax_bps, 3750);
     let out = smash(&mut c, "b.testnet", t, &id, None);
-    assert_eq!(out.refund.0, STAKE - cut(STAKE, 3875));
+    assert_eq!(out.refund.0, STAKE - cut(STAKE, 3750));
 }
 
 #[test]
@@ -762,13 +762,14 @@ fn an_old_soul_helps_only_by_its_weight() {
 }
 
 #[test]
-fn whoever_leaves_first_pays_whoever_leaves_last() {
+fn whoever_breaks_early_pays_whoever_stays() {
     let mut c = fresh();
     let people = ["a.testnet", "b.testnet", "d.testnet", "e.testnet"];
     let souls: Vec<_> = people.iter().map(|w| join(&mut c, w, START)).collect();
     let mut got = Vec::new();
     for (i, (who, id)) in people.iter().zip(&souls).enumerate() {
-        let t = START + 300 + (50 + 10 * i as u64) * DAY;
+        // Days 10 and 25 are early; days 40 and 55 have waited the forty days.
+        let t = START + 300 + (10 + 15 * i as u64) * DAY;
         let out = smash(&mut c, who, t, id, None);
         ctx(who, t, 1);
         let v = c.get_holder(acc(who));
@@ -778,9 +779,9 @@ fn whoever_leaves_first_pays_whoever_leaves_last() {
     for w in got.windows(2) {
         assert!(w[0] < w[1], "{:?}", got);
     }
-    // The last to leave comes out ahead of the deposit; the first does not.
-    assert!(got[0] < STAKE);
-    assert!(*got.last().unwrap() > STAKE - cut(STAKE, 500));
+    // Those who broke early come out below the deposit; those who waited come out above it.
+    assert!(got[0] < STAKE && got[1] < STAKE, "{:?}", got);
+    assert!(got[2] > STAKE && got[3] > STAKE, "{:?}", got);
 }
 
 #[test]

@@ -7,9 +7,10 @@
   "daily_sabir": 1,
   "bridge_secs": 86486400,
   "max_tax": 0.5,
-  "min_tax": 0.05,
+  "min_tax": 0,
   "full_patience_secs": 3456000,
-  "seed": 40
+  "seed": 40,
+  "service_fee": 0.00583
  },
  "results": [
   {
@@ -18,13 +19,13 @@
     "people": 1000,
     "gave_up_early": 0,
     "tolls_near": 0,
-    "taxes_near": 49.2,
+    "taxes_near": 0,
     "back_early": null,
-    "back_first_quarter_to_leave": 0.941,
-    "back_last_quarter_to_leave": 1.054,
-    "back_last_1_percent": 1.229,
+    "back_first_quarter_to_leave": 0.972,
+    "back_last_quarter_to_leave": 0.972,
+    "back_last_1_percent": 0.972,
     "sabir_per_day_first_arrivals": 1,
-    "left_in_vault_near": 0.068
+    "left_in_vault_near": 0
    }
   },
   {
@@ -33,13 +34,13 @@
     "people": 1000,
     "gave_up_early": 235,
     "tolls_near": 0,
-    "taxes_near": 104.05,
-    "back_early": 0.735,
-    "back_first_quarter_to_leave": 1.016,
-    "back_last_quarter_to_leave": 1.135,
-    "back_last_1_percent": 1.324,
+    "taxes_near": 60.58,
+    "back_early": 0.743,
+    "back_first_quarter_to_leave": 1.037,
+    "back_last_quarter_to_leave": 1.035,
+    "back_last_1_percent": 1.033,
     "sabir_per_day_first_arrivals": 1,
-    "left_in_vault_near": 0.082
+    "left_in_vault_near": 0.007
    }
   },
   {
@@ -48,13 +49,13 @@
     "people": 1000,
     "gave_up_early": 616,
     "tolls_near": 0,
-    "taxes_near": 187.01,
-    "back_early": 0.819,
-    "back_first_quarter_to_leave": 1.2,
-    "back_last_quarter_to_leave": 1.334,
-    "back_last_1_percent": 1.551,
+    "taxes_near": 152.22,
+    "back_early": 0.824,
+    "back_first_quarter_to_leave": 1.201,
+    "back_last_quarter_to_leave": 1.194,
+    "back_last_1_percent": 1.187,
     "sabir_per_day_first_arrivals": 1,
-    "left_in_vault_near": 0.113
+    "left_in_vault_near": 0.024
    }
   },
   {
@@ -63,13 +64,13 @@
     "people": 1000,
     "gave_up_early": 538,
     "tolls_near": 0,
-    "taxes_near": 194.5,
-    "back_early": 0.751,
-    "back_first_quarter_to_leave": 1.203,
-    "back_last_quarter_to_leave": 1.344,
-    "back_last_1_percent": 1.559,
+    "taxes_near": 160.49,
+    "back_early": 0.752,
+    "back_first_quarter_to_leave": 1.219,
+    "back_last_quarter_to_leave": 1.217,
+    "back_last_1_percent": 1.209,
     "sabir_per_day_first_arrivals": 1,
-    "left_in_vault_near": 0.118
+    "left_in_vault_near": 0.027
    }
   },
   {
@@ -78,13 +79,13 @@
     "people": 1000,
     "gave_up_early": 40,
     "tolls_near": 48.37,
-    "taxes_near": 58.48,
-    "back_early": 0.745,
-    "back_first_quarter_to_leave": 1,
-    "back_last_quarter_to_leave": 1.119,
-    "back_last_1_percent": 1.304,
+    "taxes_near": 10.25,
+    "back_early": 0.754,
+    "back_first_quarter_to_leave": 1.026,
+    "back_last_quarter_to_leave": 1.025,
+    "back_last_1_percent": 1.024,
     "sabir_per_day_first_arrivals": 1,
-    "left_in_vault_near": 0.081
+    "left_in_vault_near": 0.006
    }
   },
   {
@@ -93,13 +94,13 @@
     "people": 1000,
     "gave_up_early": 0,
     "tolls_near": 0,
-    "taxes_near": 49.2,
+    "taxes_near": 0,
     "back_early": null,
-    "back_first_quarter_to_leave": 0.941,
-    "back_last_quarter_to_leave": 1.054,
-    "back_last_1_percent": 1.232,
+    "back_first_quarter_to_leave": 0.972,
+    "back_last_quarter_to_leave": 0.972,
+    "back_last_1_percent": 0.972,
     "sabir_per_day_first_arrivals": 1,
-    "left_in_vault_near": 0.069
+    "left_in_vault_near": 0
    }
   },
   {
@@ -108,13 +109,13 @@
     "people": 100,
     "gave_up_early": 6,
     "tolls_near": 0,
-    "taxes_near": 6.41,
-    "back_early": 0.693,
-    "back_first_quarter_to_leave": 0.96,
-    "back_last_quarter_to_leave": 1.074,
-    "back_last_1_percent": 1.215,
+    "taxes_near": 1.65,
+    "back_early": 0.704,
+    "back_first_quarter_to_leave": 0.984,
+    "back_last_quarter_to_leave": 0.984,
+    "back_last_1_percent": 0.983,
     "sabir_per_day_first_arrivals": 1,
-    "left_in_vault_near": 0.048
+    "left_in_vault_near": 0.002
    }
   }
  ]

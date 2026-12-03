@@ -5,11 +5,12 @@
 //! Nobody earns more for arriving first. See `souls`.
 //! The Vault: what the impatient leave behind. Tolls, exit taxes, a cut of soul sales and gifts.
 //! The Exit: burn SABIR for a share of the vault. Breaking a soul returns the deposit minus a tax
-//! that shrinks with age and never reaches zero, so whoever leaves first pays whoever leaves last.
+//! that shrinks with age and is gone at forty days, so whoever leaves early pays whoever stays.
 //!
-//! All parameters are set at launch. There is no owner. The creator receives a fixed service fee
-//! on every entry and every exit and a cut of soul sales; its only power over the contract is
-//! moving the address soul pictures are served from.
+//! All parameters are set at launch, and one was changed once, before anyone but the creator had
+//! entered: `migrate_v2` took the tax at full patience from 5% to zero. There is no owner. The
+//! creator receives a fixed service fee on every entry and every exit and a cut of soul sales; its
+//! only power over the contract is moving the address soul pictures are served from.
 use near_contract_standards::fungible_token::core::FungibleTokenCore;
 use near_contract_standards::fungible_token::events::{FtBurn, FtMint, FtTransfer};
 use near_contract_standards::fungible_token::metadata::{
@@ -91,10 +92,12 @@ pub struct Params {
     /// Tax at zero patience, in basis points.
     pub max_tax_bps: u16,
     /// Tax at full patience, in basis points. Leaving never gets cheaper than this.
+    /// `sabircoin.near` launched with 500; `migrate_v2` set it to 0.
     pub min_tax_bps: u16,
     /// Seconds of age that bring the tax down to `min_tax_bps`.
     pub full_patience_secs: u64,
-    /// Locked in the contract forever so that supply never reaches zero.
+    /// Locked in the contract forever. It never leaves and always counts in the shares of the vault,
+    /// so that a newcomer holding a few seconds of SABIR cannot claim a vault that others filled.
     pub seed: U128,
     /// Cut of every soul sale that goes to the vault, in basis points.
     pub sale_vault_bps: u16,
@@ -401,6 +404,21 @@ impl Sabir {
         require!(!media_base.is_empty(), "media_base is required");
         require!(media_base.len() <= MAX_MEDIA_BASE, "media_base is too long");
         self.params.media_base = media_base;
+    }
+
+    /// The one change of rules since launch: at full patience the exit tax falls to zero instead of
+    /// stopping at 5%, so whoever waits the forty days gets the deposit back, less the service fee.
+    /// Only the contract account can call it, only once, and only while no soul is listed, so that
+    /// no seller's floor moves under them.
+    #[private]
+    pub fn migrate_v2(&mut self) {
+        require!(env::predecessor_account_id() == env::current_account_id(), "only the contract itself");
+        require!(self.params.min_tax_bps == 500, "already migrated");
+        require!(self.listings.is_empty(), "a soul is listed");
+        self.params.min_tax_bps = 0;
+        env::log_str(
+            r#"EVENT_JSON:{"standard":"sabir","version":"1.0.0","event":"rules_changed","data":[{"min_tax_bps":0,"was":500}]}"#,
+        );
     }
 
     // ---------- The Exit ----------
@@ -855,3 +873,5 @@ mod tests_souls;
 mod tests_fee;
 #[cfg(test)]
 mod tests_web4;
+#[cfg(test)]
+mod tests_upgrade;

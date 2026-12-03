@@ -4,7 +4,7 @@
 //!
 //! - It holds money. The walker's deposit sits inside and comes back when the soul is broken.
 //! - It earns. A living soul earns the same SABIR per day as every other, whoever came first.
-//! - It has its own patience. The tax on breaking it shrinks with its age, down to a floor.
+//! - It has its own patience. The tax on breaking it shrinks with its age and is gone at forty days.
 //! - It can be sold here, and only here. Transfers are closed, so every change of owner goes
 //!   through `buy_soul`, and part of every price goes to the vault and part to the creator.
 //!   A soul is never listed for less than breaking it returns, so the cut is always paid on at

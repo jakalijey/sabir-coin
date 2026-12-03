@@ -57,12 +57,12 @@ fn breaking_a_soul_pays_the_fee_from_the_refund_and_the_view_says_so() {
     let mut c = fresh_fee();
     let id = join(&mut c, "a.testnet", START);
     let deposit = FEE - ENTRY_STORAGE - SF;
-    let at = START + 300 + 41 * DAY;
+    let at = START + 300 + 20 * DAY;
     ctx("a.testnet", at, 0);
     let shown = c.get_soul(id.clone()).unwrap().break_value.0;
     ctx("a.testnet", at, 1);
     let b = c.break_soul(id, None);
-    let tax = deposit * 500 / 10_000;
+    let tax = deposit * 2500 / 10_000;
     assert_eq!(b.tax.0, tax);
     assert_eq!(b.service.0, SF);
     assert_eq!(b.refund.0, deposit - tax - SF);
@@ -71,6 +71,20 @@ fn breaking_a_soul_pays_the_fee_from_the_refund_and_the_view_says_so() {
     assert_eq!(paid_to(CREATOR), SF);
     assert_eq!(c.get_state().vault.0, tax, "the tax goes to the vault, the fee does not");
     assert_eq!(c.get_state().service_fees.0, 2 * SF);
+}
+
+#[test]
+fn forty_days_bring_back_the_deposit_less_only_the_fee() {
+    let mut c = fresh_fee();
+    let id = join(&mut c, "a.testnet", START);
+    let deposit = FEE - ENTRY_STORAGE - SF;
+    assert_eq!(deposit, 978_170_000_000_000_000_000_000);
+    ctx("a.testnet", START + 40 * DAY, 1);
+    let b = c.break_soul(id, None);
+    assert_eq!(b.tax.0, 0);
+    assert_eq!(b.refund.0, deposit - SF);
+    assert_eq!(b.refund.0, 972_340_000_000_000_000_000_000);
+    assert_eq!(c.get_state().vault.0, 0);
 }
 
 #[test]

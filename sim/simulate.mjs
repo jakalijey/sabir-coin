@@ -12,9 +12,12 @@ export const PARAMS = {
   daily_sabir: 1,
   bridge_secs: 1001 * DAY,
   max_tax: 0.5,
-  min_tax: 0.05,
+  // 0.05 at launch; migrate_v2 set it to zero.
+  min_tax: 0,
   full_patience_secs: 40 * DAY,
   seed: 40,
+  // To the creator on entry and on every exit worth more than twice the fee.
+  service_fee: 0.00583,
 };
 
 function rng(seed) {
@@ -53,12 +56,15 @@ class Sabir {
     const { toll_start: t, gate_secs: g } = this.p;
     return waited >= g ? 0 : (t * (g - waited)) / g;
   }
+  fee(exit) {
+    return exit > 2 * this.p.service_fee ? this.p.service_fee : 0;
+  }
   // Mirrors enter_gate + pass_gate. The walk pays no coin.
   cross(entered, waited) {
     const now = entered + waited;
     this.tick(now);
     const toll = this.toll(waited);
-    const deposit = this.p.entry_fee - this.p.storage;
+    const deposit = this.p.entry_fee - this.p.storage - this.p.service_fee;
     this.vault += toll;
     this.tolls += toll;
     this.deposits += deposit;
@@ -81,7 +87,8 @@ class Sabir {
     const net = gross * (1 - rate);
     this.vault -= net;
     this.wallets -= sabir;
-    return { back: soul.deposit - tax + net, sabir };
+    const refund = soul.deposit - tax;
+    return { back: refund - this.fee(refund) + net - this.fee(net), sabir };
   }
 }
 

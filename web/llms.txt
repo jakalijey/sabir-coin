@@ -4,7 +4,7 @@
 
 SABIR is a game and a token on NEAR mainnet. You walk a five-minute bridge in the browser. The walk reads how you behave and draws your soul as an NFT. Of the 1 NEAR entry, 0.97817 NEAR stays inside the soul as your own deposit, 0.016 NEAR pays for storage and 0.00583 NEAR is a service fee for the creator. From then on every living soul earns 1 SABIR a day.
 
-- Leaving early costs an exit tax that falls from 50% to 5% over forty days. The tax stays in a shared vault, so those who leave early pay those who stay.
+- Leaving early costs an exit tax that falls from 50% to zero over forty days. The tax stays in a shared vault, so those who leave early pay those who stay.
 - Souls change hands only through the contract's own market. Every sale pays 2% to the vault and 1% to the creator. A sold soul loses half its age.
 - Any soul can be broken for its deposit. Every broken soul is written to a public exit book on chain.
 - Breaking a soul or leaving through the vault also pays the 0.00583 NEAR service fee, unless what is taken out is less than twice the fee.
