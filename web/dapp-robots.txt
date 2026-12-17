@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://dapp.sabir.heylogram.com/sitemap.xml

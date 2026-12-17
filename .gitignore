@@ -1,11 +1,8 @@
-contract/target/
 .tools/
 node_modules/
 .env*
 *.pem
 *.key
-near-credentials/
 secrets/
 private/
 *-private*
-ADMIN_*

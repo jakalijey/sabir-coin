@@ -1,0 +1,12 @@
+# Sabır
+
+> A free five-minute browser game. You walk a stone bridge over an abyss in first person; the bridge thins to a thread while it watches what you do, then draws your soul.
+
+- Play: https://sabir.heylogram.com/
+- Languages: English and Turkish. "Sabır" is Turkish for patience.
+- On the way: someone who has fallen, a pattern in the stone, a hidden passage, a fork, a bud, a balance and a flame to carry.
+- A symbolic price to skip the walk melts from $500,000 to zero over five minutes. Nobody is ever charged.
+- No account, no payment, no cookies. The walk stays in the browser.
+- Made by Heylogram. Contact: sabir@heylogram.com
+- Privacy: https://sabir.heylogram.com/privacy
+- Terms: https://sabir.heylogram.com/terms

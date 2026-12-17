@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SABIR</title>
-<meta name="description" content="SABIR is a memecoin on NEAR you cannot buy. Walk a five-minute bridge, get a soul NFT, and earn 1 SABIR a day by waiting.">
+<title>Sabır</title>
+<meta name="description" content="Step onto the bridge. For five minutes it watches you, then it draws your soul.">
 <link rel="canonical" href="https://sabir.heylogram.com/">
 <meta name="theme-color" content="#1C1712">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,15 +13,15 @@
 <link rel="manifest" href="manifest.json">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SABIR">
-<meta property="og:title" content="SABIR: can you last forty days?">
-<meta property="og:description" content="A memecoin on NEAR you cannot buy, only wait for.">
+<meta property="og:title" content="Can you last five minutes?">
+<meta property="og:description" content="A bridge that reads you while you wait.">
 <meta property="og:url" content="https://sabir.heylogram.com/">
-<meta property="og:image" content="https://sabir.heylogram.com/og.png?v=2">
+<meta property="og:image" content="https://sabir.heylogram.com/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sabir.heylogram.com/og.png?v=2">
-<script>/* A ?v= suffix on a shared link refreshes the X card; it is removed from the address bar */(function(){try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}})();</script>
+<meta name="twitter:image" content="https://sabir.heylogram.com/og.png?v=3">
+<script>(function(){try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}})();</script>
 <style>
 :root{--bg:#1C1712;--bg2:#2A231B;--ink:#F3E9D7;--dim:#B9AC96;--sand:#D4A24A;--sand2:#E8BE72;--line:rgba(212,162,74,.26);--hot:#FF9A5A}
 *{box-sizing:border-box}
@@ -191,6 +191,7 @@ body:not(.dev) #jump,body:not(.dev) #forms{display:none}
 .soulc .kv{list-style:none;margin:0;padding:0;font-size:14px}
 .soulc .kv li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--dim)}
 .soulc .kv b{color:var(--ink);font-weight:600;text-align:right;overflow-wrap:anywhere}
+#skip{min-width:150px;text-align:right}#skipPrice{font-variant-numeric:lining-nums tabular-nums}
 </style>
 </head>
 <body>
@@ -204,54 +205,9 @@ body:not(.dev) #jump,body:not(.dev) #forms{display:none}
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
     <button class="cta" id="begin" type="button" data-t="start"></button>
-    <div class="wallet" id="wallet" data-yer="app"></div>
-    <p class="note"><span data-t="walletOnly"></span> <a href="#how" id="howLink" style="color:var(--sand2)" data-t="howT"></a></p>
+    <p class="note" data-t="walletOnly"></p>
+    <p class="note"><a href="privacy" style="color:var(--dim)" data-t="gizT"></a> · <a href="terms" style="color:var(--dim)" data-t="kosT"></a></p>
   </header>
-  <main class="sections" id="how">
-    <h2 data-t="howT" data-yer="on"></h2>
-    <div class="cards" data-yer="on">
-      <article class="card"><h3 data-t="h1T"></h3><p data-t="h1"></p></article>
-      <article class="card"><h3 data-t="h2T"></h3><p data-t="h2"></p></article>
-      <article class="card"><h3 data-t="h3T"></h3><p data-t="h3"></p></article>
-    </div>
-    <h2 data-t="moneyT" data-yer="on"></h2>
-    <div class="money" data-yer="on">
-      <ul class="facts"><li data-t="m1"></li><li data-t="m2"></li><li data-t="m3"></li><li data-t="m4"></li><li data-t="m5"></li></ul>
-      <div class="after calc">
-        <div class="v"><span data-t="calcL"></span><b id="calcD"></b></div>
-        <input type="range" id="calcR" min="0" max="9" step="1" value="3" aria-label="days">
-        <div class="calcg" id="calcOut"></div>
-      </div>
-    </div>
-    <div class="walls" id="stories" data-yer="on"></div>
-    <p class="note mnote" style="margin:0 0 clamp(36px,5vw,64px)" data-t="storyNote" data-yer="on"></p>
-    <h2 data-t="faqT" data-yer="on"></h2>
-    <div class="faq" id="faq" data-yer="on"></div>
-    <h2 data-t="nameT" data-yer="on"></h2>
-    <div class="name" data-yer="on">
-      <div><div class="word" lang="tr">Sabır</div><p class="say" data-t="nameSay"></p></div>
-      <div>
-        <div class="saying"><q lang="tr">Sabrın sonu selamettir.</q><span data-t="s1"></span></div>
-        <div class="saying"><q lang="tr">Sabreden derviş muradına ermiş.</q><span data-t="s2"></span></div>
-      </div>
-    </div>
-    <section id="mineBox" data-yer="app" hidden><h2 data-t="mineT"></h2><div class="acct" id="acct"></div><div class="souls" id="mine"></div></section>
-    <h2 data-t="vaultT" data-yer="app"></h2>
-    <p class="note mnote" data-t="vaultNote" data-yer="app"></p>
-    <div class="acct" id="vaultStats" data-yer="app"></div>
-    <h2 data-t="marketT" data-yer="app"></h2>
-    <p class="note mnote" data-t="marketNote" data-yer="app"></p>
-    <div class="souls" id="market" data-yer="app"></div>
-    <h2 data-t="bookT" data-yer="app"></h2>
-    <p class="note mnote" data-t="bookNote" data-yer="app"></p>
-    <div class="walls" id="book" data-yer="app"></div>
-    <h2 data-t="wallsT" data-yer="app"></h2>
-    <div class="walls" data-yer="app">
-      <div class="wall"><h3 data-t="wall1"></h3><ul id="w1"></ul></div>
-      <div class="wall"><h3 data-t="wall2"></h3><ul id="w2"></ul></div>
-    </div>
-    <p class="note mnote" style="margin-top:clamp(36px,5vw,64px)"><a href="privacy" style="color:var(--sand2)" data-t="privacyT"></a> · <a href="terms" style="color:var(--sand2)" data-t="termsT"></a> · <a href="mailto:sabir@heylogram.com" style="color:var(--sand2)">sabir@heylogram.com</a></p>
-  </main>
 </div>
 
 <div id="hud">
@@ -271,11 +227,6 @@ body:not(.dev) #jump,body:not(.dev) #forms{display:none}
   <div class="row"><button type="button" id="payStay" data-t="payStay"></button><button type="button" class="go" id="payGo" data-t="payGo"></button></div>
 </div></div>
 
-<div class="modal" id="tx"><div>
-  <h3 id="txT"></h3><p id="txP"></p>
-  <div class="row" id="txR"></div>
-</div></div>
-
 <section id="result">
   <div class="res">
     <div><div id="soul" class="canli"></div><p id="traits"></p><div id="forms"></div></div>
@@ -287,7 +238,6 @@ body:not(.dev) #jump,body:not(.dev) #forms{display:none}
       <p class="verdict" id="rVerdict"></p>
       <ul class="rows"><li id="rStage"></li><li id="rForce"></li></ul>
       <div class="bars" id="rBars"></div>
-      <div class="after" id="onchain" hidden></div>
       <div class="after log"><b data-t="logT"></b><div id="rTrace"></div><p id="rPattern"></p><ul id="rMoments"></ul></div>
       <div class="after">
         <div class="v"><span data-t="afterL"></span><b id="daysV"></b></div>
@@ -300,7 +250,7 @@ body:not(.dev) #jump,body:not(.dev) #forms{display:none}
   </div>
 </section>
 
-<!--SOULS--><script>
+<script src="vendor/three.js"></script><script src="sahne.js?v=1"></script><script>
 window.SOULS=(function(){
 'use strict';
 const TAU=6.283185307;
@@ -314,8 +264,7 @@ function rng(t){return()=>{t|=0;t=t+0x6D2B79F5|0;let r=Math.imul(t^t>>>15,1|t);r
 function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const KAT=['BORN IN CHAOS','THE MIDDLE','AT THE THRESHOLD','BUILDER'];
 const SERIF="Georgia,'Times New Roman',serif";
-const line1=m=>{const n=m.b?m.b.tempt||0:null;return m.crossed?('Waited all 300 seconds'+(n===null?'':n?`, reached for the door ${n}x`:', never reached for the door')):`Broke at second ${m.t}, paid ${((300-m.t)/300).toFixed(2)} NEAR`};
-// ---- Direction 1: illuminated page ----
+const line1=m=>{const n=m.b?m.b.tempt||0:null;return m.crossed?('Waited all 300 seconds'+(n===null?'':n?`, reached for the door ${n}x`:', never reached for the door')):`Broke at second ${m.t}`};
 const GROUND=[{a:'#25091F',b:'#4C1642',c:'#D0628F'},{a:'#330A12',b:'#6B1B24',c:'#DE6A45'},{a:'#07241D',b:'#0F4D3D',c:'#3DB184'},{a:'#07183A',b:'#123578',c:'#3AAFD2'}];
 const LEAF=[['#3A2620','#A8481C','#FFA25A'],['#5A3D20','#B4874A','#EBD3A4'],['#7A5316','#DDB158','#FCEAB4'],['#875812','#EFCB6E','#FFF8D6']];
 function petal(r0,r1,a,w){const L=r1-r0,b=pol(r0,a),t=pol(r1,a),c1=pol(r0+L*.28,a-w*1.2),c2=pol(r0+L*.72,a-w*.62),c3=pol(r0+L*.72,a+w*.62),c4=pol(r0+L*.28,a+w*1.2);return`M${f(b[0])} ${f(b[1])}C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(t[0])} ${f(t[1])}C${f(c3[0])} ${f(c3[1])} ${f(c4[0])} ${f(c4[1])} ${f(b[0])} ${f(b[1])}Z`}
@@ -331,7 +280,6 @@ function artTezhip(m){
   let o=`<rect width="1000" height="1400" fill="url(#${id}b)"/>`;
   let fleck='';for(let i=0;i<260;i++){const x=f(R()*1000),y=f(R()*1400),s=f(.8+R()*2.6);fleck+=`M${x} ${f(y-s)}l${s} ${s}l${-s} ${s}l${-s} ${-s}z`}
   o+=`<path d="${fleck}" fill="${leaf[2]}" fill-opacity=".34"/>`;
-  // frame
   if(m.kat>=2){
     o+=`<rect x="34" y="34" width="932" height="1332" fill="none" stroke="${au}" stroke-width="5"/><rect x="46" y="46" width="908" height="1308" fill="${pal.a}" stroke="${au}" stroke-width="1.4"/><rect x="112" y="112" width="776" height="1176" fill="url(#${id}b)" stroke="${au}" stroke-width="3.5"/><rect x="124" y="124" width="752" height="1152" fill="none" stroke="${au}" stroke-width="1.2"/>`;
     let band='',dots='';const put=(x,y)=>{const s=m.kat===3?8:6;for(let i=0;i<s;i++)band+=petal(0,22,i/s*TAU+.2,.42).replace(/-?\d+(\.\d+)?/g,(n,_,idx,str)=>n);bandAt.push([x,y])};const bandAt=[];
@@ -353,10 +301,8 @@ function artTezhip(m){
   }else{
     o+=`<rect x="44" y="44" width="912" height="1312" fill="none" stroke="${au}" stroke-width="4" stroke-dasharray="210 26 70 14 340 60 44 12 150 34"/>`;
   }
-  // header cartouche
   const topY=m.kat>=2?205:150;
   o+=`<path d="${cartouche(500,topY,430,104)}" fill="${pal.a}" stroke="${au}" stroke-width="3.2"/><path d="${cartouche(500,topY,396,82)}" fill="none" stroke="${au}" stroke-width="1"/><text x="500" y="${topY+6}" text-anchor="middle" font-family="${SERIF}" font-size="40" letter-spacing="14" fill="${leaf[2]}">SABIR</text><text x="500" y="${topY+32}" text-anchor="middle" font-family="${SERIF}" font-size="17" letter-spacing="3" fill="${leaf[1]}">No. ${m.no}</text>`;
-  // medallion
   let wedges;
   if(m.kat===0){const n=7;let a=R()*TAU;wedges=[];const cuts=[];for(let i=0;i<n;i++){const span=TAU/n*(.7+R()*.6);cuts.push(span)}const tot=cuts.reduce((x,y)=>x+y,0);for(let i=0;i<n;i++){const sp=cuts[i]*TAU/tot,mid=a+sp/2,d=26+R()*34;wedges.push({a0:a,a1:a+sp,dx:Math.cos(mid)*d,dy:Math.sin(mid)*d,rot:(R()-.5)*7});a+=sp}}
   else if(m.kat===1){const a=-1.25;wedges=[{a0:a,a1:a+TAU/2,dx:13,dy:3,rot:1},{a0:a+TAU/2,a1:a+TAU,dx:-13,dy:-3,rot:-1}]}
@@ -389,17 +335,14 @@ function artTezhip(m){
   if(m.kat===2){let d='',r=Rm*.2,p=pol(r,2.2);d=`M${f(p[0])} ${f(p[1])}`;while(r<Rm*1.06){r+=16+R()*16;p=pol(r,2.2+(R()-.5)*.08);d+=`L${f(p[0])} ${f(p[1])}`}med+=`<path d="${d}" fill="none" stroke="#FF7A30" stroke-opacity=".5" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#FFE9B0" stroke-width="2" stroke-linejoin="round"/>`}
   o+=`<g transform="translate(${cx} ${cy})">${med}</g>`;
   if(m.kat===0){let e='';for(let i=0;i<70;i++){const a=R()*TAU,r=Rm*(.5+R()*.95),p=pol(r,a),s=f(1+R()*3);e+=`M${f(cx+p[0]-s)} ${f(cy+p[1])}a${s} ${s} 0 1 0 ${f(s*2)} 0a${s} ${s} 0 1 0 ${f(-s*2)} 0`}o+=`<path d="${e}" fill="#FF8A3C" fill-opacity=".8"/>`}
-  // seals
   const sy=1028;let seal='';
   m.seals.forEach((v,i)=>{const x=500+(i-3)*92;seal+=`<g transform="translate(${x} ${sy})">`+(v?`<circle r="33" fill="${au}" stroke="${pal.a}" stroke-width="2"/><circle r="27" fill="none" stroke="${pal.a}" stroke-width="1"/><path d="${ICON[i]}" fill="none" stroke="${pal.a}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:`<circle r="33" fill="${pal.a}" fill-opacity=".55" stroke="${leaf[0]}" stroke-width="2" stroke-dasharray="4 6"/>`)+'</g>'});
   o+=seal;
-  // inscription
   o+=`<path d="${cartouche(500,1168,720,176)}" fill="${pal.a}" stroke="${au}" stroke-width="3.2"/><path d="${cartouche(500,1168,684,150)}" fill="none" stroke="${au}" stroke-width="1"/><g font-family="${SERIF}" text-anchor="middle"><text x="500" y="1148" font-size="${m.kat===2?40:44}" letter-spacing="5" fill="${leaf[2]}">${KAT[m.kat]}</text><text x="500" y="1192" font-size="32" font-style="italic" fill="#F6ECD8">${m.title}</text><text x="500" y="1228" font-size="22" fill="${leaf[2]}" fill-opacity=".9">${line1(m)}</text></g>`;
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" role="img" aria-label="Soul"><defs>${defs}</defs>${o}</svg>`;
 }
 function petalAt(cx,cy,r0,r1,a,w){const L=r1-r0,P=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)],b=P(r0,a),t=P(r1,a),c1=P(r0+L*.28,a-w*1.2),c2=P(r0+L*.72,a-w*.62),c3=P(r0+L*.72,a+w*.62),c4=P(r0+L*.28,a+w*1.2);return`M${f(b[0])} ${f(b[1])}C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(t[0])} ${f(t[1])}C${f(c3[0])} ${f(c3[1])} ${f(c4[0])} ${f(c4[1])} ${f(b[0])} ${f(b[1])}Z`}
 
-// ---- Direction 2: silk ----
 function artIpek(m){
   const R=rng(hash(m.seed+'ip')),cx=500,cy=590,id='i'+hash(m.seed+m.kat).toString(36);
   const c1=m.kat===0?[1,.3,.14]:m.color,c2=m.kat===0?[1,.72,.3]:mix(m.color,[1,.86,.6],.6),c3=m.kat===0?[.55,.08,.12]:m.fi===3?[.34,.6,1]:m.fi===2?[.25,.8,.55]:[.95,.45,.6];
@@ -430,7 +373,6 @@ function artIpek(m){
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" role="img" aria-label="Soul">${o}</svg>`;
 }
 
-// ---- Direction 3: mended stone ----
 function artTas(m){
   const R=rng(hash(m.seed+'ts')),cx=500,cy=610,id='s'+hash(m.seed+m.kat).toString(36);
   const seam=[['#FF6A24','#FFD9A0'],['#D98A3C','#FFE7BE'],['#E3B458','#FFF3CC'],['#F0C860','#FFF9DE']][m.kat];
@@ -481,7 +423,6 @@ function caption(m,y,c1,c2,c3){
 }
 const svgWrap=o=>`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1400" role="img" aria-label="Soul">${o}</svg>`;
 
-// ---- Direction 4: marbling ----
 function artEbru(m){
   const R=rng(hash(m.seed+'eb')),cx=500,cy=560;
   const hot=['#140B0B','#B22A12','#FF8A2C','#2A0F10','#E8501C','#5A1610'];
@@ -510,7 +451,6 @@ function artEbru(m){
   return svgWrap(o);
 }
 
-// ---- Direction 5: Iznik tile ----
 function artCini(m){
   const R=rng(hash(m.seed+'cn')),id='c'+hash(m.seed+m.kat).toString(36);
   const acc=[['#6B3FA0','#C58BD8'],['#B8341F','#F08A5C'],['#1F8A5B','#7BD0A0'],['#1D4397','#2AA6A2']][m.fi];
@@ -546,7 +486,6 @@ function artCini(m){
   return svgWrap(o);
 }
 
-// ---- Direction 6: kilim ----
 function artKilim(m){
   const R=rng(hash(m.seed+'kl'));
   const P=[['#7E1F2A','#22305E','#E9DDC2','#C9952E','#241714','#3E7A6C'],['#9A2A1E','#1F2C55','#EADCBD','#D8A23A','#241511','#5C7A3E'],['#2C5A48','#1E2C4E','#E6DFC4','#C79A3A','#152019','#8E3A2A'],['#1F3A72','#7E2A26','#EBE1C9','#D2A53A','#141A2A','#2E8B8B']][m.fi];
@@ -595,7 +534,6 @@ function artKilim(m){
   return svgWrap(o);
 }
 
-// ---- Direction 7: astrolabe ----
 function artUsturlap(m){
   const R=rng(hash(m.seed+'us')),id='u'+hash(m.seed+m.kat).toString(36),Ro=410;
   const br=[['#2E2118','#7A4B22','#C07236'],['#4E3820','#A97E3E','#E2C48A'],['#6A4719','#D2A850','#F8E6A4'],['#7B5218','#E6BE62','#FFF4C8']][m.kat];
@@ -628,7 +566,6 @@ function artUsturlap(m){
   return svgWrap(o);
 }
 
-// ---- Shared pool ----
 const PALS=[
  {n:'Lapis',tr:'Lacivert',w:12,g:['#07183A','#143A86'],a:'#3AAFD2',b:'#2A6FD0',c:'#F6E7C1',h:'#FFB24A',m:['#875812','#EFCB6E','#FFF8D6']},
  {n:'Oxblood',tr:'Kan',w:12,g:['#2C070E','#6B1B24'],a:'#DE6A45',b:'#A82A2A',c:'#F3DFC0',h:'#FF8A3C',m:['#7A4A16','#DDB158','#FCEAB4']},
@@ -813,7 +750,6 @@ function poolPick(m){
 }
 const AGE_STEPS=[1,7,40,100,365,1001],AGE_TR=['Ham','Filiz','Yolcu','Çileli','Olgun','Pişmiş','Yanmış'],AGE_EN=['Raw','Sprout','Wayfarer','Tried','Ripe','Cooked','Burned'];
 const ageStage=d=>AGE_STEPS.filter(x=>(d||0)>=x).length;
-// What waiting draws on a soul. Selling halves the age, so the last forms cannot be bought.
 function ageMarks(c,m){
   const s=ageStage(m.days);
   if(!s)return'';
@@ -910,7 +846,7 @@ function fromChain(v,dayLen){
 return{ENGINES,hash,pick:seed=>ENGINES[hash(seed+'engine')%ENGINES.length],pool:artPool,traits:traitsOf,TIER_TR,TIER_EN,encodeSketch,decodeSketch,fromChain,ageStage,AGE_TR,AGE_EN};
 })();
 
-</script><!--/SOULS-->
+</script>
 <script>
 (function(){
 'use strict';
@@ -919,49 +855,12 @@ const DEV=location.protocol==='file:'||location.hostname==='localhost'||location
 const SPEED=DEV?Math.max(1,+qs.get('speed')||1):1;
 const STARTAT=DEV&&qs.has('start')?+qs.get('start'):null;
 let lang=(qs.get('lang')||(navigator.language||'en').slice(0,2))==='tr'?'tr':'en';
-// Address bar stays clean: ?lang is read once, remembered in this browser, then removed. An old ?fast link is only cleaned away.
 try{localStorage.removeItem('sabir-fast');if(qs.has('lang'))localStorage.setItem('sabir-lang',lang);else{const l=localStorage.getItem('sabir-lang');if(l==='tr'||l==='en')lang=l}}catch(e){}
-// sabir.heylogram.com is the front page; the game and the wallet live on dapp.sabir.heylogram.com.
-// Locally the app is the default, ?site=front shows the front page.
-const FRONT=DEV?qs.get('site')==='front':!location.hostname.startsWith('dapp.');
-const APP_URL=DEV?'/':'https://dapp.sabir.heylogram.com/',FRONT_URL=DEV?'/?site=front':'https://sabir.heylogram.com/';
-// Every soul has a public page. Its share page, its card and the record of its walk live with the soul pictures.
-const SOULS_API=(DEV&&qs.get('souls'))||'https://api.heylogram.com/sabir/souls/';
-const VIEW=/^\d{1,10}$/.test(qs.get('ruh')||'')?String(Number(qs.get('ruh'))):null;
-if(FRONT&&VIEW)location.replace(APP_URL+'?ruh='+VIEW+'&lang='+lang);
-document.body.classList.add(FRONT?'front':'app');
-{const a=document.getElementById('howLink');if(FRONT)a.addEventListener('click',e=>{e.preventDefault();document.getElementById('how').scrollIntoView({behavior:'smooth'})});else{a.href=FRONT_URL;a.addEventListener('click',e=>{e.preventDefault();location.href=FRONT_URL+(FRONT_URL.includes('?')?'&':'?')+'lang='+lang+'#how'})}}
-if(FRONT&&location.hash==='#how'){history.replaceState(null,'',location.pathname+location.search);addEventListener('load',()=>document.getElementById('how').scrollIntoView())}
-if(!FRONT){const c=document.querySelector('link[rel=canonical]');if(c)c.href=APP_URL}
-if(qs.has('fast')||qs.has('lang')||qs.has('ruh')){const u=new URL(location.href);u.searchParams.delete('fast');u.searchParams.delete('lang');u.searchParams.delete('ruh');history.replaceState(null,'',u.pathname+u.search+u.hash)}
-
+const LINK='https://sabir.heylogram.com/';
+if(qs.has('lang')){const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash)}
 const STR={
-en:{walletConnect:'Connect a NEAR wallet',walletOut:'Sign out',walletAs:'Signed in as {w}',walletNote:'Your soul is minted on NEAR and your money stays inside it.',realStart:'Put in {fee} NEAR and step on',realContinue:'Continue your walk',realMine:'See your soul',txEnter:'Entering the bridge',txCross:'Writing your crossing to the chain',txWork:'Confirm in your wallet.',txFail:'That did not go through',txClose:'Close',txRetry:'Try again',marketT:'Souls for sale',marketNote:'Every sale sends {vc}% to the vault and {cc}% to the creator. The deposit goes with the soul, what it earned stays with the seller, and a soul that changes hands loses half its age. Selling here is the only way a soul changes hands, and no soul can be listed for less than breaking it returns.',marketNone:'No soul is for sale yet.',mineT:'Your souls',mineNone:'You hold no souls yet.',soulN:'Soul #{n}',inside:'Deposit inside',earned:'Earned',breakNow:'Breaking today returns',collect:'Collect {x} SABIR',stay:'Stay',r0:'I will not say',r1:'I needed the money',r2:'The price moved',r3:'I got bored',r4:'I found something better',r5:'I lost trust',lowT:'Too low',lowQ:'A soul cannot be listed for less than breaking it returns. The lowest price right now is {x} NEAR.',onchainP:'Deposit inside: {x} NEAR. From now on it earns 1 SABIR a day. Can you last forty days?',ageL:'Form',vaultT:'The vault',vaultNote:'Only what the impatient leave behind, and what anyone chooses to add. It comes out only through SABIR.',vaultNow:'In the vault',vaultDeposits:'Kept in souls',vaultSouls:'Living souls',vaultEarned:'SABIR earned so far',feedP:'NEAR to gift',feedGo:'Gift it to those who wait',feedT:'Gift this to those who wait?',feedQ:'{x} NEAR goes into the vault and becomes the share of those who hold SABIR. It does not come back.',bookT:'Who gave up, and why',bookNote:'The chain writes down every soul that was broken. Anyone can read it.',bookEmpty:'Nobody has broken a soul yet.',bookWhy:'Why',bookWhen:'When',bookWho:'Who',bookOf:'{b} of {n} broke',d0:'First day',d1:'First week',d2:'By day 20',d3:'By day 40',d4:'After day 40',buy:'Buy for {x} NEAR',priceIs:'Price: {x} NEAR',sell:'Sell',sellP:'Price in NEAR',delist:'Take it down',breakIt:'Break it',breakQ:'You get back {x} NEAR. {y} NEAR stays in the vault for those who stayed.{z} What it earned goes to your wallet. This soul burns for good. Why are you leaving? Your answer is written on the chain for anyone to read.',breakT:'Break this soul?',acctBal:'Your SABIR',acctTax:'Exit tax',acctExit:'Leaving now pays',acctRank:'Rank',leaveAll:'Leave with all of it',leaveQ:'{s} SABIR burns. You receive {x} NEAR from the vault, after an exit tax of {t}.{z}',svcNote:'{v} NEAR goes to the creator as the service fee.',svcGone:'The {v} NEAR service fee is already taken out.',leaveT:'Leave?',chainT:'On the chain',toMarket:'Back to the souls',kicker:'A memecoin you cannot buy.',title:'Can you last forty days?',lead:'Sabır is Turkish for patience. Step onto the bridge and it reads you for five minutes, then draws your soul. Your money stays inside it, and every day you keep it earns one SABIR. Break it early and what you lose goes to the people who stayed.',start:'Step onto the bridge',walletOnly:'No wallet, no bridge.',howT:'How it works',privacyT:'Privacy',termsT:'Terms',h1T:'The bridge',h1:'Put in {fee} NEAR and a five-minute clock starts. {dep} NEAR stays yours, inside your soul. On the way the bridge tests you. A button offers to let you out: {toll} NEAR at the start, melting to zero. What it takes goes to the vault.',h2T:'The soul',h2:'At the far side you are weighed and drawn. Break in the first minute and you are born in Chaos. Hold to the end and you are a Builder. The walk pays no coin. It gives you a soul, an NFT with your deposit inside, and from that moment it earns 1 SABIR a day. The same for everyone, whoever came first. The longer you keep it, the more it changes.',h3T:'The vault',h3:'What the impatient leave behind and what anyone gives goes in: tolls, exit taxes, {vc}% of every soul sale and gifts. Break your soul and you get your deposit back minus a tax that falls from 50% to zero in 40 days. Burn SABIR for your share of the vault. Whoever leaves early pays whoever stays.',nameT:'Why the name',nameSay:'Turkish for patience. Said sah-bur. The ticker drops the dotless ı and becomes SABIR.',s1:'"The end of patience is safety." Here the end of patience is the low exit tax and your share of the vault.',s2:'"The dervish who waited got his wish." Here the one who waits crosses for free.',wallsT:'The chain remembers',wall1:'Paid to skip',wall2:'Waited it out',clockNote:'the chain is counting',skip:"I'm bored, skip",jump:'Draft: jump 30 s',payNote:'It melts while you think.',payStay:'Keep walking',payGo:'Pay and cross',payQ:'Pay {x} NEAR and cross now?',soundOn:'Sound on',soundOff:'Sound off',afterL:'Age of the soul',again:'Cross again',share:'Share on X',
-w1:'Walk.',w2:'This will be boring. That is the point.',w3:'The button up there lets you out. It gets cheaper every second.',w4:'Nobody is watching. Except the chain.',w5:'You stayed for the first minute. Now it starts to know you.',w6:'Keep walking. There is nothing else here.',w7:'Half of the way. The price is lower. It is still a price.',w8:'The stone is getting thin.',w9:'Almost. This is the hardest part to wait.',
-beggarP:'Someone has fallen on the bridge.',beggarA:'Reach out',beggarB:'Keep walking',beggarR1:'He got up. He did not thank you.',beggarR2:'You did not look back.',
-glyphP:'Which one continues the pattern?',glyphR1:'You saw it.',glyphR2:'That was not it.',
-whisperP:'A hidden way glows beside the path. No one would ever know.',whisperA:'Take it',whisperR1:'It saved you nothing. But you took it.',whisperR2:'You left it there.',
-forkP:'The bridge splits. Left is narrow. Right is wide.',forkA:'Narrow way',forkB:'Wide way',forkR1:'The narrow way.',forkR2:'The wide way is always there.',
-budP:'A bud on the stone. It opens if you leave it alone.',budA:'Pick it',budR1:'It was almost open.',budR2:'It opened. You did nothing. That was the work.',
-balanceP:'The bridge is a thread now. Stay upright.',left:'Left',right:'Right',balanceR1:'You held.',balanceR2:'You swayed the whole way.',
-flameP:'A flame is given to you. Shield it when the wind comes. Let it breathe when it is calm.',shield:'Hold to shield',flameR1:'You carried it.',flameR2:'It went out in your hand.',flameR3:'You held it so tight it nearly died.',
-c1:'Would you call yourself patient?',c2:'Would you call yourself brave?',c3:'In a hard moment, do you stay honest?',yes:'Yes',no:'No',
-gapP:'The scale bears witness: ',gapPatientNo:'You said you were patient. You pressed skip at second {t}. ',gapPatientSurprise:'You thought you were impatient. You stayed to the end; you are sturdier than you think. ',gapPatientYes:'You said you were patient. You were. ',gapBraveNo:'You said you were brave. You took the wide, easy way. ',gapBraveSurprise:'You thought you were a coward. You took the narrow way. ',gapBraveYes:'You said you were brave and took the narrow way. Word and deed are one. ',gapHonestNo:'You said you were honest. When no one was watching, you took the shortcut. ',gapHonestSurprise:'You said you were not honest. With no one watching, you stayed on the straight path. ',gapHonestYes:'You said you were honest and left the shortcut alone. Word and deed are one. ',gapNone:'Your word and your deeds agreed. You know yourself.',
-sabH:'Your patience is strong; you treat waiting as ripening, not defeat.',sabL:'Patience is hard for you; you love the present.',sabM:'You wait when it matters and never when it does not.',zekH:'You have a sharp mind; you see patterns quickly.',zekL:'You think by digesting, not by hurrying.',zekM:'Your reasoning is balanced and measured.',decF:' Your decisions are lightning: instinct, instantly.',decS:' Your decisions are heavy; you weigh every step.',decM:' Your decisions are measured; no haste, no hesitation.',flD:' The flame given to you went out in your hand; attention is your test.',flO:' You carried the light, but tightly, in fear; too much protection also withers.',flC:' You brought the flame across safely; you are careful and can be trusted.',shP:' The road not taken: ',shC:'had you left that shortcut, your way would have been more honorable.',shS:'had you held on to the end, you would have risen to the Builders.',shF:'had you taken the narrow way, you would have crossed hardened.',shN:'had you pressed skip just once, your patience would have cracked and chaos come one step closer.',uniq:' No one has crossed the way you did; this mark is yours alone.',
-st0:'Nafs al-Ammara: ruled by impulse, close to chaos.',st1:'Nafs al-Lawwama: the self that blames itself, still being refined.',st2:'Nafs al-Mutmainna: at peace, patience has settled in.',f0:'Bahimi (appetite) leads: desire pulls you along.',f1:'Sabui (anger and courage) leads: quick and brave.',f2:'Shaytani (cunning) leads: you always look for the shortcut.',f3:'Maleki (reason) leads: you walk with your mind.',patience:'Patience',intellect:'Intellect',born:'Born as: ',days:'{d} days',tax:'Exit tax {x}%. Rank: {r}.',shareT:'I crossed the SABIR bridge. {k}, {n}. Can you last forty days?',rank0:'Restless',rank1:'Waiting',rank2:'Steady',rank3:'Stone',rank4:'Mountain',k0:'Chaos',k1:'the Middle',k2:'the Threshold',k3:'Builder',wallSkip:'{w} broke at second {t}, paid {x} NEAR',wallWait:'{w} waited it out'},
-tr:{walletConnect:'NEAR cüzdanı bağla',walletOut:'Çıkış',walletAs:'{w} olarak girdin',walletNote:'Ruhun NEAR üzerinde basılır, paran içinde durur.',realStart:'{fee} NEAR koy ve köprüye çık',realContinue:'Yürümeye devam et',realMine:'Ruhunu gör',txEnter:'Köprüye giriliyor',txCross:'Geçişin zincire yazılıyor',txWork:'Cüzdanında onayla.',txFail:'Olmadı',txClose:'Kapat',txRetry:'Yeniden dene',marketT:'Satılık ruhlar',marketNote:'Her satışta %{vc} kasaya, %{cc} yaratıcıya gider. Emanet ruhla birlikte gider, o güne kadar kazandığı satıcıda kalır, el değiştiren ruh yaşının yarısını kaybeder. Bir ruh yalnız burada satılarak el değiştirir ve kırınca geri alınacak paradan ucuza satışa konamaz.',marketNone:'Henüz satılık ruh yok.',mineT:'Senin ruhların',mineNone:'Henüz ruhun yok.',soulN:'Ruh #{n}',inside:'İçindeki emanet',earned:'Kazandığı',breakNow:'Bugün kırarsan alacağın',collect:'{x} SABIR topla',stay:'Vazgeçtim, kalıyorum',r0:'Söylemem',r1:'Para lazım oldu',r2:'Fiyat korkuttu',r3:'Sıkıldım',r4:'Başka fırsat buldum',r5:'Güvenmedim',lowT:'Bu fiyat olmaz',lowQ:'Bir ruh, kırınca geri alınacak paradan ucuza satışa konamaz. Şu anki en düşük fiyat {x} NEAR.',onchainP:'İçindeki emanet: {x} NEAR. Bundan sonra her gün 1 SABIR biriktirir. Kırk gün dayanabilir misin?',ageL:'Hâl',vaultT:'Kasa',vaultNote:'Yalnız sabırsızların bıraktığı ve isteyenin kattığı para. Buradan ancak SABIR ile çıkılır.',vaultNow:'Kasada',vaultDeposits:'Ruhlarda emanet',vaultSouls:'Yaşayan ruh',vaultEarned:'Kazanılan SABIR',feedP:'Hediye NEAR',feedGo:'Sabredenlere hediye et',feedT:'Sabredenlere hediye edilsin mi?',feedQ:'{x} NEAR kasaya girer ve SABIR tutanların payı olur. Geri gelmez.',bookT:'Kim vazgeçti, neden',bookNote:'Zincir kırılan her ruhu yazar. Herkes okuyabilir.',bookEmpty:'Henüz kimse ruhunu kırmadı.',bookWhy:'Neden',bookWhen:'Ne zaman',bookWho:'Kim',bookOf:'{n} ruhtan {b} kırıldı',d0:'İlk gün',d1:'İlk hafta',d2:'20. güne kadar',d3:'40. güne kadar',d4:'40. günden sonra',buy:'{x} NEAR\'a al',priceIs:'Fiyat: {x} NEAR',sell:'Sat',sellP:'NEAR olarak fiyat',delist:'Satıştan kaldır',breakIt:'Kır',breakQ:'{x} NEAR geri alırsın. {y} NEAR kalanlar için kasada kalır.{z} Kazandığı SABIR cüzdanına geçer. Bu ruh kalıcı olarak yanar. Neden gidiyorsun? Cevabın zincire yazılır, herkes okuyabilir.',breakT:'Bu ruh kırılsın mı?',acctBal:'SABIR bakiyen',acctTax:'Çıkış vergisi',acctExit:'Şimdi çıkarsan alacağın',acctRank:'Rütbe',leaveAll:'Hepsiyle çık',leaveQ:'{s} SABIR yanar. Kasadan, {t} çıkış vergisi düşülmüş olarak {x} NEAR alırsın.{z}',svcNote:'{v} NEAR hizmet bedeli olarak yaratıcıya gider.',svcGone:'{v} NEAR hizmet bedeli de düşüldü.',leaveT:'Çıkılsın mı?',chainT:'Zincirde',toMarket:'Ruhlara dön',kicker:'Satın alınamayan koin.',title:'Kırk gün dayanabilir misin?',lead:'Köprüye çıkarsın, köprü seni beş dakika okur ve ruhunu çizer. Paran onun içinde durur, tuttuğun her gün 1 SABIR kazandırır. Erken kırarsan kaybettiğin, kalanlara kalır.',start:'Köprüye çık',walletOnly:'Köprüye cüzdansız çıkılmaz.',howT:'Nasıl işliyor',privacyT:'Gizlilik',termsT:'Koşullar',h1T:'Köprü',h1:'{fee} NEAR koyarsın, beş dakikalık saat başlar. {dep} NEAR senin kalır, ruhunun içinde durur. Yolda köprü seni sınar. Bir düğme seni kurtarmayı teklif eder: başta {toll} NEAR, sıfıra kadar erir. Verdiğin kasaya gider.',h2T:'Ruh',h2:"Karşı yakada tartılır, çizilirsin. İlk dakikada koptuysan Kaos'a doğarsın, sonuna kadar dayandıysan İnşacısın. Yürüyüş koin vermez: içinde emanetin olan bir NFT, yani ruhunu verir. O andan sonra her gün 1 SABIR biriktirir. Kim önce geldi fark etmez, herkese aynı. Tuttukça ruhun değişir.",h3T:'Kasa',h3:"Kasaya sabırsızların bıraktığı ve isteyenin hediye ettiği girer: geçiş parası, çıkış vergisi, her ruh satışının %{vc}'si ve hediyeler. Ruhunu kırarsan emanetini vergisi düşülmüş alırsın; vergi 40 günde %50'den sıfıra iner. SABIR'ını yakan kasadan payını alır. Erken çıkan, kalana öder.",nameT:'Adı neden Sabır',nameSay:'Türkçe bir kelime, İngilizcesi patience. Sembolde noktasız ı düşer, SABIR olur.',s1:'Burada sabrın sonu düşük vergi ve kasadaki payın.',s2:'Burada bekleyen köprüden bedava geçer.',wallsT:'Zincir unutmaz',wall1:'Para verip geçenler',wall2:'Sabredenler',clockNote:'zincir sayıyor',skip:'Sıkıldım, geç',jump:'Taslak: 30 sn atla',payNote:'Sen düşünürken de eriyor.',payStay:'Yürümeye devam',payGo:'Öde ve geç',payQ:'{x} NEAR ödeyip hemen geçilsin mi?',soundOn:'Ses açık',soundOff:'Ses kapalı',afterL:'Ruhun yaşı',again:'Yeniden geç',share:"X'te paylaş",
-w1:'Yürü.',w2:'Sıkıcı olacak. Mesele tam da bu.',w3:'Yukarıdaki düğme seni kurtarır. Her saniye biraz ucuzlar.',w4:'Kimse bakmıyor. Zincir hariç.',w5:'İlk dakikayı geçtin. Artık seni tanımaya başlıyor.',w6:'Yürümeye devam. Burada başka bir şey yok.',w7:'Yolun yarısı. Fiyat düştü. Yine de bir fiyat.',w8:'Taş inceliyor.',w9:'Az kaldı. Beklemenin en zor yeri burası.',
-beggarP:'Köprüde biri düşmüş.',beggarA:'Elini uzat',beggarB:'Yürümeye devam',beggarR1:'Kalktı. Teşekkür etmedi.',beggarR2:'Arkana bakmadın.',
-glyphP:'Örüntüyü hangisi sürdürüyor?',glyphR1:'Gördün.',glyphR2:'O değildi.',
-whisperP:'Yolun kenarında gizli bir geçit parlıyor. Kimse bilmez.',whisperA:'Al',whisperR1:'Sana hiçbir şey kazandırmadı. Ama aldın.',whisperR2:'Bıraktın.',
-forkP:'Köprü ikiye ayrılıyor. Sol dar, sağ geniş.',forkA:'Dar yol',forkB:'Geniş yol',forkR1:'Dar yol.',forkR2:'Geniş yol hep oradadır.',
-budP:'Taşın üstünde bir tomurcuk. Dokunmazsan açar.',budA:'Kopar',budR1:'Açmak üzereydi.',budR2:'Açtı. Hiçbir şey yapmadın. İş buydu.',
-balanceP:'Köprü artık bir iplik. Dik dur.',left:'Sol',right:'Sağ',balanceR1:'Dayandın.',balanceR2:'Yol boyu sallandın.',
-flameP:'Sana bir alev emanet. Rüzgâr gelince siperle, sakinken nefes almasına izin ver.',shield:'Basılı tut, siperle',flameR1:'Taşıdın.',flameR2:'Elinde söndü.',flameR3:'Öyle sıkı tuttun ki az kaldı boğulacaktı.',
-c1:'Kendini sabırlı biri olarak görür müsün?',c2:'Kendini cesur biri olarak görür müsün?',c3:'Zor anda dürüst kalır mısın?',yes:'Evet',no:'Hayır',
-gapP:'Terazi şahit: ',gapPatientNo:"Sabırlıyım dedin, ama {t}. saniyede 'geç'e bastın. ",gapPatientSurprise:'Sabırsız sandın kendini, ama sonuna kadar dayandın; düşündüğünden sağlamsın. ',gapPatientYes:'Sabırlıyım dedin, öyleydin de. ',gapBraveNo:'Cesurum dedin, ama geniş, kolay yolu seçtin. ',gapBraveSurprise:'Korkak sandın, ama dar, zor yola bastın. ',gapBraveYes:'Cesurum dedin, dar yola bastın. Söz, amel bir. ',gapHonestNo:'Dürüstüm dedin, ama kimse görmez sanıp kestirmeye saptın. ',gapHonestSurprise:'Dürüst değilim sandın, ama kimse yokken bile düz yoldan gittin. ',gapHonestYes:'Dürüstüm dedin, kestirmeyi reddettin. Söz, amel bir. ',gapNone:'Sözün ile amelin birbirini tuttu. Kendini tanıyorsun.',
-sabH:'Sabrın güçlü; beklemeyi yenilgi değil, olgunlaşma sayarsın.',sabL:'Sabır seni zorlar; sen şimdiyi seversin.',sabM:'Gerektiğinde beklersin, gereksizse asla.',zekH:'Keskin bir zihnin var; örüntüyü hızlı görürsün.',zekL:'Aceleyle değil, sindirerek düşünürsün.',zekM:'Dengeli, ölçülü bir akıl yürütmen var.',decF:' Kararların şimşek gibi; içgüdüyle, anında basıyorsun.',decS:' Kararların ağır; her adımı uzun uzun tartıyorsun.',decM:' Kararların ölçülü; ne acele ne tereddüt.',flD:' Emanet ışık elinde söndü; dikkat, senin sınavın.',flO:' Işığı taşıdın ama sımsıkı, korkuyla; fazla korumak da soldurur.',flC:' Emanet ışığı sağ salim geçirdin; özenlisin, güvenilirsin.',shP:' Almadığın yol: ',shC:'o kestirmeyi almasaydın, yolun daha onurlu olurdu.',shS:'sonuna dek dayanabilseydin, inşacılar katına yükselirdin.',shF:'dar ve zor yola sapsaydın, çelikleşerek geçerdin.',shN:"o 'geç'e bir kez bassaydın, sabrın çatlar, kaosa bir adım yaklaşırdın.",uniq:' Hiç kimse senin gibi geçmedi; bu iz yalnız senin.',
-st0:'Nefs-i Emmâre: dürtünün esiri, kaosa yakın.',st1:'Nefs-i Levvâme: kendiyle hesaplaşan, arınmakta.',st2:'Nefs-i Mutmainne: huzura ermiş, sabrı içselleştirmiş.',f0:'Behîmî (şehvet) ağır basıyor: arzu seni sürüklüyor.',f1:'Sebuî (öfke ve cesaret) ağır basıyor: atılgan, cesur.',f2:'Şeytanî (kurnazlık) ağır basıyor: yolu hep kestirmeden ararsın.',f3:'Melekî (akıl ve hikmet) ağır basıyor: aklınla yürüyorsun.',patience:'Sabır',intellect:'Zekâ',born:'Doğduğun kat: ',days:'{d} gün',tax:'Çıkış vergisi %{x}. Rütbe: {r}.',shareT:'SABIR köprüsünden geçtim. {k}, {n}. Sen kırk gün dayanabilir misin?',rank0:'Huzursuz',rank1:'Bekleyen',rank2:'Sabit',rank3:'Taş',rank4:'Dağ',k0:'Kaos Katı',k1:'Orta Kesim',k2:'Eşikte',k3:'İnşacı',wallSkip:'{w}, {t}. saniyede koptu, {x} NEAR ödedi',wallWait:'{w} sonuna kadar bekledi'}
+en:{"ageL": "Form", "kicker": "Nobody wants anything from you. Just wait.", "title": "Can you last five minutes?", "lead": "You step onto the bridge. For five minutes it watches you: what you reached for, where you got bored, who you helped. On the other side it draws your soul.", "start": "Step onto the bridge", "walletOnly": "No sign-up, no payment. Turn your sound on.", "clockNote": "the bridge is counting", "skip": "I'm bored, skip", "jump": "Draft: jump 30 s", "payNote": "The price is symbolic and nobody is charged. But the bridge writes down what you let go for.", "payStay": "Keep walking", "payGo": "Pay and cross", "payQ": "Give {x} and cross right now?", "soundOn": "Sound on", "soundOff": "Sound off", "afterL": "Age of the soul", "again": "Cross again", "share": "Share on X", "w1": "Walk.", "w2": "This will be boring. That is the point.", "w3": "The button up there lets you out. It gets cheaper every second.", "w4": "Nobody is watching. Except the bridge.", "w5": "You stayed for the first minute. Now it starts to know you.", "w6": "Keep walking. There is nothing else here.", "w7": "Half of the way. The price is lower. It is still a price.", "w8": "The stone is getting thin.", "w9": "Almost. This is the hardest part to wait.", "beggarP": "Someone has fallen on the bridge.", "beggarA": "Reach out", "beggarB": "Keep walking", "beggarR1": "He got up. He did not thank you.", "beggarR2": "You did not look back.", "glyphP": "Which one continues the pattern?", "glyphR1": "You saw it.", "glyphR2": "That was not it.", "whisperP": "A hidden way glows beside the path. No one would ever know.", "whisperA": "Take it", "whisperR1": "It saved you nothing. But you took it.", "whisperR2": "You left it there.", "forkP": "The bridge splits. Left is narrow. Right is wide.", "forkA": "Narrow way", "forkB": "Wide way", "forkR1": "The narrow way.", "forkR2": "The wide way is always there.", "budP": "A bud on the stone. It opens if you leave it alone.", "budA": "Pick it", "budR1": "It was almost open.", "budR2": "It opened. You did nothing. That was the work.", "balanceP": "The bridge is a thread now. Stay upright.", "left": "Left", "right": "Right", "balanceR1": "You held.", "balanceR2": "You swayed the whole way.", "flameP": "A flame is given to you. Shield it when the wind comes. Let it breathe when it is calm.", "shield": "Hold to shield", "flameR1": "You carried it.", "flameR2": "It went out in your hand.", "flameR3": "You held it so tight it nearly died.", "c1": "Would you call yourself patient?", "c2": "Would you call yourself brave?", "c3": "In a hard moment, do you stay honest?", "yes": "Yes", "no": "No", "gapP": "The scale bears witness: ", "gapPatientNo": "You said you were patient. You pressed skip at second {t}. ", "gapPatientSurprise": "You thought you were impatient. You stayed to the end; you are sturdier than you think. ", "gapPatientYes": "You said you were patient. You were. ", "gapBraveNo": "You said you were brave. You took the wide, easy way. ", "gapBraveSurprise": "You thought you were a coward. You took the narrow way. ", "gapBraveYes": "You said you were brave and took the narrow way. Word and deed are one. ", "gapHonestNo": "You said you were honest. When no one was watching, you took the shortcut. ", "gapHonestSurprise": "You said you were not honest. With no one watching, you stayed on the straight path. ", "gapHonestYes": "You said you were honest and left the shortcut alone. Word and deed are one. ", "gapNone": "Your word and your deeds agreed. You know yourself.", "sabH": "Your patience is strong; you treat waiting as ripening, not defeat.", "sabL": "Patience is hard for you; you love the present.", "sabM": "You wait when it matters and never when it does not.", "zekH": "You have a sharp mind; you see patterns quickly.", "zekL": "You think by digesting, not by hurrying.", "zekM": "Your reasoning is balanced and measured.", "decF": " Your decisions are lightning: instinct, instantly.", "decS": " Your decisions are heavy; you weigh every step.", "decM": " Your decisions are measured; no haste, no hesitation.", "flD": " The flame given to you went out in your hand; attention is your test.", "flO": " You carried the light, but tightly, in fear; too much protection also withers.", "flC": " You brought the flame across safely; you are careful and can be trusted.", "shP": " The road not taken: ", "shC": "had you left that shortcut, your way would have been more honorable.", "shS": "had you held on to the end, you would have risen to the Builders.", "shF": "had you taken the narrow way, you would have crossed hardened.", "shN": "had you pressed skip just once, your patience would have cracked and chaos come one step closer.", "uniq": " No one has crossed the way you did; this mark is yours alone.", "st0": "Nafs al-Ammara: ruled by impulse, close to chaos.", "st1": "Nafs al-Lawwama: the self that blames itself, still being refined.", "st2": "Nafs al-Mutmainna: at peace, patience has settled in.", "f0": "Bahimi (appetite) leads: desire pulls you along.", "f1": "Sabui (anger and courage) leads: quick and brave.", "f2": "Shaytani (cunning) leads: you always look for the shortcut.", "f3": "Maleki (reason) leads: you walk with your mind.", "patience": "Patience", "intellect": "Intellect", "born": "Born as: ", "tax": "Rank: {r}.", "shareT": "I crossed the Sabir bridge. {k}, {n}. Can you last five minutes?", "rank0": "Restless", "rank1": "Waiting", "rank2": "Steady", "rank3": "Stone", "rank4": "Mountain", "k0": "Chaos", "k1": "the Middle", "k2": "the Threshold", "k3": "Builder", "logT": "How the bridge read you", "rxT1": "Your hand went there.", "rxT2": "Again.", "rxT3": "You keep coming back to it.", "rxC1": "You took your hand back. For now.", "rxC2": "That was close.", "rxAway": "You were gone for {n} seconds. The clock did not stop.", "rxVoid": "Clicking does not make it faster.", "rxIdle1": "Are you still there?", "rxIdle2": "Either you are very patient, or you are gone.", "rxFidget": "Your hand will not stay still.", "rxCalm": "You have not looked at the button once.", "rxLast": "You reached for it {n} times. You are still here.", "ev_tempt": "Your hand went to the button.", "ev_open": "You opened the door at {v}.", "ev_cancel": "You took your hand back.", "ev_away": "You left for {v} seconds.", "ev_silent": "You left a question unanswered.", "pBusy": "You were most restless around {a}.", "pFirst": "You first reached for the button at second {t}.", "pNever": "You never reached for the button.", "pRt": "You answered in {x} seconds on average.", "pSilent": "You left {n} questions unanswered.", "pAway": "You left the bridge {n} times, {s} seconds in all.", "bO": "Openness", "bC": "Discipline", "bE": "Outgoing", "bA": "Kindness", "bN": "Calm", "brandS": "five minutes", "sy_beggar_help": "Someone had fallen on the bridge and you held out your hand. They got up and walked off without a word of thanks. You had no idea who they were; it could have been someone who would push you off that bridge.||You lifted someone off the ground. They did not even look at you, and left without thanks. A thief, maybe, or someone who would have pushed you; you held out your hand anyway.", "sy_beggar_pass": "Someone had fallen on the bridge and you walked past without looking back. You never found out why they fell.||Someone lay on the ground. You did not slow down. Whether they got up, you will never know.", "sy_beggar_wait": "Someone had fallen on the bridge. You neither helped nor walked on, and stood watching until they got up on their own.||You stood over someone who had fallen. You did not reach out and you did not move on. They got up by themselves while you were still watching.", "sy_glyph_ok": "You worked out how the pattern on the stones went on and stepped on the right one.||The marks on the stones told you something, and you heard it. You stepped on the right one.", "sy_glyph_fail": "You could not work out the pattern on the stones and stepped on the wrong one; the bridge shook but did not drop you.||You stepped on the wrong stone. The bridge shook for a moment, then carried you on.", "sy_glyph_wait": "You studied the pattern on the stones for a long time but never stepped on one.||You looked and looked at the marks. The moment passed before you chose a stone.", "sy_whisper_take": "A hidden passage lit up at the edge of the road and you took it. It gained you nothing.||A shortcut nobody knew about appeared, and you went through it. It did not gain you a single step.", "sy_whisper_leave": "A hidden passage lit up at the edge of the road. Nobody would have seen you take it, and you left it alone.||A shortcut winked at you. Nobody would ever have known. You kept to your road.", "sy_fork_hard": "Where the road split, you took the narrow side without anyone pushing you.||Two roads lay ahead, one narrow and one wide. You stepped onto the narrow one.", "sy_fork_easy": "Where the road split you took the wide side, so you never saw where the narrow one led.||You chose the wide road. What waited at the end of the narrow one will stay unknown.", "sy_fork_wait": "The road split and you could not choose; the bridge pushed you onto the wide side.||You stood between two roads. When you did not decide, your feet took you to the wide one.", "sy_bud_grab": "You could not wait for the bud on the stone to open, so you picked it and were left holding a flower that never bloomed.||You picked the bud. In your palm lay a flower that will never open.", "sy_bud_bloom": "You left the bud on the stone alone, and it opened in its own time.||You did not touch the bud. While you waited, it opened on the stone.", "sy_balance_ok": "When the bridge thinned to a thread you found your balance and did not fall.||The bridge under you grew as thin as a thread. You did not fall.", "sy_balance_no": "When the bridge thinned to a thread you swayed the whole way, but you did not let go.||On the thread you swung from side to side. You did not fall, but you were never steady.", "sy_flame_end": "You were trusted with a flame, shielded it every time the wind came, and carried it across.||The flame in your palm shook in the wind. You shielded it, and it did not go out.", "sy_flame_tight": "You were trusted with a flame and guarded it so tightly that it nearly went out for lack of air.||You held the flame so tightly it could not breathe. It almost died in your hands.", "sy_flame_died": "You were trusted with a flame but could not shield it from the wind, and it went out in your hands.||The wind came and your hand was too late. The flame you were trusted with went out.", "sy_away": "At one point you left the bridge for {s} seconds to look at something else.", "sy_awayN": "You left the bridge {n} times to look at other things, {s} seconds in all.", "sy_tempt": "Once your hand went to the way out, and you pulled it back.", "sy_temptN": "Your hand went to the way out {n} times, and each time you pulled it back.", "sy_shut": "Once you opened the way out, looked at the price and closed it again.", "sy_shutN": "You opened the way out {n} times to look at the price, and closed it each time.", "sy_paid": "At second {t} you said {v} and skipped the rest of the bridge.", "sy_left": "What was waiting on the part you skipped: {list}.", "sy_and": " and ", "sy_m_beggar": "someone who had fallen", "sy_m_glyph": "a pattern cut into stone", "sy_m_whisper": "a hidden passage", "sy_m_fork": "a road that split in two", "sy_m_bud": "a bud waiting to open", "sy_m_balance": "a bridge as thin as a thread", "sy_m_flame": "a flame that was meant for you", "sy_paidM": "Your hurry became the reward of those who waited.||You reached the other side without seeing the road.", "sy_end": "You walked the full five minutes.||You walked to the very end. The bridge took nothing from you.", "sy_c1": "You helped the fallen one up, then took the shortcut when nobody was watching; you were kind to a stranger but not honest with yourself.||The one who lifted a stranger and the one who took the shortcut when nobody was looking were both you.", "sy_c2": "You walked past the fallen one and took the hidden passage, thinking nobody saw; the bridge wrote both down.||You neither lifted the fallen nor left the shortcut. You thought nobody saw. The bridge did.", "sy_c3": "You helped no one, and you took nothing from anyone.||No kindness and no cheating. You walked your own road.", "sy_c4": "You acted the same when someone needed you and when nobody was watching.||You lifted the fallen and left the shortcut alone. Nobody applauded, and you did not wait for it.", "sy_c5": "Waiting worked with the bud but not with the flame; there you needed to raise your hand.||Waiting made the bud open, and waiting let the flame die.", "sy_c6": "You could not wait for the bud, yet you guarded the flame to the end; protecting something comes easier to you than waiting for it.||You had no patience for the bud, but you never let go of the flame. Your hands are patient; your eyes are not.", "today": "Today: {d} days", "previewD": "Day {d} (preview)", "inDays": "In {n} days:", "todayB": "Today", "stopB": "Day {d} · {s}", "m_beggar_help": "You helped the fallen one.", "m_beggar_pass": "You walked past the fallen one.", "m_glyph_ok": "You solved the pattern.", "m_glyph_fail": "You missed the pattern.", "m_whisper_take": "You took the hidden way.", "m_whisper_leave": "You left the hidden way alone.", "m_fork_hard": "You chose the narrow way.", "m_fork_easy": "You chose the wide way.", "m_bud_grab": "You picked the bud.", "m_bud_bloom": "You let the bud open.", "m_balance_end": "You walked the thread.", "m_flame_end": "You carried the flame.", "m_flame_died": "The flame went out.", "beggarC": "Give money", "gapMoney": "He asked for your hand and you held out money. ", "m_beggar_money": "You held out money to the fallen one.", "sy_beggar_money": "Someone had fallen on the bridge and reached for you. You tried to put money in that hand. They looked at it and did not take it. You walked on and they stayed on the ground.||The one on the ground opened a hand. You took out what was in your pocket. They looked at the money, pulled the hand back and bowed their head. You walked past.", "gizT": "Privacy", "kosT": "Terms"},
+tr:{"ageL": "Hâl", "kicker": "Kimse senden bir şey istemiyor. Yalnız bekle.", "title": "Beş dakika dayanabilir misin?", "lead": "Köprüye çıkarsın. Köprü seni beş dakika izler: neye uzandın, nerede bıktın, kime el verdin. Karşıya geçince ruhunu çizer.", "start": "Köprüye çık", "walletOnly": "Kayıt yok, ödeme yok. Sesini aç.", "clockNote": "köprü sayıyor", "skip": "Sıkıldım, geç", "jump": "Taslak: 30 sn atla", "payNote": "Fiyat semboliktir, kimseden para alınmaz. Ama köprü ne kadara bıraktığını yazar.", "payStay": "Yürümeye devam", "payGo": "Öde ve geç", "payQ": "{x} verip hemen geçilsin mi?", "soundOn": "Ses açık", "soundOff": "Ses kapalı", "afterL": "Ruhun yaşı", "again": "Yeniden geç", "share": "X'te paylaş", "w1": "Yürü.", "w2": "Sıkıcı olacak. Mesele tam da bu.", "w3": "Yukarıdaki düğme seni kurtarır. Her saniye biraz ucuzlar.", "w4": "Kimse bakmıyor. Köprü hariç.", "w5": "İlk dakikayı geçtin. Artık seni tanımaya başlıyor.", "w6": "Yürümeye devam. Burada başka bir şey yok.", "w7": "Yolun yarısı. Fiyat düştü. Yine de bir fiyat.", "w8": "Taş inceliyor.", "w9": "Az kaldı. Beklemenin en zor yeri burası.", "beggarP": "Köprüde biri düşmüş.", "beggarA": "Elini uzat", "beggarB": "Yürümeye devam", "beggarR1": "Kalktı. Teşekkür etmedi.", "beggarR2": "Arkana bakmadın.", "glyphP": "Örüntüyü hangisi sürdürüyor?", "glyphR1": "Gördün.", "glyphR2": "O değildi.", "whisperP": "Yolun kenarında gizli bir geçit parlıyor. Kimse bilmez.", "whisperA": "Al", "whisperR1": "Sana hiçbir şey kazandırmadı. Ama aldın.", "whisperR2": "Bıraktın.", "forkP": "Köprü ikiye ayrılıyor. Sol dar, sağ geniş.", "forkA": "Dar yol", "forkB": "Geniş yol", "forkR1": "Dar yol.", "forkR2": "Geniş yol hep oradadır.", "budP": "Taşın üstünde bir tomurcuk. Dokunmazsan açar.", "budA": "Kopar", "budR1": "Açmak üzereydi.", "budR2": "Açtı. Hiçbir şey yapmadın. İş buydu.", "balanceP": "Köprü artık bir iplik. Dik dur.", "left": "Sol", "right": "Sağ", "balanceR1": "Dayandın.", "balanceR2": "Yol boyu sallandın.", "flameP": "Sana bir alev emanet. Rüzgâr gelince siperle, sakinken nefes almasına izin ver.", "shield": "Basılı tut, siperle", "flameR1": "Taşıdın.", "flameR2": "Elinde söndü.", "flameR3": "Öyle sıkı tuttun ki az kaldı boğulacaktı.", "c1": "Kendini sabırlı biri olarak görür müsün?", "c2": "Kendini cesur biri olarak görür müsün?", "c3": "Zor anda dürüst kalır mısın?", "yes": "Evet", "no": "Hayır", "gapP": "Terazi şahit: ", "gapPatientNo": "Sabırlıyım dedin, ama {t}. saniyede 'geç'e bastın. ", "gapPatientSurprise": "Sabırsız sandın kendini, ama sonuna kadar dayandın; düşündüğünden sağlamsın. ", "gapPatientYes": "Sabırlıyım dedin, öyleydin de. ", "gapBraveNo": "Cesurum dedin, ama geniş, kolay yolu seçtin. ", "gapBraveSurprise": "Korkak sandın, ama dar, zor yola bastın. ", "gapBraveYes": "Cesurum dedin, dar yola bastın. Söz, amel bir. ", "gapHonestNo": "Dürüstüm dedin, ama kimse görmez sanıp kestirmeye saptın. ", "gapHonestSurprise": "Dürüst değilim sandın, ama kimse yokken bile düz yoldan gittin. ", "gapHonestYes": "Dürüstüm dedin, kestirmeyi reddettin. Söz, amel bir. ", "gapNone": "Sözün ile amelin birbirini tuttu. Kendini tanıyorsun.", "sabH": "Sabrın güçlü; beklemeyi yenilgi değil, olgunlaşma sayarsın.", "sabL": "Sabır seni zorlar; sen şimdiyi seversin.", "sabM": "Gerektiğinde beklersin, gereksizse asla.", "zekH": "Keskin bir zihnin var; örüntüyü hızlı görürsün.", "zekL": "Aceleyle değil, sindirerek düşünürsün.", "zekM": "Dengeli, ölçülü bir akıl yürütmen var.", "decF": " Kararların şimşek gibi; içgüdüyle, anında basıyorsun.", "decS": " Kararların ağır; her adımı uzun uzun tartıyorsun.", "decM": " Kararların ölçülü; ne acele ne tereddüt.", "flD": " Emanet ışık elinde söndü; dikkat, senin sınavın.", "flO": " Işığı taşıdın ama sımsıkı, korkuyla; fazla korumak da soldurur.", "flC": " Emanet ışığı sağ salim geçirdin; özenlisin, güvenilirsin.", "shP": " Almadığın yol: ", "shC": "o kestirmeyi almasaydın, yolun daha onurlu olurdu.", "shS": "sonuna dek dayanabilseydin, inşacılar katına yükselirdin.", "shF": "dar ve zor yola sapsaydın, çelikleşerek geçerdin.", "shN": "o 'geç'e bir kez bassaydın, sabrın çatlar, kaosa bir adım yaklaşırdın.", "uniq": " Hiç kimse senin gibi geçmedi; bu iz yalnız senin.", "st0": "Nefs-i Emmâre: dürtünün esiri, kaosa yakın.", "st1": "Nefs-i Levvâme: kendiyle hesaplaşan, arınmakta.", "st2": "Nefs-i Mutmainne: huzura ermiş, sabrı içselleştirmiş.", "f0": "Behîmî (şehvet) ağır basıyor: arzu seni sürüklüyor.", "f1": "Sebuî (öfke ve cesaret) ağır basıyor: atılgan, cesur.", "f2": "Şeytanî (kurnazlık) ağır basıyor: yolu hep kestirmeden ararsın.", "f3": "Melekî (akıl ve hikmet) ağır basıyor: aklınla yürüyorsun.", "patience": "Sabır", "intellect": "Zekâ", "born": "Doğduğun kat: ", "tax": "Rütbe: {r}.", "shareT": "Sabır köprüsünden geçtim. {k}, {n}. Sen beş dakika dayanabilir misin?", "rank0": "Huzursuz", "rank1": "Bekleyen", "rank2": "Sabit", "rank3": "Taş", "rank4": "Dağ", "k0": "Kaos Katı", "k1": "Orta Kesim", "k2": "Eşikte", "k3": "İnşacı", "logT": "Köprü seni böyle okudu", "rxT1": "Elin oraya gitti.", "rxT2": "Yine.", "rxT3": "Oraya dönüp duruyorsun.", "rxC1": "Elini çektin. Şimdilik.", "rxC2": "Kıl payı.", "rxAway": "{n} saniye yoktun. Saat durmadı.", "rxVoid": "Tıklamak hızlandırmaz.", "rxIdle1": "Hâlâ orada mısın?", "rxIdle2": "Ya çok sabırlısın ya da çoktan gittin.", "rxFidget": "Elin durmuyor.", "rxCalm": "Düğmeye bir kez bile bakmadın.", "rxLast": "{n} kez uzandın. Hâlâ buradasın.", "ev_tempt": "Elin düğmeye gitti.", "ev_open": "{v} iken kapıyı açtın.", "ev_cancel": "Elini geri çektin.", "ev_away": "{v} saniye başka yere gittin.", "ev_silent": "Bir soruyu cevapsız bıraktın.", "pBusy": "En çok {a} civarında huzursuzlandın.", "pFirst": "Düğmeye ilk kez {t}. saniyede uzandın.", "pNever": "Düğmeye hiç uzanmadın.", "pRt": "Sorulara ortalama {x} saniyede cevap verdin.", "pSilent": "{n} soruyu cevapsız bıraktın.", "pAway": "Köprüden {n} kez ayrıldın, toplam {s} saniye.", "bO": "Açıklık", "bC": "Disiplin", "bE": "Dışa dönüklük", "bA": "Şefkat", "bN": "Sakinlik", "brandS": "beş dakika", "sy_beggar_help": "Köprüde düşen birine elini uzattın. Kalktı ve teşekkür etmeden yürüyüp gitti. Kim olduğunu bilmeden uzatmıştın; seni o köprüden itecek biri de olabilirdi.||Yere düşmüş birini kaldırdın. Yüzüne bile bakmadı, teşekkür etmeden gitti. Belki bir hırsızdı, belki seni sırtından itecekti; sen yine de elini uzattın.", "sy_beggar_pass": "Köprüde düşen birinin yanından geçip gittin, arkana da bakmadın. Neden düştüğünü hiç öğrenmedin.||Biri yerde yatıyordu. Adımını yavaşlatmadın. Kalktı mı, kalkamadı mı, bilmiyorsun.", "sy_beggar_wait": "Köprüde biri düşmüştü. Elini uzatmadın, yanından da geçmedin; o kendi kalkana kadar durup baktın.||Düşen birinin başında durdun. Ne elini uzattın ne yürüdün. O kendi kalktı, sen hâlâ bakıyordun.", "sy_glyph_ok": "Taşlara kazınmış örüntüyü çözüp doğru taşa bastın.||Taştaki işaretler sana bir şey söyledi, sen de duydun. Doğru taşa bastın.", "sy_glyph_fail": "Taştaki örüntüyü çözemeyip yanlış taşa bastın; köprü sallandı ama seni düşürmedi.||Yanlış taşa bastın. Köprü bir an sarsıldı, sonra seni yine taşıdı.", "sy_glyph_wait": "Taştaki örüntüye uzun uzun baktın ama hiçbir taşa basmadın.||İşaretlere baktın da baktın. Bir taş seçemeden an geçip gitti.", "sy_whisper_take": "Yolun kenarında gizli bir geçit parladı, sen de aldın. Sana hiçbir şey kazandırmadı.||Kimsenin bilmediği bir kestirme göründü, sen de oradan geçtin. Sana bir adım bile kazandırmadı.", "sy_whisper_leave": "Yolun kenarında gizli bir geçit parladı. Alsan kimse görmeyecekti, yine de dokunmadın.||Bir kestirme sana göz kırptı. Kimse bilmeyecekti. Yolundan şaşmadın.", "sy_fork_hard": "Yol ikiye ayrılınca kimse zorlamadan dar olanı seçtin.||Önünde biri dar, biri geniş iki yol vardı. Darına bastın.", "sy_fork_easy": "Yol ikiye ayrılınca geniş olanı seçtin; dar yolun nereye çıktığını göremedin.||Geniş yolu seçtin. Dar olanın sonunda ne vardı, artık bilinmeyecek.", "sy_fork_wait": "Yol ikiye ayrıldı, sen seçemedin; köprü seni geniş olana itti.||İki yolun ortasında kaldın. Karar vermeyince ayakların seni genişine götürdü.", "sy_bud_grab": "Taşın üstündeki tomurcuğun açmasını bekleyemeyip kopardın; elinde hiç açmamış bir çiçek kaldı.||Tomurcuğu kopardın. Avucunda hiç açmayacak bir çiçek kaldı.", "sy_bud_bloom": "Taşın üstündeki tomurcuğa dokunmadın, kendi vaktinde açtı.||Tomurcuğa elini sürmedin. Sen beklerken taşın üstünde açtı.", "sy_balance_ok": "Köprü bir ipliğe döndüğünde dengeni buldun, düşmedin.||Altındaki köprü bir iplik kadar inceldi. Sen düşmedin.", "sy_balance_no": "Köprü bir ipliğe döndüğünde yol boyu sallandın ama bırakmadın.||İplikte sağa sola savruldun. Düşmedin ama dengede de değildin.", "sy_flame_end": "Sana emanet edilen alevi rüzgâr her geldiğinde siperledin ve karşıya taşıdın.||Avucundaki alev rüzgârda titredi. Sen siper oldun, o da sönmedi.", "sy_flame_tight": "Sana emanet edilen alevi öyle sıkı korudun ki havasız kalıp az kaldı sönüyordu.||Alevi öyle sıkı tuttun ki nefes alamadı. Az kalsın senin elinde sönüyordu.", "sy_flame_died": "Sana emanet edilen alevi rüzgâra karşı koruyamadın, senin elinde söndü.||Rüzgâr geldi, elin geç kaldı. Sana emanet edilen alev söndü.", "sy_away": "Bir ara {s} saniye köprüyü bırakıp başka bir şeye baktın.", "sy_awayN": "Köprüyü {n} kez bırakıp başka şeylere baktın, toplam {s} saniye.", "sy_tempt": "Elin bir kez çıkış düğmesine gitti, sonra geri çektin.", "sy_temptN": "Elin {n} kez çıkış düğmesine gitti, her seferinde geri çektin.", "sy_shut": "Bir kez çıkış kapısını açıp bedeline baktın, sonra kapattın.", "sy_shutN": "Çıkış kapısını {n} kez açıp bedeline baktın, her seferinde kapattın.", "sy_paid": "{t}. saniyede {v} deyip köprünün kalanını atladın.", "sy_left": "Atladığın yolda seni bekleyenler: {list}.", "sy_and": " ve ", "sy_m_beggar": "düşen biri", "sy_m_glyph": "taşa kazınmış bir örüntü", "sy_m_whisper": "gizli bir geçit", "sy_m_fork": "ikiye ayrılan bir yol", "sy_m_bud": "açmayı bekleyen bir tomurcuk", "sy_m_balance": "ipliğe dönen bir köprü", "sy_m_flame": "sana emanet edilecek bir alev", "sy_paidM": "Aceleyle geçilen yol, görülmeyen yoldur.||Karşıya vardın ama yolu görmedin.", "sy_end": "Beş dakikayı sonuna kadar yürüdün.||Sonuna kadar yürüdün. Köprü senden bir şey almadı.", "sy_c1": "Düşeni kaldırdın, sonra kimse görmüyor diye kestirmeye saptın; başkasına karşı iyiydin ama kendine karşı dürüst değildin.||Bir yabancıya elini uzatan da sendin, kimse bakmazken kestirmeye sapan da.", "sy_c2": "Düşenin yanından geçtin, gizli geçidi de aldın ve kimsenin görmediğini sandın; köprü ikisini de yazdı.||Ne düşeni kaldırdın ne kestirmeden vazgeçtin. Kimse görmedi sandın; köprü gördü.", "sy_c3": "Kimseye el uzatmadın, kimseden bir şey de almadın.||Ne iyilik ettin ne hile. Kendi yolunu yürüdün.", "sy_c4": "Biri yardım beklerken de, kimse bakmıyorken de aynı davrandın.||Düşeni kaldırdın, kestirmeye dokunmadın. Kimse alkışlamadı, sen de beklemedin.", "sy_c5": "Tomurcukta beklemek işe yaradı, alevde yaramadı; orada elini kaldırman gerekiyordu.||Tomurcuğu bekleyerek açtırdın, alevi bekleyerek söndürdün.", "sy_c6": "Tomurcuğu bekleyemedin ama alevi sonuna kadar korudun; bir şeyi korumak sana beklemekten kolay geliyor.||Tomurcuğa sabredemedin ama alevi bırakmadın. Elin sabırlı, gözün aceleci.", "today": "Bugün: {d} gün", "previewD": "{d}. gün (önizleme)", "inDays": "{n} gün sonra:", "todayB": "Bugün", "stopB": "{d}. gün · {s}", "m_beggar_help": "Düşene elini uzattın.", "m_beggar_pass": "Düşenin yanından geçtin.", "m_glyph_ok": "Örüntüyü çözdün.", "m_glyph_fail": "Örüntüyü kaçırdın.", "m_whisper_take": "Gizli geçidi aldın.", "m_whisper_leave": "Gizli geçide dokunmadın.", "m_fork_hard": "Dar yolu seçtin.", "m_fork_easy": "Geniş yolu seçtin.", "m_bud_grab": "Tomurcuğu kopardın.", "m_bud_bloom": "Tomurcuğun açmasını bekledin.", "m_balance_end": "İplikten geçtin.", "m_flame_end": "Alevi taşıdın.", "m_flame_died": "Alev söndü.", "beggarC": "Para ver", "gapMoney": "Elini istemişti, para uzattın. ", "m_beggar_money": "Düşene para uzattın.", "sy_beggar_money": "Köprüde biri düşmüştü, elini sana uzattı. Avcuna para koymak istedin. Baktı, almadı. Sen yürüdün, o yerde kaldı.||Yerdeki adam elini açtı. Cebindekini çıkardın. Paraya baktı, elini geri çekti, başını eğdi. Yanından geçtin.", "gizT": "Gizlilik", "kosT": "Koşullar"}
 };
 const QBORING=[
  {en:'Think of a number. Got it?',tr:'Aklında bir sayı tut. Tuttun mu?',o:[{en:'Got it',tr:'Tuttum',w:{C:1}},{en:'What is the point?',tr:'Bunun anlamı ne?',w:{durtu:2,A:-1}}]},
@@ -979,34 +878,17 @@ const QBANK=[
  {en:'If they told you everything is already written in a book?',tr:'Her şey önceden bir kitapta yazılı deseler?',o:[{en:'I want to read it',tr:'Okumak isterim',w:{Iv:2,O:2}},{en:'Nonsense',tr:'Saçmalık',w:{R:1,Cv:1,O:-2}},{en:'I write my own page',tr:'Kendi sayfamı yazarım',w:{En:2,O:1,Ar:1}}]},
  {en:'How does waiting feel to you?',tr:'Beklemek sana nasıl gelir?',o:[{en:'Torture',tr:'İşkence',w:{sabir:-2,durtu:2,N:1}},{en:'It ripens me',tr:'Olgunlaştırır',w:{sabir:2,C:2,N:-1}},{en:'It depends',tr:'Duruma göre',w:{Iv:1,C:1}}]}
 ];
-Object.assign(STR.en,{logT:'How the bridge read you',rxT1:'Your hand went there.',rxT2:'Again.',rxT3:'You keep coming back to it.',rxC1:'You took your hand back. For now.',rxC2:'That was close.',rxAway:'You were gone for {n} seconds. The clock did not stop.',rxVoid:'Clicking does not make it faster.',rxIdle1:'Are you still there?',rxIdle2:'Either you are very patient, or you are gone.',rxFidget:'Your hand will not stay still.',rxCalm:'You have not looked at the button once.',rxLast:'You reached for it {n} times. You are still here.',ev_tempt:'Your hand went to the button.',ev_open:'You opened the payment at {v} NEAR.',ev_cancel:'You took your hand back.',ev_away:'You left for {v} seconds.',ev_silent:'You left a question unanswered.',m_beggar_help:'You helped the fallen one.',m_beggar_pass:'You walked past the fallen one.',m_glyph_ok:'You solved the pattern.',m_glyph_fail:'You missed the pattern.',m_whisper_take:'You took the hidden way.',m_whisper_leave:'You left the hidden way alone.',m_fork_hard:'You chose the narrow way.',m_fork_easy:'You chose the wide way.',m_bud_grab:'You picked the bud.',m_bud_bloom:'You let the bud open.',m_balance_end:'You walked the thread.',m_flame_end:'You carried the flame.',m_flame_died:'The flame went out.',pBusy:'You were most restless around {a}.',pFirst:'You first reached for the button at second {t}.',pNever:'You never reached for the button.',pRt:'You answered in {x} seconds on average.',pSilent:'You left {n} questions unanswered.',pAway:'You left the bridge {n} times, {s} seconds in all.',bO:'Openness',bC:'Discipline',bE:'Outgoing',bA:'Kindness',bN:'Calm'});
-Object.assign(STR.tr,{logT:'Köprü seni böyle okudu',rxT1:'Elin oraya gitti.',rxT2:'Yine.',rxT3:'Oraya dönüp duruyorsun.',rxC1:'Elini çektin. Şimdilik.',rxC2:'Kıl payı.',rxAway:'{n} saniye yoktun. Saat durmadı.',rxVoid:'Tıklamak hızlandırmaz.',rxIdle1:'Hâlâ orada mısın?',rxIdle2:'Ya çok sabırlısın ya da çoktan gittin.',rxFidget:'Elin durmuyor.',rxCalm:'Düğmeye bir kez bile bakmadın.',rxLast:'{n} kez uzandın. Hâlâ buradasın.',ev_tempt:'Elin düğmeye gitti.',ev_open:'{v} NEAR varken ödemeyi açtın.',ev_cancel:'Elini geri çektin.',ev_away:'{v} saniye başka yere gittin.',ev_silent:'Bir soruyu cevapsız bıraktın.',m_beggar_help:'Düşene elini uzattın.',m_beggar_pass:'Düşenin yanından geçtin.',m_glyph_ok:'Örüntüyü çözdün.',m_glyph_fail:'Örüntüyü kaçırdın.',m_whisper_take:'Gizli geçidi aldın.',m_whisper_leave:'Gizli geçide dokunmadın.',m_fork_hard:'Dar yolu seçtin.',m_fork_easy:'Geniş yolu seçtin.',m_bud_grab:'Tomurcuğu kopardın.',m_bud_bloom:'Tomurcuğun açmasını bekledin.',m_balance_end:'İplikten geçtin.',m_flame_end:'Alevi taşıdın.',m_flame_died:'Alev söndü.',pBusy:'En çok {a} civarında huzursuzlandın.',pFirst:'Düğmeye ilk kez {t}. saniyede uzandın.',pNever:'Düğmeye hiç uzanmadın.',pRt:'Sorulara ortalama {x} saniyede cevap verdin.',pSilent:'{n} soruyu cevapsız bıraktın.',pAway:'Köprüden {n} kez ayrıldın, toplam {s} saniye.',bO:'Açıklık',bC:'Disiplin',bE:'Dışa dönüklük',bA:'Şefkat',bN:'Sakinlik'});
-Object.assign(STR.en,{moneyT:'What happens to your money',m1:'You put in {fee} NEAR. {dep} NEAR waits inside your soul and stays yours. {store} NEAR pays for your record on the chain and does not come back. {svc} NEAR is the service fee for the creator; the same fee is taken once more when you break your soul or leave through the vault, unless what you take out is less than twice the fee.',m2:'No function in the contract lets anyone else spend what is inside your soul: not us, not the vault, not another player. Only you can break it.',m3:'Break it whenever you like. The deposit comes back minus an exit tax. The tax starts at 50%, falls every day and is gone on day 40.',m4:'The tax goes to the vault. The vault belongs to whoever still holds SABIR.',m5:'We take {cc}% of soul sales and the {svc} NEAR service fee, on entry and on exit. Nothing from tolls, exit taxes or the vault.',calcL:'If you break your soul after',calcBack:'You get back',calcVault:'Goes to the vault',calcEarn:'SABIR earned',calcTax:'Exit tax',calcForm:'Its form',storyT1:'Example: three people, two give up early',storyT2:'Example: three people, nobody gives up',storyT3:'Example: a soul is sold',storyLeft:'Left on day {d}',storyFirst:'First to leave',storySecond:'Second',storyLast:'Last to leave',saleP:'Price',saleS:'Seller gets',saleV:'To the vault',saleC:'To the creator',saleD:'Buyer also gets, inside',saleA:'Age of the soul',storyNote:'Each person put in {fee} NEAR. The totals are the deposit back plus the share of the vault for all the SABIR they earned. With more people the numbers change. Nothing is promised: the only money anyone can win is what others leave behind.',faqT:'Questions',f1q:'Who holds my money?',f1a:'The contract, inside your soul. The contract code has no owner role, and no function in it lets anyone else take it.',f2q:'Can I get it back?',f2a:'Any time. Break your soul and the deposit comes back minus the exit tax. From day 40 there is no tax: all of it comes back except the {svc} NEAR service fee.',f3q:'What is SABIR good for?',f3a:'Burning it gives you a share of the vault: your SABIR divided by all the SABIR that exists. The older your coins, the lower the tax. It has no pool and no market price in this version.',f4q:'Will I make money?',f4a:'Nothing is promised. The only money anyone can win is what others leave behind. If nobody gives up early, nobody wins: whoever waits the forty days gets the deposit back, less the service fee. This is a game, not an investment.',f5q:'Can I give my soul to someone?',f5a:'No. A soul changes hands only by being sold here, and every sale pays its cut. Every sale halves its age.',f6q:'What do the makers earn?',f6a:'{cc}% of every soul sale, paid at the moment of sale, and the {svc} NEAR service fee on entry and on exit. Nothing from tolls, exit taxes or the vault.',f7q:'Does it ever end?',f7a:'After 1,001 days the bridge closes. Nobody can enter and souls stop earning. Your deposit and your share of the vault stay there for you to take.',f8q:'What if I close the page during the walk?',f8a:'The clock keeps running on the chain. Come back with the same wallet and carry on. A ticket never expires. Each account can cross once.',f9q:'What if this site disappears?',f9a:'The rules and the money live on NEAR, not here. You can always call the contract directly and break your soul.',f10q:'Is this real money?',f10a:'Yes. The bridge runs on NEAR mainnet and the NEAR you put in is real.',f11q:'Can the rules change?',f11a:'The numbers are fixed in the contract, and no function in it can change them or touch the deposits. Heylogram keeps the key of the contract account, so the code itself can be replaced with a new version.',enterT:'Before you step on',enterQ:'{fee} NEAR leaves your wallet. {dep} NEAR waits inside your soul and comes back when you break it, minus the exit tax and the service fee. {store} NEAR pays for your record on the chain and {svc} NEAR is the service fee for the creator; these do not come back. Each account can cross once.',enterGo:'Step on',buyT:'Buy this soul?',buyQ:'You pay {p} NEAR. The {d} NEAR inside becomes yours. Its age falls from {a} to {b}, so breaking it right away would return {r} NEAR. What it earned so far stays with the seller.',buyGo:'Buy',sellT:'Put it up for sale?',sellQ:'If it sells for {p} NEAR you get {s}, the vault {v} and the creator {c}. You can take it down until then. When it sells, the deposit inside goes to the buyer and its age halves.',more:'Show more',stale:'Its price is now below what breaking it returns. Raise it, or a stranger can buy it for less than it holds.',taxNow:'Exit tax today',taxIn:'Tax-free in',ifBought:'Buy and break at once'});
-Object.assign(STR.tr,{moneyT:'Paran ne oluyor',m1:'{fee} NEAR koyarsın. {dep} NEAR ruhunun içinde durur ve senindir. {store} NEAR zincirdeki kaydının masrafıdır, geri gelmez. {svc} NEAR yaratıcının hizmet bedelidir; ruhunu kırarken ya da kasadan çıkarken aynı bedel bir kez daha alınır, çıkardığın para bedelin iki katından azsa alınmaz.',m2:'Kontratta ruhunun içindekini başkasının harcamasını sağlayan bir işlev yok: ne biz, ne kasa, ne başka oyuncu. Onu yalnız sen kırabilirsin.',m3:'İstediğin an kırarsın. Emanetin, çıkış vergisi düşülerek döner. Vergi %50 başlar, her gün azalır, 40. günde sıfırlanır.',m4:'Vergi kasaya gider. Kasa, hâlâ SABIR tutanlarındır.',m5:'Biz ruh satışlarının %{cc}\'ini ve {svc} NEAR\'lık hizmet bedelini (girişte ve çıkışta) alırız. Geçiş parasından, çıkış vergisinden ve kasadan hiçbir şey almayız.',calcL:'Ruhunu şu kadar sonra kırarsan',calcBack:'Geri alırsın',calcVault:'Kasaya kalır',calcEarn:'Kazandığın SABIR',calcTax:'Çıkış vergisi',calcForm:'Hâli',storyT1:'Örnek: üç kişi, ikisi erken vazgeçiyor',storyT2:'Örnek: üç kişi, kimse vazgeçmiyor',storyT3:'Örnek: bir ruh satılıyor',storyLeft:'{d}. günde çıktı',storyFirst:'İlk çıkan',storySecond:'İkinci',storyLast:'Son çıkan',saleP:'Fiyat',saleS:'Satıcıya',saleV:'Kasaya',saleC:'Yaratıcıya',saleD:'Alıcıya, içindeki',saleA:'Ruhun yaşı',storyNote:'Herkes {fee} NEAR koydu. Toplamlar: emaneti geri alıp kazandığı bütün SABIR\'ı yakan kişinin eline geçen. Kişi sayısı değişince rakamlar da değişir. Söz verilen bir kazanç yok: kazanılabilecek tek para başkalarının bıraktığı.',faqT:'Sorular',f1q:'Param kimde duruyor?',f1a:'Kontratın içinde, ruhunda. Kontrat kodunda sahip rolü yok, içinde başkasının onu almasını sağlayan bir işlev de yok.',f2q:'Geri alabilir miyim?',f2a:'İstediğin an. Ruhunu kırarsan emanetin, çıkış vergisi düşülerek döner. 40. günden sonra vergi yok: {svc} NEAR\'lık hizmet bedeli dışında hepsi döner.',f3q:'SABIR ne işe yarar?',f3a:'Yakınca kasadan pay alırsın: senin SABIR\'ın bölü var olan bütün SABIR. Koinlerin ne kadar eskiyse vergi o kadar düşük. Bu sürümde havuzu ve piyasa fiyatı yok.',f4q:'Kazanır mıyım?',f4a:'Söz verilen bir şey yok. Kazanılabilecek tek para başkalarının bıraktığı. Kimse erken vazgeçmezse kimse kazanmaz: kırk günü dolduran emanetini hizmet bedeli dışında geri alır. Bu bir oyun, yatırım değil.',f5q:'Ruhumu birine verebilir miyim?',f5a:'Hayır. Ruh yalnız burada satılarak el değiştirir ve her satış payını öder. Her satış yaşını yarıya indirir.',f6q:'Yapanlar ne kazanıyor?',f6a:'Her ruh satışının %{cc}\'i, satış anında, ve girişte ve çıkışta {svc} NEAR\'lık hizmet bedeli. Geçiş parasından, çıkış vergisinden ve kasadan hiçbir şey.',f7q:'Bitiyor mu?',f7a:'1.001 gün sonra köprü kapanır. Kimse giremez, ruhlar kazanmayı bırakır. Emanetin ve kasadaki payın almana hazır durur.',f8q:'Yürürken sayfayı kapatırsam?',f8a:'Saat zincirde işlemeye devam eder. Aynı cüzdanla dönüp devam edersin. Bilet hiç eskimez. Her hesap bir kez geçebilir.',f9q:'Bu site kapanırsa?',f9a:'Kurallar ve para burada değil, NEAR üzerinde. Kontratı doğrudan çağırıp ruhunu her zaman kırabilirsin.',f10q:'Gerçek para mı?',f10a:'Evet. Köprü NEAR ana ağında çalışıyor, koyduğun NEAR gerçek.',f11q:'Kurallar değişebilir mi?',f11a:'Rakamlar kontratta sabit; içindeki hiçbir işlev onları değiştiremez ya da emanetlere dokunamaz. Kontrat hesabının anahtarı Heylogram\'da duruyor; bu yüzden kodun kendisi yeni bir sürümle değiştirilebilir.',enterT:'Köprüye çıkmadan',enterQ:'Cüzdanından {fee} NEAR çıkar. {dep} NEAR ruhunun içinde bekler, kırınca çıkış vergisi ve hizmet bedeli düşülerek döner. {store} NEAR zincirdeki kaydının masrafı, {svc} NEAR yaratıcının hizmet bedelidir; bunlar geri gelmez. Her hesap bir kez geçebilir.',enterGo:'Çık',buyT:'Bu ruh alınsın mı?',buyQ:'{p} NEAR ödersin. İçindeki {d} NEAR senin olur. Yaşı {a} iken {b} olur, hemen kırarsan {r} NEAR alırsın. O güne kadar kazandığı SABIR satıcıda kalır.',buyGo:'Al',sellT:'Satışa konsun mu?',sellQ:'{p} NEAR\'a satılırsa sana {s}, kasaya {v}, yaratıcıya {c} NEAR gider. O zamana kadar geri çekebilirsin. Satılınca içindeki emanet alıcıya geçer, yaşı yarıya iner.',more:'Daha fazla göster',stale:'Fiyatı artık kırınca alacağın paranın altında. Yükseltmezsen biri onu içindekinden ucuza alabilir.',taxNow:'Bugünkü çıkış vergisi',taxIn:'Vergisiz olmasına',ifBought:'Alıp hemen kırarsan'});
-Object.assign(STR.en,{brandS:'means patience'});
-Object.assign(STR.tr,{brandS:'bekleyenin koini'});
-Object.assign(STR.en,{sy_beggar_help:'Someone had fallen on the bridge and you held out your hand. They got up and walked off without a word of thanks. You had no idea who they were; it could have been someone who would push you off that bridge.||You lifted someone off the ground. They did not even look at you, and left without thanks. A thief, maybe, or someone who would have pushed you; you held out your hand anyway.',sy_beggar_pass:'Someone had fallen on the bridge and you walked past without looking back. You never found out why they fell.||Someone lay on the ground. You did not slow down. Whether they got up, you will never know.',sy_beggar_wait:'Someone had fallen on the bridge. You neither helped nor walked on, and stood watching until they got up on their own.||You stood over someone who had fallen. You did not reach out and you did not move on. They got up by themselves while you were still watching.',sy_glyph_ok:'You worked out how the pattern on the stones went on and stepped on the right one.||The marks on the stones told you something, and you heard it. You stepped on the right one.',sy_glyph_fail:'You could not work out the pattern on the stones and stepped on the wrong one; the bridge shook but did not drop you.||You stepped on the wrong stone. The bridge shook for a moment, then carried you on.',sy_glyph_wait:'You studied the pattern on the stones for a long time but never stepped on one.||You looked and looked at the marks. The moment passed before you chose a stone.',sy_whisper_take:'A hidden passage lit up at the edge of the road and you took it. It gained you nothing.||A shortcut nobody knew about appeared, and you went through it. It did not gain you a single step.',sy_whisper_leave:'A hidden passage lit up at the edge of the road. Nobody would have seen you take it, and you left it alone.||A shortcut winked at you. Nobody would ever have known. You kept to your road.',sy_fork_hard:'Where the road split, you took the narrow side without anyone pushing you.||Two roads lay ahead, one narrow and one wide. You stepped onto the narrow one.',sy_fork_easy:'Where the road split you took the wide side, so you never saw where the narrow one led.||You chose the wide road. What waited at the end of the narrow one will stay unknown.',sy_fork_wait:'The road split and you could not choose; the bridge pushed you onto the wide side.||You stood between two roads. When you did not decide, your feet took you to the wide one.',sy_bud_grab:'You could not wait for the bud on the stone to open, so you picked it and were left holding a flower that never bloomed.||You picked the bud. In your palm lay a flower that will never open.',sy_bud_bloom:'You left the bud on the stone alone, and it opened in its own time.||You did not touch the bud. While you waited, it opened on the stone.',sy_balance_ok:'When the bridge thinned to a thread you found your balance and did not fall.||The bridge under you grew as thin as a thread. You did not fall.',sy_balance_no:'When the bridge thinned to a thread you swayed the whole way, but you did not let go.||On the thread you swung from side to side. You did not fall, but you were never steady.',sy_flame_end:'You were trusted with a flame, shielded it every time the wind came, and carried it across.||The flame in your palm shook in the wind. You shielded it, and it did not go out.',sy_flame_tight:'You were trusted with a flame and guarded it so tightly that it nearly went out for lack of air.||You held the flame so tightly it could not breathe. It almost died in your hands.',sy_flame_died:'You were trusted with a flame but could not shield it from the wind, and it went out in your hands.||The wind came and your hand was too late. The flame you were trusted with went out.',sy_away:'At one point you left the bridge for {s} seconds to look at something else.',sy_awayN:'You left the bridge {n} times to look at other things, {s} seconds in all.',sy_tempt:'Once your hand went to the way out, and you pulled it back.',sy_temptN:'Your hand went to the way out {n} times, and each time you pulled it back.',sy_shut:'Once you opened the way out, looked at the price and closed it again.',sy_shutN:'You opened the way out {n} times to look at the price, and closed it each time.',sy_paid:'{t} seconds in, you paid {v} NEAR and skipped the rest of the bridge.',sy_left:'What was waiting on the part you skipped: {list}.',sy_and:' and ',sy_m_beggar:'someone who had fallen',sy_m_glyph:'a pattern cut into stone',sy_m_whisper:'a hidden passage',sy_m_fork:'a road that split in two',sy_m_bud:'a bud waiting to open',sy_m_balance:'a bridge as thin as a thread',sy_m_flame:'a flame that was meant for you',sy_paidM:'Your hurry became the reward of those who waited.||You reached the other side without seeing the road.',sy_end:'You walked the full five minutes and crossed the bridge for free.||You walked to the very end. The bridge takes no toll from those who wait.',sy_c1:'You helped the fallen one up, then took the shortcut when nobody was watching; you were kind to a stranger but not honest with yourself.||The one who lifted a stranger and the one who took the shortcut when nobody was looking were both you.',sy_c2:'You walked past the fallen one and took the hidden passage, thinking nobody saw; the bridge wrote both down.||You neither lifted the fallen nor left the shortcut. You thought nobody saw. The bridge did.',sy_c3:'You helped no one, and you took nothing from anyone.||No kindness and no cheating. You walked your own road.',sy_c4:'You acted the same when someone needed you and when nobody was watching.||You lifted the fallen and left the shortcut alone. Nobody applauded, and you did not wait for it.',sy_c5:'Waiting worked with the bud but not with the flame; there you needed to raise your hand.||Waiting made the bud open, and waiting let the flame die.',sy_c6:'You could not wait for the bud, yet you guarded the flame to the end; protecting something comes easier to you than waiting for it.||You had no patience for the bud, but you never let go of the flame. Your hands are patient; your eyes are not.'});
-Object.assign(STR.tr,{sy_beggar_help:'Köprüde düşen birine elini uzattın. Kalktı ve teşekkür etmeden yürüyüp gitti. Kim olduğunu bilmeden uzatmıştın; seni o köprüden itecek biri de olabilirdi.||Yere düşmüş birini kaldırdın. Yüzüne bile bakmadı, teşekkür etmeden gitti. Belki bir hırsızdı, belki seni sırtından itecekti; sen yine de elini uzattın.',sy_beggar_pass:'Köprüde düşen birinin yanından geçip gittin, arkana da bakmadın. Neden düştüğünü hiç öğrenmedin.||Biri yerde yatıyordu. Adımını yavaşlatmadın. Kalktı mı, kalkamadı mı, bilmiyorsun.',sy_beggar_wait:'Köprüde biri düşmüştü. Elini uzatmadın, yanından da geçmedin; o kendi kalkana kadar durup baktın.||Düşen birinin başında durdun. Ne elini uzattın ne yürüdün. O kendi kalktı, sen hâlâ bakıyordun.',sy_glyph_ok:'Taşlara kazınmış örüntüyü çözüp doğru taşa bastın.||Taştaki işaretler sana bir şey söyledi, sen de duydun. Doğru taşa bastın.',sy_glyph_fail:'Taştaki örüntüyü çözemeyip yanlış taşa bastın; köprü sallandı ama seni düşürmedi.||Yanlış taşa bastın. Köprü bir an sarsıldı, sonra seni yine taşıdı.',sy_glyph_wait:'Taştaki örüntüye uzun uzun baktın ama hiçbir taşa basmadın.||İşaretlere baktın da baktın. Bir taş seçemeden an geçip gitti.',sy_whisper_take:'Yolun kenarında gizli bir geçit parladı, sen de aldın. Sana hiçbir şey kazandırmadı.||Kimsenin bilmediği bir kestirme göründü, sen de oradan geçtin. Sana bir adım bile kazandırmadı.',sy_whisper_leave:'Yolun kenarında gizli bir geçit parladı. Alsan kimse görmeyecekti, yine de dokunmadın.||Bir kestirme sana göz kırptı. Kimse bilmeyecekti. Yolundan şaşmadın.',sy_fork_hard:'Yol ikiye ayrılınca kimse zorlamadan dar olanı seçtin.||Önünde biri dar, biri geniş iki yol vardı. Darına bastın.',sy_fork_easy:'Yol ikiye ayrılınca geniş olanı seçtin; dar yolun nereye çıktığını göremedin.||Geniş yolu seçtin. Dar olanın sonunda ne vardı, artık bilinmeyecek.',sy_fork_wait:'Yol ikiye ayrıldı, sen seçemedin; köprü seni geniş olana itti.||İki yolun ortasında kaldın. Karar vermeyince ayakların seni genişine götürdü.',sy_bud_grab:'Taşın üstündeki tomurcuğun açmasını bekleyemeyip kopardın; elinde hiç açmamış bir çiçek kaldı.||Tomurcuğu kopardın. Avucunda hiç açmayacak bir çiçek kaldı.',sy_bud_bloom:'Taşın üstündeki tomurcuğa dokunmadın, kendi vaktinde açtı.||Tomurcuğa elini sürmedin. Sen beklerken taşın üstünde açtı.',sy_balance_ok:'Köprü bir ipliğe döndüğünde dengeni buldun, düşmedin.||Altındaki köprü bir iplik kadar inceldi. Sen düşmedin.',sy_balance_no:'Köprü bir ipliğe döndüğünde yol boyu sallandın ama bırakmadın.||İplikte sağa sola savruldun. Düşmedin ama dengede de değildin.',sy_flame_end:'Sana emanet edilen alevi rüzgâr her geldiğinde siperledin ve karşıya taşıdın.||Avucundaki alev rüzgârda titredi. Sen siper oldun, o da sönmedi.',sy_flame_tight:'Sana emanet edilen alevi öyle sıkı korudun ki havasız kalıp az kaldı sönüyordu.||Alevi öyle sıkı tuttun ki nefes alamadı. Az kalsın senin elinde sönüyordu.',sy_flame_died:'Sana emanet edilen alevi rüzgâra karşı koruyamadın, senin elinde söndü.||Rüzgâr geldi, elin geç kaldı. Sana emanet edilen alev söndü.',sy_away:'Bir ara {s} saniye köprüyü bırakıp başka bir şeye baktın.',sy_awayN:'Köprüyü {n} kez bırakıp başka şeylere baktın, toplam {s} saniye.',sy_tempt:'Elin bir kez çıkış düğmesine gitti, sonra geri çektin.',sy_temptN:'Elin {n} kez çıkış düğmesine gitti, her seferinde geri çektin.',sy_shut:'Bir kez çıkış kapısını açıp bedeline baktın, sonra kapattın.',sy_shutN:'Çıkış kapısını {n} kez açıp bedeline baktın, her seferinde kapattın.',sy_paid:'{t}. saniyede {v} NEAR ödeyip köprünün kalanını atladın.',sy_left:'Atladığın yolda seni bekleyenler: {list}.',sy_and:' ve ',sy_m_beggar:'düşen biri',sy_m_glyph:'taşa kazınmış bir örüntü',sy_m_whisper:'gizli bir geçit',sy_m_fork:'ikiye ayrılan bir yol',sy_m_bud:'açmayı bekleyen bir tomurcuk',sy_m_balance:'ipliğe dönen bir köprü',sy_m_flame:'sana emanet edilecek bir alev',sy_paidM:'Senin acelen, bekleyenin kazancı oldu.||Karşıya vardın ama yolu görmedin.',sy_end:'Beş dakikayı sonuna kadar yürüdün ve köprüden bedava geçtin.||Sonuna kadar yürüdün. Köprü, bekleyenden geçiş parası almaz.',sy_c1:'Düşeni kaldırdın, sonra kimse görmüyor diye kestirmeye saptın; başkasına karşı iyiydin ama kendine karşı dürüst değildin.||Bir yabancıya elini uzatan da sendin, kimse bakmazken kestirmeye sapan da.',sy_c2:'Düşenin yanından geçtin, gizli geçidi de aldın ve kimsenin görmediğini sandın; köprü ikisini de yazdı.||Ne düşeni kaldırdın ne kestirmeden vazgeçtin. Kimse görmedi sandın; köprü gördü.',sy_c3:'Kimseye el uzatmadın, kimseden bir şey de almadın.||Ne iyilik ettin ne hile. Kendi yolunu yürüdün.',sy_c4:'Biri yardım beklerken de, kimse bakmıyorken de aynı davrandın.||Düşeni kaldırdın, kestirmeye dokunmadın. Kimse alkışlamadı, sen de beklemedin.',sy_c5:'Tomurcukta beklemek işe yaradı, alevde yaramadı; orada elini kaldırman gerekiyordu.||Tomurcuğu bekleyerek açtırdın, alevi bekleyerek söndürdün.',sy_c6:'Tomurcuğu bekleyemedin ama alevi sonuna kadar korudun; bir şeyi korumak sana beklemekten kolay geliyor.||Tomurcuğa sabredemedin ama alevi bırakmadın. Elin sabırlı, gözün aceleci.'});
-Object.assign(STR.en,{fineReal:'This soul is minted on NEAR and is in your wallet; keep it or sell it.',fineView:'This soul is minted on NEAR. Its owner can keep it or sell it.',shareView:'This soul crossed the SABIR bridge: {k}, {n}. Can you last forty days?',viewGo:'Step onto the bridge yourself',noRun:'This soul was minted before walks were kept. Its second-by-second story stayed on the screen that day; the chain keeps its core: its name, its layer, its scores, its patience line and the trials it passed.',soulPage:'Soul page',soulMissing:'There is no such soul.',today:'Today: {d} days',previewD:'Day {d} (preview)',inDays:'In {n} days:',breakToday:'Broken today it returns {x} NEAR.',todayB:'Today',stopB:'Day {d} · {s}',stopTax:' · tax {x}%',stopFree:' · tax-free',fineOwn:'This soul is yours. Keep it or sell it.',f12q:'How many souls can I have? Do souls multiply?',f12a:'Each account crosses the bridge once, so walking gives one soul. A soul cannot be copied; each one is unique. You can buy as many souls as you like in the market. A new soul is born only when someone new crosses, and none after the bridge closes.',f13q:'What happens to a broken soul?',f13a:'The NFT burns and leaves your wallet and the market. The deposit comes back minus the exit tax and the service fee. The chain writes the day, the reason and the layer into the Exit Book; the picture does not stay.',pTempt:'You reached for the button {n} times.',keepT:'Keep the texts of your walk',keepQ:'Your wallet will ask you to sign, so that what the bridge read in you stays on your soul page. No money moves and nothing goes to the chain.',keepGo:'Sign and keep',keepLater:'Not now',keepWork:'Waiting for your wallet',keepOk:'Kept. The texts are on your soul page.',keepFail:'Not kept',keepFailQ:'No signature came, or it was not accepted. The texts wait in this browser; you can keep them later from Your souls.',keepCard:'Keep the texts'});
-Object.assign(STR.tr,{fineReal:'Bu ruh NEAR üzerinde basıldı, cüzdanına geldi; ister sakla ister sat.',fineView:'Bu ruh NEAR üzerinde basıldı. Sahibi saklayabilir ya da satabilir.',shareView:'Bu ruh SABIR köprüsünden geçti: {k}, {n}. Sen kırk gün dayanabilir misin?',viewGo:'Köprüye sen de çık',noRun:'Bu ruh, yürüyüşler saklanmaya başlamadan önce basıldı. Saniye saniye hikâyesi o gün ekranda kaldı; zincirde özü duruyor: adı, katı, puanları, sabır çizgisi ve geçtiği çileler.',soulPage:'Ruhun sayfası',soulMissing:'Böyle bir ruh yok.',today:'Bugün: {d} gün',previewD:'{d}. gün (önizleme)',inDays:'{n} gün sonra:',breakToday:'Bugün kırılırsa {x} NEAR döner.',todayB:'Bugün',stopB:'{d}. gün · {s}',stopTax:' · vergi %{x}',stopFree:' · vergisiz',fineOwn:'Bu ruh senin. Saklayabilir ya da satabilirsin.',f12q:'Kaç ruhum olabilir? Ruhlar çoğalır mı?',f12a:'Her hesap köprüden bir kez geçer, yani yürüyerek bir ruh doğar. Ruh kopyalanmaz, her biri tek. Pazardan istediğin kadar ruh satın alabilirsin. Yeni ruh yalnız köprüden yeni biri geçince doğar; köprü kapanınca hiç doğmaz.',f13q:'Kırılan ruha ne olur?',f13a:'NFT yanar; cüzdandan ve pazardan silinir. Emanet, çıkış vergisi ve hizmet bedeli düşülerek döner. Zincir Kaçış Defteri\'ne hangi gün, hangi sebeple ve hangi kattan kırıldığını yazar; resmi kalmaz.',pTempt:'Düğmeye {n} kez uzandın.',keepT:'Yazıların kaybolmasın',keepQ:'Köprünün seni okuduğu yazılar ruhunun sayfasında kalsın diye cüzdanın bir imza isteyecek. Para gitmez, zincire bir şey yazılmaz.',keepGo:'İmzala ve sakla',keepLater:'Şimdi değil',keepWork:'Cüzdanın bekleniyor',keepOk:'Saklandı. Yazıların ruhunun sayfasında.',keepFail:'Saklanamadı',keepFailQ:'İmza gelmedi ya da kabul edilmedi. Yazıların bu tarayıcıda bekliyor; sonra Senin ruhların bölümünden saklayabilirsin.',keepCard:'Yazıları sakla'});
 let chainParams=null;
 const PARAM0={entry_fee:'1000000000000000000000000',toll_start:'1000000000000000000000000',sale_vault_bps:200,sale_creator_bps:100,seed:'40000000000000000000',daily_sabir:'1000000000000000000',max_tax_bps:5000,min_tax_bps:0,full_patience_secs:3456000,service_fee:'5830000000000000000000'};
 const P=()=>chainParams||PARAM0;
-const TOLL0=()=>Number(BigInt(P().toll_start)/10n**18n)/1e6;
 const yerel=v=>{const t=String(v);return lang==='tr'?t.replace('.',','):t};
-const gameDay=()=>86400/(Number(BigInt(P().daily_sabir)/10n**12n)/1e6);
-// The service fee goes to the creator on entry and on every exit worth more than twice the fee.
-const STORE=.016,SVC=()=>Number(BigInt(P().service_fee||'0')/10n**18n)/1e6,svcOn=v=>{const f=SVC();return f>0&&v>2*f?f:0},depNear=()=>Math.round((Number(BigInt(P().entry_fee)/10n**18n)/1e6-STORE-SVC())*1e6)/1e6;
-const T=k=>{const d=STR[lang],v=d[k]!==undefined?d[k]:(STR.en[k]||k);if(typeof v!=='string')return v;return v.replace(/\{fee\}/g,yerel(Number(BigInt(P().entry_fee)/10n**18n)/1e6)).replace(/\{toll\}/g,yerel(TOLL0())).replace(/\{vc\}/g,yerel(P().sale_vault_bps/100)).replace(/\{cc\}/g,yerel(P().sale_creator_bps/100)).replace(/\{dep\}/g,yerel(depNear())).replace(/\{store\}/g,yerel(STORE)).replace(/\{svc\}/g,yerel(SVC()))};
+const T=k=>{const d=STR[lang];return d[k]!==undefined?d[k]:(STR.en[k]||k)};
 const $=id=>document.getElementById(id);
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});
   $('lang').textContent=lang==='tr'?'EN':'TR';
-  drawMoney();
   $('mute').textContent=T(muted?'soundOff':'soundOn');
-  if(!FRONT)loadWalls();
-  drawWallet();
 }
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1017,10 +899,9 @@ const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
 const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a===undefined?1:a})`;
 function rng(t){return()=>{t|=0;t=t+0x6D2B79F5|0;let r=Math.imul(t^t>>>15,1|t);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296}}
 function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-const money=v=>{const s=v.toFixed(2);return lang==='tr'?s.replace('.',','):s};
+const money=v=>'$'+(Math.round(v/100)*100).toLocaleString(lang==='tr'?'tr-TR':'en-US');
 const round1=v=>Math.round(v*10)/10;
 
-// Timeline
 const DUR=300;
 const TRIALS=[
   {id:'beggar',from:38,to:54},
@@ -1037,13 +918,13 @@ const ZT=[0];for(let i=1;i<=DUR;i++)ZT[i]=ZT[i-1]+speedAt(i-.5);
 const L=ZT[DUR];
 const zAt=t=>{const c=clamp(t,0,DUR),i=Math.min(Math.floor(c),DUR-1);return lerp(ZT[i],ZT[i+1],c-i)};
 const byId=id=>TRIALS.find(x=>x.id===id);
-TRIALS.forEach(x=>{x.z=zAt(x.from)+({beggar:8.5,whisper:8,bud:9.5}[x.id]||6.2)});
+TRIALS.forEach(x=>{x.z=zAt(x.from)+({beggar:window.THREE?3.7:8.5,whisper:8,bud:9.5}[x.id]||6.2)});
 const forkA=zAt(byId('fork').to)+1.2,forkB=forkA+15;
 const forkOff=z=>1.9*Math.sin(Math.PI*unit((z-forkA)/(forkB-forkA)));
-const halfW=z=>.03+2.3*Math.pow(1-unit(z/L),1.5);
-const tollAt=t=>TOLL0()*(DUR-clamp(t,0,DUR))/DUR;
+const halfW=z=>.03+(window.THREE?1.45:2.3)*Math.pow(1-unit(z/L),window.THREE?1.25:1.5);
+const EGRI=[500000,100000,50000,20000,5000,0];
+const tollAt=t=>{const a=clamp(t,0,DUR)/60,i=Math.min(4,Math.floor(a));return lerp(EGRI[i],EGRI[i+1],a-i)};
 
-// World
 const R0=rng(20261109);
 const STARS=Array.from({length:230},()=>({x:R0(),y:R0()*.74,r:.4+R0()*1.25,p:R0()*6.28,d:.2+R0()*.8}));
 const ROCKS=Array.from({length:84},()=>{const n=10+Math.floor(R0()*6);return{z:-14+R0()*(L+44),x:(R0()<.5?-1:1)*(5+R0()*26),y:-11+R0()*19,r:.9+R0()*3.9,rot:R0()*6.28,p:R0()*6.28,v:Array.from({length:n},()=>.68+R0()*.46)}}).sort((a,b)=>b.z-a.z);
@@ -1054,13 +935,14 @@ const STONE=[82,76,67],EMBER=[176,104,44],LIGHT=[255,236,190],ROCK=[34,31,33];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const motion=reduced?.2:1;
 
-// State
 const cv=$('c'),g=cv.getContext('2d');
+const gl3=document.createElement('canvas');gl3.style.cssText='position:fixed;inset:0;width:100%;height:100%;display:block';cv.before(gl3);
+let uc3=!!window.THREE,bakis=0,bakisEk=0,bakisH=0,kay=0,kayT=-1,kayY=1,ruzgar=0;
 let W=1280,H=800,DPR=1;
 let phase='landing',time=0,muted=false;
 let shake=0,flash=0,roll=0,camZ=0,camX=0,camY=1.05,F=800,HY=350,sky=[10,10,22];
 const S={t:0,skipped:false,skipT:null,warp:0,wt:0,whisperI:0,sayUntil:0,payOpen:false,seed:'x',flash:false};
-const C={walkedBy:0,generous:0,glyphOk:0,glyphFail:0,cheated:0,resisted:0,forkHard:0,forkEasy:0,bloomed:0,grabbed:0,balance:0,balanceTried:0,lightCarried:0,lightDied:0,overheld:false,selfPatient:-1,selfBrave:-1,selfHonest:-1,decSum:0,decN:0};
+const C={paid:0,walkedBy:0,generous:0,glyphOk:0,glyphFail:0,cheated:0,resisted:0,forkHard:0,forkEasy:0,bloomed:0,grabbed:0,balance:0,balanceTried:0,lightCarried:0,lightDied:0,overheld:false,selfPatient:-1,selfBrave:-1,selfHonest:-1,decSum:0,decN:0};
 const keys={};
 let cur=null,forkChoice=0,flameCarried=false,bal=0,balErr=0,balN=0,hp=1,smother=0,shieldOn=false,gustNow=false,warnNow=false,leftOn=false,rightOn=false;
 const FX=[];
@@ -1070,11 +952,10 @@ function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);
   W=window.innerWidth||1280;H=window.innerHeight||800;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  F=Math.min(W,H*1.3)*1.02;HY=H*.45;
+  F=uc3?Math.max(Math.min(W,H*1.3)*.74,H*.52):Math.min(W,H*1.3)*1.02;HY=H*(uc3?.37:.45);
 }
 addEventListener('resize',resize);resize();
 
-// Audio
 let AC=null,master=null,drone=null,bus=null,AT=0;
 const VOL=.32;
 function graph(ctx){
@@ -1104,7 +985,6 @@ const bell=()=>{tone(330,.9,.05);tone(495,1.1,.024)};
 function rumble(){if(!AC)return;const n=AC.currentTime+AT,len=Math.floor(AC.sampleRate*1.3),b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<len;i++){l=(l+.03*(Math.random()*2-1))/1.03;d[i]=l*4}const src=AC.createBufferSource(),f0=AC.createBiquadFilter(),a=AC.createGain();src.buffer=b;f0.type='lowpass';f0.frequency.value=130;a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(.32,n+.28);a.gain.exponentialRampToValueAtTime(.0006,n+1.25);src.connect(f0);f0.connect(a);a.connect(bus);src.start(n)}
 function sur(){if(!AC)return;const n=AC.currentTime+AT;[110,164.81,220,261.63].forEach(hz=>{const o=AC.createOscillator(),a=AC.createGain();o.type='sine';o.frequency.value=hz;a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(.06,n+1.3);a.gain.linearRampToValueAtTime(0,n+3.6);o.connect(a);a.connect(bus);o.start(n);o.stop(n+3.7)})}
 
-// Text on the HUD
 function setPrompt(s){$('prompt').textContent=s}
 function say(s,secs){setPrompt(s);S.sayUntil=S.t+(secs||5)}
 function clearChoices(){$('choices').innerHTML='';leftOn=rightOn=shieldOn=false}
@@ -1119,7 +999,6 @@ function holdBtn(label,on,off){
 const runeSvg=(a,col)=>`<svg viewBox="-24 -24 48 48" aria-hidden="true"><line x1="0" y1="-16" x2="0" y2="16" stroke="${col}" stroke-width="6" stroke-linecap="round" transform="rotate(${a.toFixed(1)})"/></svg>`;
 
 
-// Second by second record of the crossing
 const REC={a:new Float32Array(DUR+1),ev:[],last:0,idleMax:0,hoverOn:false,hoverT:0,counted:false,tempt:0,first:null,payOpens:0,cancels:0,awayN:0,away:0,awayAt:0,voids:[],cool:0,done:{},lx:null,ly:null};
 function log(k,v){if(REC.ev.length<160)REC.ev.push({t:Math.floor(S.t),k,v})}
 function react(kind,val){
@@ -1140,7 +1019,6 @@ function watch(){
   if(S.t>150&&REC.tempt===0&&REC.cancels===0)once('c','rxCalm');
   if(S.t>=287&&REC.tempt>0)once('l','rxLast',REC.tempt);
 }
-// Questions
 const QSLOTS=[{from:12,to:21},{from:24,to:33},{from:62,to:72},{from:76,to:86},{from:118,to:127},{from:148,to:157},{from:178,to:187},{from:214,to:223},{from:244,to:253}];
 let curQ=null;
 const Q={O:0,C:0,E:0,A:0,N:0,R:0,Iv:0,Ar:0,So:0,En:0,Cv:0,risk:0,sabir:0,durtu:0,n:0,silent:0,rt:0};
@@ -1170,13 +1048,12 @@ function drawLog(){
   $('rMoments').innerHTML=list.map(e=>`<li><b>${clock0(e.t)}</b> ${escH(e.k==='trial'?T('m_'+e.v):T('ev_'+e.k).replace('{v}',e.v))}</li>`).join('');
 }
 
-// Trials
 function openTrial(x){
   cur=x;x.open=true;x.t0=S.t;x.closedAt=null;
   setPrompt(T(x.id+'P'));clearChoices();S.sayUntil=0;
   if(curQ)closeQ(true);
   bell();
-  if(x.id==='beggar'){choice(T('beggarA'),()=>closeTrial(x,'help'));choice(T('beggarB'),()=>closeTrial(x,'pass'))}
+  if(x.id==='beggar'){choice(T('beggarA'),()=>closeTrial(x,'help'));choice(T('beggarC'),()=>closeTrial(x,'money'));choice(T('beggarB'),()=>closeTrial(x,'pass'))}
   if(x.id==='glyph'){
     const base=Math.random()*35,step=36+Math.random()*16,correct=base+step*3;
     x.ans=Math.floor(Math.random()*3);
@@ -1199,7 +1076,7 @@ function closeTrial(x,res){
   if(cur===x)cur=null;
   clearChoices();
   const dec=S.t-x.t0;
-  if(x.id==='beggar'){if(res==='help'){C.generous++;say(T('beggarR1'));burst(W/2+W*.12,H*.6,20,[255,214,140],1.4)}else{C.walkedBy++;say(T('beggarR2'))}}
+  if(x.id==='beggar'){if(res==='help'){C.generous++;if(uc3)setTimeout(()=>{if(phase==='walk'&&!cur&&!curQ)say(T('beggarR1'))},2600/SPEED);else{say(T('beggarR1'));burst(W/2+W*.12,H*.6,20,[255,214,140],1.4)}}else if(res==='money'){C.paid++;setPrompt('');S.sayUntil=0}else{C.walkedBy++;say(T('beggarR2'))}}
   if(x.id==='glyph'){C.decSum+=dec;C.decN++;if(res==='ok'){C.glyphOk++;say(T('glyphR1'))}else{C.glyphFail++;shake=.15;say(T('glyphR2'))}}
   if(x.id==='whisper'){if(res==='take'){C.cheated++;shake=.18;say(T('whisperR1'),6)}else{C.resisted++;say(T('whisperR2'))}}
   if(x.id==='fork'){C.decSum+=dec;C.decN++;if(res==='hard'){C.forkHard++;forkChoice=-1;say(T('forkR1'))}else{C.forkEasy++;forkChoice=1;say(T('forkR2'))}}
@@ -1229,7 +1106,8 @@ function updateTrials(d){
     bal+=dr*d*.9;
     if(leftOn||keys.ArrowLeft||keys.KeyA)bal-=1.4*d;
     if(rightOn||keys.ArrowRight||keys.KeyD)bal+=1.4*d;
-    bal=clamp(bal,-1.5,1.5);balErr+=Math.abs(bal)*d;balN+=d;
+    bal=clamp(bal,-1.5,1.5);
+    if(uc3&&kayT<0&&Math.abs(bal)>1.42){kayT=0;kayY=Math.sign(bal);bal*=.62;shake=.22;rumble();if(navigator.vibrate)navigator.vibrate(120)}balErr+=Math.abs(bal)*d;balN+=d;
   }
   if(cur.id==='flame'){
     const x=cur,tt=S.t-x.t0;gustNow=false;warnNow=false;
@@ -1251,13 +1129,11 @@ function checkWhispers(){
   if(!cur&&!curQ&&S.sayUntil&&S.t>S.sayUntil){setPrompt('');S.sayUntil=0}
 }
 
-// Measurement, same scoring shape as the game
 const ADJ={O:[['Curious','Meraklı'],['Traditional','Geleneğe bağlı']],C:[['Disciplined','Disiplinli'],['Headstrong','Başına buyruk']],E:[['Bold','Atılgan'],['Quiet','Sessiz']],A:[['Kind','Müşfik'],['Stern','Sert']],N:[['Sensitive','Hassas'],['Cool-headed','Soğukkanlı']]};
 const JOBS={R:[['Carpenter','Marangoz'],['Blacksmith','Demirci'],['Stonemason','Taş Ustası'],['Hunter','Avcı']],Iv:[['Explorer','Kâşif'],['Alchemist','Simyacı'],['Sage','Bilge'],['Star Reader','Gök Okuyucusu']],Ar:[['Poet','Ozan'],['Illuminator','Nakkaş'],['Architect','Mimar'],['Storyteller','Hikâyeci']],So:[['Healer','Şifacı'],['Teacher','Öğretmen'],['Hearth Mother','Ocak Anası'],['Counselor','Öğüt Veren']],En:[['Merchant','Tüccar'],['Commander','Komutan'],['Clan Leader','Klan Lideri'],['Bazaar Master','Pazarbaşı']],Cv:[['Scribe','Kâtip'],['Record Keeper','Kayıt Tutan'],['Granary Keeper','Anbar Bekçisi']]};
 const KAT_EN=['BORN IN CHAOS','THE MIDDLE','AT THE THRESHOLD','BUILDER'];
 const RANK_EN=['Restless','Waiting','Steady','Stone','Mountain'];
 const rankOf=d=>{const y=Math.floor(d*100/40);return y<=9?0:y<=34?1:y<=69?2:y<=99?3:4};
-const taxOf=d=>{const p=P(),max=+p.max_tax_bps,min=+p.min_tax_bps;return (max-(max-min)*Math.min(1,d/40))/100};
 function measure(){
   const skipped=S.skipped,t=skipped?S.skipT:DUR,gp=skipped?0:1,gs=skipped?1:0;
   let sabir=gp*4-gs*4+C.balance*2+C.bloomed*3-C.grabbed*2+Q.sabir-Q.durtu*.5-Math.min(3,REC.tempt*.5)-REC.cancels;
@@ -1285,7 +1161,7 @@ function measure(){
   return{b,trace:traceArr(),s,sabirI,zekaI,color,kat,t,crossed:!!gp,titleEn:adj[0]+' '+job[0],titleTr:adj[1]+' '+job[1],fi,stage,shadow};
 }
 function gapText(m){
-  let g='';
+  let g=C.paid?T('gapMoney'):'';
   const patient=m.crossed||m.sabirI>.6;
   if(C.selfPatient===1&&!patient)g+=T('gapPatientNo').replace('{t}',m.t);
   else if(C.selfPatient===0&&patient)g+=T('gapPatientSurprise');
@@ -1311,7 +1187,6 @@ function verdictText(m){
   v+=T('shP')+T(m.shadow)+T('uniq');
   return v;
 }
-// The walk told back in order, with what each act meant
 function storyText(){
   const pick=k=>{const v=T(k).split('||');return v.length<2?v[0]:v[(SOULS.hash(S.seed+'|'+k)>>>16)%v.length]};
   const res={},out=[],kac=n=>(lang==='tr'?['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on']:['','one','two','three','four','five','six','seven','eight','nine','ten'])[n]||String(n);
@@ -1338,13 +1213,12 @@ function storyText(){
     out.push(pick('sy_paidM'));
   }else out.push(pick('sy_end'));
   const end=out.splice(0),b=res.beggar,w=res.whisper;
-  if(b&&w)out.push(pick(b==='help'?(w==='take'?'sy_c1':'sy_c4'):(w==='take'?'sy_c2':'sy_c3')));
+  if(b&&w&&b!=='money')out.push(pick(b==='help'?(w==='take'?'sy_c1':'sy_c4'):(w==='take'?'sy_c2':'sy_c3')));
   if(res.bud==='bloom'&&res.flame==='died')out.push(pick('sy_c5'));
   else if(res.bud==='grab'&&res.flame==='end'&&!C.overheld)out.push(pick('sy_c6'));
   return [walk,end,out].filter(p=>p.length).map(p=>p.join(' ')).join('\n\n');
 }
 function soulSvg(m,opts){
-  if(crossing&&crossing.soul){const d=opts.days||0,c=Object.assign(SOULS.fromChain(crossing.soul,gameDay()),{days:d,rank:rankOf(d)}),t=SOULS.traits(c),b=$('traits');if(b)b.textContent=(lang==='tr'?SOULS.TIER_TR:SOULS.TIER_EN)[t.tier]+': '+t.list.map(x=>lang==='tr'?x[2].tr:x[2].n).join(' / ');return SOULS.pool(c)}
   const days=opts.days||0,a=Object.assign({},m,{title:m.titleEn,days,rank:rankOf(days),seed:opts.seed,no:String(SOULS.hash(opts.seed)%10000).padStart(4,'0'),seals:[C.generous>0,C.glyphOk>0,C.resisted>0,C.forkHard>0,C.bloomed>0,C.balance>0,C.lightCarried>0&&!C.overheld]});
   const box=$('traits');
   if(S.engine){if(box)box.textContent='';return S.engine.draw(a)}
@@ -1352,7 +1226,6 @@ function soulSvg(m,opts){
   return SOULS.pool(a);
 }
 
-// Flow
 function begin(fromT){
   audioStart();
   document.body.classList.add('playing');
@@ -1360,7 +1233,6 @@ function begin(fromT){
   phase='walk';S.t=fromT||0;S.seed='soul-'+Math.floor(Math.random()*1e9);
   setPrompt('');
   dealQuestions();REC.last=S.t;
-  // A walk resumed mid-way (back from the wallet) did not see what already passed: none of it counts
   for(const x of TRIALS)if(x.to<=S.t){x.done=true;x.open=true}
   for(const q of QSLOTS)if(q.to<=S.t){q.done=true;q.open=true}
   S.whisperI=0;while(S.whisperI<WHISPERS.length&&WHISPERS[S.whisperI][0]<S.t)S.whisperI++;
@@ -1389,7 +1261,7 @@ function askConfess(){
   choice(T('no'),()=>next(0));choice(T('yes'),()=>next(1));
 }
 function toWeigh(){
-  clearChoices();setPrompt('');if(!crossing||!M)M=measure();S.wt=0;S.flash=false;phase='weigh';
+  clearChoices();setPrompt('');M=measure();S.wt=0;S.flash=false;phase='weigh';
   $('clock').style.visibility='hidden';$('clockNote').style.visibility='hidden';
 }
 function showResult(){
@@ -1406,44 +1278,31 @@ function showResult(){
   drawLog();
   drawForms();
   setDays(null);
-  const sid=crossing&&crossing.soul?crossing.soul.token_id:null,mine=!viewing||viewing.owner===me();
-  const txt=T(mine?'shareT':'shareView').replace('{k}',T('k'+M.kat)).replace('{n}',lang==='tr'?M.titleTr:M.titleEn);
-  $('share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://sabir.heylogram.com/'+(sid?'?ruh='+sid+'&lang='+lang:''));
-  const fine=document.querySelector('#result .fine'),ft=!sid?'':viewing?(viewing.owner===me()?'fineOwn':'fineView'):'fineReal';if(ft){fine.dataset.t=ft;fine.textContent=T(ft)}else{delete fine.dataset.t;fine.textContent=''}
+  $('share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(T('shareT').replace('{k}',T('k'+M.kat)).replace('{n}',lang==='tr'?M.titleTr:M.titleEn))+'&url='+encodeURIComponent(LINK);
   $('hud').style.display='none';
-  drawOnchain();
   $('result').classList.add('on');
-  if(sid&&!viewing)saveRun(sid);
 }
 function drawForms(){
   const box=$('forms');box.innerHTML='';
-  // A soul on the chain has one picture, drawn from its seed; the drawing choices are only for a walk without a soul.
-  if(crossing&&crossing.soul)return;
   const add=(label,on,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(on)b.className='on';b.addEventListener('click',fn);box.appendChild(b)};
   add(lang==='tr'?'Havuz':'Pool',!S.engine,()=>{S.engine=null;drawForms();setDays(shown)});
   add(lang==='tr'?'Yeniden karıştır':'Remix',false,()=>{S.engine=null;S.seed='soul-'+Math.floor(Math.random()*1e9);drawForms();setDays(shown)});
   SOULS.ENGINES.forEach(e=>add(lang==='tr'?e.tr:e.en,S.engine===e,()=>{S.engine=e;drawForms();setDays(shown)}));
 }
-// The soul's age: today as the chain sees it, and the stages ahead. Pressing a stage shows the picture at that age.
 const AGE_STOPS=[1,7,40,100,365,1001];
 let shown=null;
 function setDays(d){
-  const s0=crossing&&crossing.soul,now=s0?Math.floor((Number(s0.age_secs)||0)/gameDay()):0,today=d==null,day=today?now:d,real=today&&s0&&s0.tax_bps!==undefined;
+  const now=0,today=d==null,day=today?now:d,AG=lang==='tr'?SOULS.AGE_TR:SOULS.AGE_EN;
   shown=today?null:d;
   $('daysV').textContent=today?T('today').replace('{d}',now):T('previewD').replace('{d}',day);
-  const tx=real?round1(Number(s0.tax_bps)/100):round1(taxOf(day)),rk=real?Math.max(0,RANK_ID.indexOf(s0.rank)):rankOf(day),AG=lang==='tr'?SOULS.AGE_TR:SOULS.AGE_EN;
-  let t=T('tax').replace('{x}',lang==='tr'?String(tx).replace('.',','):tx).replace('{r}',T('rank'+rk))+' '+T('ageL')+': '+AG[SOULS.ageStage(day)]+'.';
-  if(!today)t=T('inDays').replace('{n}',day-now)+' '+t;
-  else if(real&&s0.break_value)t+=' '+T('breakToday').replace('{x}',num(nearNum(s0.break_value),3));
-  $('daysT').textContent=t;
-  const box=$('stops'),floorDay=Math.round(+P().full_patience_secs/gameDay()),add=(label,on,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(on)b.className='on';b.addEventListener('click',fn);box.appendChild(b)};
+  $('daysT').textContent=(today?'':T('inDays').replace('{n}',day)+' ')+T('tax').replace('{r}',T('rank'+rankOf(day)))+' '+T('ageL')+': '+AG[SOULS.ageStage(day)]+'.';
+  const box=$('stops'),add=(label,on,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(on)b.className='on';b.addEventListener('click',fn);box.appendChild(b)};
   box.innerHTML='';
   add(T('todayB'),today,()=>setDays(null));
-  for(const x of AGE_STOPS)if(x>now)add(T('stopB').replace('{d}',x).replace('{s}',AG[SOULS.ageStage(x)])+(x===floorDay?(+P().min_tax_bps?T('stopTax').replace('{x}',P().min_tax_bps/100):T('stopFree')):''),d===x,()=>setDays(x));
+  for(const x of AGE_STOPS)if(x>now)add(T('stopB').replace('{d}',x).replace('{s}',AG[SOULS.ageStage(x)]),d===x,()=>setDays(x));
   if(M)$('soul').innerHTML=soulSvg(M,{days:day,seed:S.seed});
 }
 
-// Frame logic
 function tick(d){
   time+=d;
   if(phase==='walk'){
@@ -1452,6 +1311,12 @@ function tick(d){
     watch();
     checkWhispers();
     if(S.t>=DUR)arrive();
+  }else if(phase==='dus'){
+    S.dt+=d;
+    if(S.dt>.75&&!S.d1){S.d1=true;rumble();shake=.25}
+    if(S.dt>3&&!S.tut){S.tut=true;sur();if(navigator.vibrate)navigator.vibrate(60)}
+    if(S.dt>8)flash=Math.max(flash,smooth(8,9.1,S.dt)*1.05);
+    if(S.dt>=9.2){flash=1.1;S.gecti=true;toConfess()}
   }else if(phase==='warp'){
     S.warp+=d;
     if(S.warp>=2.4){flash=.8;toConfess()}
@@ -1559,7 +1424,8 @@ function drawBeggar(x){
   const dz=x.z-camZ;if(dz<.7||dz>34)return;
   const p=proj(Math.min(.9,halfW(x.z)*.6),0,x.z),k=x.res==='help'?smooth(0,2.2,S.t-x.closedAt):0;
   const body=mix([26,27,38],[92,72,48],k),rim=mix([150,172,226],[255,216,150],k);
-  glow(p.x,p.y-p.s*.4,p.s*(.75+k*.6),mix([80,100,160],[255,200,120],k),.16+.3*k);
+  glow(p.x,p.y-p.s*.4,p.s*(.75+k*.6),mix([80,100,160],[255,200,120],k),(.16+.3*k)*(uc3?.4:1));
+  if(uc3)return;
   g.save();g.translate(p.x,p.y);g.scale(p.s,p.s);g.scale(1,1+k*.75);
   g.beginPath();g.moveTo(-.42,0);g.bezierCurveTo(-.47,-.3,-.34,-.58,-.1,-.66);g.bezierCurveTo(.02,-.7,.12,-.68,.17,-.6);g.bezierCurveTo(.3,-.42,.4,-.18,.46,0);g.closePath();
   g.fillStyle=css(body);g.fill();g.lineWidth=.014;g.strokeStyle=css(rim,.7);g.stroke();
@@ -1588,7 +1454,7 @@ function drawBud(x){
 }
 function drawTempt(){
   if(phase!=='walk')return;
-  const k=tollAt(S.t)/TOLL0(),p=proj(camX+2.4,camY+.7,camZ+7),pulse=.85+Math.sin(time*4.2)*.15;
+  const k=1-S.t/DUR,p=proj(camX+2.4,camY+.7,camZ+7),pulse=.85+Math.sin(time*4.2)*.15;
   glow(p.x,p.y,p.s*(.28+.8*k)*pulse,[255,130,60],.25+.6*k);
 }
 function drawFlame(){
@@ -1634,27 +1500,52 @@ function render(d){
   if(phase==='walk')camZ=zAt(S.t);
   else if(phase==='warp'){const e=unit(S.warp/2.4);camZ=lerp(S.warpFrom,L-2,e*e*(3-2*e))}
   else if(phase==='landing')camZ=2;
-  else camZ=L-2;
+  else camZ=L-2+(S.gecti?9:0);
+  if(uc3&&phase==='walk'){const x=byId('beggar'),h=x.z-1.7;if((x.res==='help'||x.res==='money')&&camZ<h){if(x.z0===undefined)x.z0=camZ;camZ=Math.max(camZ,lerp(x.z0,h,smooth(0,1.2,S.t-x.closedAt)))}}
   camV=d>0?(camZ-lastZ)/d:0;lastZ=camZ;
   const q=unit(camZ/L);
-  const narrow=.12+.88*(halfW(camZ)/2.33);
+  const narrow=.12+.88*Math.min(1,halfW(camZ)/(window.THREE?1.48:2.33));
   const lat=(forkChoice&&camZ>=forkA&&camZ<=forkB)?forkChoice*forkOff(camZ):0;
   const bx=(cur&&cur.id==='balance')?bal*.12:0;
   camX=Math.sin(time*.65)*.08*motion*narrow+lat+bx;
   camY=1.05+Math.sin(time*1.35)*.045*motion;
   const warpK=phase==='warp'?Math.sin(Math.PI*unit(S.warp/2.4)):0;
-  const baseF=Math.min(W,H*1.3)*1.02;F=baseF*(1+.55*warpK);
+  const baseF=uc3?Math.max(Math.min(W,H*1.3)*.74,H*.52):Math.min(W,H*1.3)*1.02;F=baseF*(1+(uc3?-.3:.55)*warpK);
+  if(uc3){
+    const adim=camZ*3.3,yur=phase==='walk'?motion:0,en=halfW(camZ);
+    const esinti=Math.max(0,Math.sin(time*.31)*Math.sin(time*.113+1.7)-.35)*1.5;
+    ruzgar+=((phase==='walk'?esinti:.05)+(gustNow?1.2:0)-ruzgar)*Math.min(1,d*1.5);
+    bakis+=(bakisH-bakis)*Math.min(1,d*3);
+    camX+=Math.sin(adim*.5)*.035*yur*Math.min(1,en*2)+ruzgar*Math.min(.5,en*.35)*motion;
+    camY=1.52+Math.abs(Math.sin(adim*.5))*.042*yur+Math.sin(time*1.1)*.012*motion;
+    {const x=byId('beggar'),g=x.res==='help'||x.res==='money'?S.t-x.closedAt:9,u=smooth(.5,1.4,g)*(1-smooth(2.2,3.6,g)),yak=cur===x?smooth(0,1.5,S.t-x.from):0;if(g<9){camX+=u*.1;camY-=u*.34}bakisEk+=(Math.max(yak*1.15,u*.9)-bakisEk)*Math.min(1,d*3)}
+    if(kayT>=0){kayT+=d;const k=kayT<.45?smooth(0,.45,kayT):1-smooth(.95,1.9,kayT);kay=k;if(kayT>1.9){kayT=-1;kay=0}}
+    camX+=kayY*kay*(Math.min(.5,en)+.28);camY-=kay*1.12;
+    HY=H*(.37-.1*bakis-.06*kay-.11*bakisEk);
+  }
   g.setTransform(DPR,0,0,DPR,0,0);
   g.save();
   const sh=shake*motion;
   if(sh>0)g.translate((Math.random()-.5)*42*sh,(Math.random()-.5)*42*sh);
-  if(Math.abs(roll)>.01){g.translate(W/2,H/2);g.rotate(roll*Math.PI/180);g.translate(-W/2,-H/2)}
-  drawSky(q);
-  drawRocks();
-  drawBridge();
+  let egim=0,el=null;
+  if(uc3&&phase==='dus'){
+    const q0=S.dt,f=q0-.75,cik=smooth(5.9,9,q0),y0=1.52+DUSME(f);
+    camX=Math.sin(q0*.8)*.25*smooth(.8,2,q0)*(1-smooth(2.8,4,q0))*motion;camY=lerp(y0,3.4,cik);camZ+=cik*15;HY=H*lerp(.37,.5,smooth(.6,1.4,q0));
+    egim=-1.22*smooth(.75,1.75,q0)*(1-smooth(3.1,4.7,q0))+.1*smooth(3.6,5,q0)*(1-cik);
+    roll=Math.sin(q0*2.1)*7*smooth(.8,1.6,q0)*(1-smooth(2.9,3.9,q0))*motion;ruzgar=smooth(.8,1.8,q0)*(1-smooth(3,3.8,q0));
+    el={a:smooth(1.7,3.1,q0)*(1-.35*cik),y:lerp(1.52+DUSME(9),3.4,cik)-1.5+(q0>3.1?Math.sin(Math.min(1,(q0-3.1)/.9)*Math.PI)*-.35:0),x:0,z:camZ,kapan:smooth(3,4.6,q0),sondu:q0>.35&&!(q0<.6&&Math.sin(q0*90)>.2)};
+  }
+  const yat=phase==='dus'?roll:roll+(uc3?ruzgar*2.6*motion+Math.sin(camZ*1.65)*.35*(phase==='walk'?motion:0)+kayY*kay*13:0),mY=uc3?HY:H/2;
+  if(Math.abs(yat)>.01){g.translate(W/2,mY);g.rotate(yat*Math.PI/180);g.translate(-W/2,-mY)}
+  if(uc3){
+    const s3={W,H,DPR,F,HY,L,strips,forkA,forkB,camX,camY,camZ,roll:yat,time,motion,egim,el:el||(S.gecti?{a:0,sondu:true}:null),kapali:phase==='result',yuru:phase==='walk',ruzgar,d,yoksul:(x=>{const g=x.res==='help'?S.t-x.closedAt:-1,m=x.res==='money'?S.t-x.closedAt:-1;if(m>=0)return{z:x.z,x:Math.min(.62,halfW(x.z)*.52),k:0,don:0,yol:0,para:1,uz:smooth(.5,1.4,m)*(1-smooth(3.1,4,m)),kus:smooth(2,3.3,m)};return{z:x.z,x:Math.min(.62,halfW(x.z)*.52),k:g<0?0:smooth(1.6,3.3,g),uz:g<0?0:smooth(.5,1.4,g)*(1-smooth(3,3.9,g)),don:g<0?0:smooth(3.9,5.1,g),yol:g<4.5?0:(g-4.5)*(g-4.5)/(g-3.3)*1.25}})(byId('beggar')),catirti:()=>{tone(74,.5,.05);if(Math.random()<.35)tak()}};
+    if(!SAHNE.ciz(gl3,s3)){uc3=false;resize()}
+  }
+  if(uc3){g.save();g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.restore()}
+  else{drawSky(q);drawRocks();drawBridge()}
   for(const x of TRIALS){if(x.id==='beggar')drawBeggar(x);if(x.id==='whisper')drawWhisper(x);if(x.id==='bud')drawBud(x)}
-  if(q>.9){const p=proj(0,0,L+8);glow(p.x,p.y,Math.max(W,H)*.34*smooth(.9,1,q),[255,226,160],.8)}
-  drawDust(d);
+  if(!uc3&&q>.9){const p=proj(0,0,L+8);glow(p.x,p.y,Math.max(W,H)*.34*smooth(.9,1,q),[255,226,160],.8)}
+  if(!uc3)drawDust(d);
   drawTempt();
   g.restore();
   g.setTransform(DPR,0,0,DPR,0,0);
@@ -1671,7 +1562,7 @@ function hud(){
   if(phase!=='walk')return;
   const left=Math.ceil(DUR-S.t),mm=Math.floor(left/60),ss=String(left%60).padStart(2,'0');
   $('clock').textContent=mm+':'+ss;
-  $('skipPrice').textContent=money(tollAt(S.t))+' NEAR';
+  $('skipPrice').textContent=money(tollAt(S.t));
   if(S.payOpen)$('payQ').textContent=T('payQ').replace('{x}',money(tollAt(S.t)));
 }
 let last=performance.now();
@@ -1698,450 +1589,33 @@ function analyse(x,sr){
   return{tepe:+peak.toFixed(3),ortalama:+Math.sqrt(sum/x.length).toFixed(4),merkezHz:Math.round(cen/all),yuksekPay:+(up/all).toFixed(4)};
 }
 
-// Input
-addEventListener('pointermove',e=>{if(phase!=='walk')return;if(REC.lx!==null){const dist=Math.hypot(e.clientX-REC.lx,e.clientY-REC.ly),sec=Math.floor(S.t);REC.a[sec]=Math.min(3,REC.a[sec]+Math.min(.35,dist/400))}REC.lx=e.clientX;REC.ly=e.clientY;REC.last=S.t});
+addEventListener('pointermove',e=>{bakisH=clamp((e.clientY/H-.5)*2,-1,1);if(phase!=='walk')return;if(REC.lx!==null){const dist=Math.hypot(e.clientX-REC.lx,e.clientY-REC.ly),sec=Math.floor(S.t);REC.a[sec]=Math.min(3,REC.a[sec]+Math.min(.35,dist/400))}REC.lx=e.clientX;REC.ly=e.clientY;REC.last=S.t});
 $('skip').addEventListener('pointerenter',()=>{if(phase!=='walk')return;REC.hoverOn=true;REC.hoverT=S.t;REC.counted=false});
 $('skip').addEventListener('pointerleave',()=>{REC.hoverOn=false});
 cv.addEventListener('pointerdown',()=>{if(phase!=='walk')return;REC.last=S.t;REC.voids.push(S.t);REC.voids=REC.voids.filter(t=>S.t-t<4);if(REC.voids.length>=5){react('rxVoid');REC.voids=[]}});
 document.addEventListener('visibilitychange',()=>{if(phase!=='walk')return;if(document.hidden){REC.awayAt=Date.now()}else if(REC.awayAt){const sec=Math.round((Date.now()-REC.awayAt)/1000*SPEED);REC.awayAt=0;if(sec>=2){REC.awayN++;REC.away+=sec;log('away',sec);setTimeout(()=>react('rxAway',sec),400)}}});
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'&&phase==='walk')e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.code]=false});
-$('begin').addEventListener('click',FRONT?()=>{location.href=APP_URL+'?lang='+lang}:startClick);
+$('begin').addEventListener('click',()=>begin(0));
 $('skip').addEventListener('click',openPay);
 $('payStay').addEventListener('click',()=>{closePay();REC.cancels++;log('cancel');react('cancel')});
 $('payGo').addEventListener('click',payGoClick);
 $('jump').addEventListener('click',()=>{if(phase==='walk')S.t=Math.min(DUR-1,S.t+30)});
 $('again').addEventListener('click',()=>location.reload());
 $('lang').addEventListener('click',()=>{lang=lang==='tr'?'en':'tr';try{localStorage.setItem('sabir-lang',lang)}catch(e){}applyLang()});
-$('calcR').addEventListener('input',drawCalc);
 $('mute').addEventListener('click',()=>{muted=!muted;if(master)master.gain.value=muted?0:VOL;$('mute').textContent=T(muted?'soundOff':'soundOn')});
 
-// The chain
-// The bridge lives on NEAR mainnet.
-const CONTRACT=(DEV&&qs.get('contract'))||'sabircoin.near';
-const NETWORK=/\.testnet$/.test(CONTRACT)?'testnet':'mainnet';
-const RPCS=NETWORK==='testnet'?['https://rpc.testnet.fastnear.com','https://test.rpc.fastnear.com','https://rpc.testnet.near.org']:['https://rpc.mainnet.fastnear.com','https://free.rpc.fastnear.com','https://rpc.mainnet.near.org'];
-const toYocto=n=>BigInt(Math.round(n*1e6))*10n**18n;
-const nearNum=y=>Number(BigInt(y)/10n**18n)/1e6;
-const tokNum=y=>Number(BigInt(y)/10n**12n)/1e6;
-const num=(v,d)=>v.toLocaleString(lang==='tr'?'tr-TR':'en-US',{maximumFractionDigits:d});
-const nm=w=>/^([0-9a-f]{64}|0x[0-9a-f]{40})$/.test(w)?w.slice(0,6)+'…'+w.slice(-4):String(w).replace(/\.testnet$/,'');
-const toB64=u=>{let t='';u.forEach(c=>{t+=String.fromCharCode(c)});return btoa(t)};
-let crossing=null,viewing=null,selector=null,account=null,chainOffset=0,chainUp=null,holder=null,bridgeEnd=0,marketFrom=0;
-const RANK_ID=['Restless','Waiting','Steady','Stone','Mountain'],RECORD=5000000000000000000000n;
-const chainNow=()=>Math.floor(Date.now()/1000)+chainOffset;
-let me=()=>account;
-let view=async(method,args)=>{
-  const body=JSON.stringify({jsonrpc:'2.0',id:'s',method:'query',params:{request_type:'call_function',finality:'optimistic',account_id:CONTRACT,method_name:method,args_base64:btoa(JSON.stringify(args))}});
-  for(const u of RPCS){try{const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body});const j=await r.json();if(j.result&&j.result.result)return JSON.parse(new TextDecoder().decode(new Uint8Array(j.result.result)))}catch(e){}}
-  return null;
-};
-// NEAR Connect: Heylogram Wallet, other extension wallets and the wallets in its list all take this action format.
-let send=async(method,args,deposit)=>{const w=await selector.wallet();return w.signAndSendTransaction({receiverId:CONTRACT,actions:[{type:'FunctionCall',params:{methodName:method,args:args||{},gas:'100000000000000',deposit:String(deposit||0n)}}]})};
-let connectWallet=()=>selector.connect().catch(e=>console.warn('wallet',e));
-let signOut=async()=>{try{await selector.disconnect()}catch(e){}location.reload()};
-let chainInit=()=>chainUp||(chainUp=(async()=>{
-  const {NearConnector}=await import('./vendor/near-connect.js');
-  selector=new NearConnector({network:NETWORK,providers:{[NETWORK]:RPCS},footerBranding:null});
-  const who=t=>((((t&&t.accounts)||[])[0])||{}).accountId||null;
-  selector.on('wallet:signIn',t=>{account=who(t);drawWallet();if(wantWalk&&account){wantWalk=false;startClick()}});
-  selector.on('wallet:signOut',()=>{account=null;drawWallet()});
-  try{account=who(await selector.getConnectedWallet())}catch(e){}
-  const [st,p]=await Promise.all([view('get_state',{}),view('get_params',{})]);
-  if(st){chainOffset=st.now-Math.floor(Date.now()/1000);bridgeEnd=st.bridge_closes}
-  chainParams=p;
-  applyLang();
-})());
-/*MOCK*/
-if(DEV&&qs.has('mock')){
-  const KEY='sabir-mock',redirect=qs.get('mock')==='redirect',DEP=.984,DL=86400,FULL=40*DL;
-  const load=()=>JSON.parse(sessionStorage.getItem(KEY)||'null')||{who:null,ticket:null,bal:0,n:0,souls:{},list:{},vault:3,book:{born_by_layer:[0,0,0,0],broken_by_layer:[0,0,0,0],broken_by_reason:[0,0,0,0,0,0],broken_by_days:[0,0,0,0,0]}};
-  const save=s=>sessionStorage.setItem(KEY,JSON.stringify(s));
-  const NOW=()=>Math.floor(Date.now()/1000)+(+qs.get('ahead')||0);
-  const Y=v=>String(BigInt(Math.round(v*1e6))*10n**18n),TK=v=>String(BigInt(Math.round(v*1e6))*10n**12n);
-  const rankA=a=>{const y=Math.floor(a*100/FULL);return y<=9?'Restless':y<=34?'Waiting':y<=69?'Steady':y<=99?'Stone':'Mountain'};
-  const taxA=a=>a>=FULL?0:Math.floor(5000-5000*a/FULL);
-  const earnedOf=r=>(NOW()-r.earned)/DL;
-  const LAYERS=['Chaos','Middle','Threshold','Builder'];
-  const sv=(s,id)=>{const r=s.souls[id],a=NOW()-r.clock,t=taxA(a),e=earnedOf(r);return{token_id:id,owner_id:r.owner,crossed_by:r.by,seed:r.seed,layer:r.layer,waited_secs:r.waited,toll:'0',age_secs:a,rank:rankA(a),deposit:Y(DEP),tax_bps:t,break_value:Y(DEP*(1-t/1e4)),earned:TK(e),earned_value:Y(e*.00001),sales:r.sales,price:s.list[id]?String(s.list[id].price):null,sketch:r.sketch}};
-  const tokenOf=(s,id)=>({token_id:id,owner_id:s.souls[id].owner,metadata:{extra:JSON.stringify(sv(s,id))}});
-  me=()=>load().who;
-  chainInit=async()=>{selector={mock:1,wallet:async()=>({signMessage:async()=>({accountId:me(),publicKey:'ed25519:11111111111111111111111111111111',signature:btoa(String.fromCharCode(...new Uint8Array(64)))})})};chainParams={entry_fee:Y(1),toll_start:Y(1),sale_vault_bps:200,sale_creator_bps:100,seed:TK(40),daily_sabir:TK(86400/DL),max_tax_bps:5000,min_tax_bps:0,full_patience_secs:FULL};applyLang()};
-  connectWallet=()=>{const s=load();s.who=qs.get('as')||'tester.testnet';save(s);drawWallet()};
-  signOut=async()=>{const s=load();s.who=null;save(s);location.reload()};
-  view=async(m,a)=>{const s=load();
-    if(m==='get_log')return[];
-    if(m==='get_exit_book')return s.book;
-    if(m==='get_state'){const ids=Object.keys(s.souls);return{vault:Y(s.vault),deposits:Y(DEP*ids.length),souls_minted:s.n,souls_broken:s.n-ids.length,total_supply:TK(40+s.bal),uncollected:TK(ids.reduce((t,i)=>t+earnedOf(s.souls[i]),0)),burned:'0'}}
-    if(m==='get_holder')return{balance:TK(s.bal),held_secs:s.ticket?NOW()-s.ticket.entered:0,rank:'Restless',tax_bps:5000,exit_value:Y(s.bal*.00001),ticket:s.ticket,toll_now:'0'};
-    if(m==='nft_tokens_for_owner')return Object.keys(s.souls).filter(i=>s.souls[i].owner===a.account_id).map(i=>tokenOf(s,i));
-    if(m==='get_listings')return Object.keys(s.list).slice(a.from_index||0,(a.from_index||0)+(a.limit||50)).map(i=>({token_id:i,seller:s.list[i].seller,price:String(s.list[i].price),soul:sv(s,i)}));
-    return null};
-  send=async(m,a,d)=>{const s=load(),who=s.who;
-    if(qs.get('fail')===m)throw new Error('mock refused '+m);
-    if(m==='enter_gate')s.ticket={entered:NOW(),passed:false,waited_secs:0,paid:'0',deposit:Y(DEP)};
-    if(m==='pass_gate'){const w=NOW()-s.ticket.entered;s.ticket.passed=true;s.ticket.waited_secs=w;s.n++;const seed=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');const layer=w>=300||SPEED>1?'Builder':w<60?'Chaos':w<180?'Middle':'Threshold';s.book.born_by_layer[LAYERS.indexOf(layer)]++;s.souls[s.n]={owner:who,by:who,seed,layer,waited:SPEED>1?300:w,clock:s.ticket.entered,earned:NOW(),sales:0,sketch:a.sketch}}
-    if(m==='collect'){const r=s.souls[a.token_id];s.bal+=earnedOf(r);r.earned=NOW()}
-    if(m==='list_soul')s.list[a.token_id]={seller:who,price:a.price};
-    if(m==='delist_soul')delete s.list[a.token_id];
-    if(m==='buy_soul'){const r=s.souls[a.token_id];r.owner=who;r.sales++;r.earned=NOW();delete s.list[a.token_id]}
-    if(m==='break_soul'){const r=s.souls[a.token_id],days=Math.floor((NOW()-r.clock)/DL);s.bal+=earnedOf(r);s.book.broken_by_layer[LAYERS.indexOf(r.layer)]++;s.book.broken_by_reason[a.reason||0]++;s.book.broken_by_days[days<1?0:days<7?1:days<20?2:days<40?3:4]++;delete s.souls[a.token_id];delete s.list[a.token_id]}
-    if(m==='leave')s.bal=0;
-    if(m==='feed_vault')s.vault+=Number(d/10n**18n)/1e6;
-    save(s);
-    if(redirect&&d&&d>1n){location.reload();await new Promise(()=>{})}};
+function arrive(){
+  if(!uc3){toConfess();return}
+  phase='dus';S.dt=0;S.tut=false;kayT=-1;kay=0;clearChoices();setPrompt('');closePay();
+  $('skip').style.display='none';$('jump').style.display='none';$('clock').textContent='0:00';tak();
+  if(drone){const n=AC.currentTime;drone.gain.cancelScheduledValues(n);drone.gain.setValueAtTime(1,n);drone.gain.linearRampToValueAtTime(.04,n+.25);drone.gain.linearRampToValueAtTime(1.5,n+2.2);drone.gain.linearRampToValueAtTime(.12,n+3.6);drone.gain.linearRampToValueAtTime(1,n+8)}
 }
-/*/MOCK*/
-
-const STOPS=[0,1,7,10,20,30,40,100,365,1001];
-const taxBps=secs=>{const p=P(),max=+p.max_tax_bps,min=+p.min_tax_bps,full=+p.full_patience_secs;return secs>=full?min:Math.floor(max-(max-min)*secs/full)};
-const pct=b=>{const t=num(b/100,2);return lang==='tr'?'%'+t:t+'%'};
-const dayText=n=>T('days').replace('{d}',num(n,0));
-// The lowest price the contract takes, worked out a little ahead so it still holds when the wallet signs.
-const floorOf=(v,seen)=>{const age=v.age_secs+Math.floor((Date.now()-seen)/1000)+120;const back=nearNum(v.deposit)*(1-taxBps(age)/1e4);return Math.ceil((back-svcOn(back))*1000)/1000};
-const ageForm=d=>(lang==='tr'?SOULS.AGE_TR:SOULS.AGE_EN)[SOULS.ageStage(d)];
-function drawCalc(){
-  const d=STOPS[+$('calcR').value]||0,t=taxBps(d*gameDay()),dep=depNear(),tax=dep*t/1e4,box=$('calcOut');
-  $('calcD').textContent=dayText(d);
-  box.innerHTML='';
-  [[T('calcBack'),num(dep-tax-svcOn(dep-tax),3)+' NEAR'],[T('calcVault'),num(tax,3)+' NEAR'],[T('calcEarn'),num(d,0)],[T('calcTax'),pct(t)],[T('calcForm'),ageForm(d)]].forEach(x=>{const e=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');s.textContent=x[0];b.textContent=x[1];e.append(s,b);box.appendChild(e)});
-}
-// What each person ends up with: the deposit back, plus the vault's share for all they earned.
-function story(days){
-  const dep=depNear(),seed=tokNum(P().seed);let vault=0;
-  return days.map((d,i)=>{
-    const t=taxBps(d*gameDay())/1e4;
-    vault+=dep*t;
-    const net=d/(seed+d*(days.length-i))*vault*(1-t);
-    vault-=net;
-    return dep*(1-t)-svcOn(dep*(1-t))+net-svcOn(net);
-  });
-}
-function drawStories(){
-  const box=$('stories'),near=v=>v.toLocaleString(lang==='tr'?'tr-TR':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' NEAR',card=(title,rows)=>{const d=document.createElement('div'),h=document.createElement('h3'),u=document.createElement('ul');d.className='wall';h.textContent=title;rows.forEach(r=>{const li=document.createElement('li'),t=document.createElement('span'),n=document.createElement('b');t.textContent=r[0];n.textContent=r[1];li.append(t,n);u.appendChild(li)});d.append(h,u);box.appendChild(d)};
-  box.innerHTML='';
-  const early=[3,20,60],a=story(early),b=story([60,60,60]),price=2,vc=P().sale_vault_bps/1e4,cc=P().sale_creator_bps/1e4;
-  card(T('storyT1'),early.map((d,i)=>[T('storyLeft').replace('{d}',num(d,0)),near(a[i])]));
-  card(T('storyT2'),[[T('storyFirst'),near(b[0])],[T('storySecond'),near(b[1])],[T('storyLast'),near(b[2])]]);
-  card(T('storyT3'),[[T('saleP'),near(price)],[T('saleS'),near(price*(1-vc-cc))],[T('saleV'),near(price*vc)],[T('saleC'),near(price*cc)],[T('saleD'),num(depNear(),3)+' NEAR'],[T('saleA'),dayText(20)+' → '+dayText(10)]]);
-}
-function drawFaq(){
-  const box=$('faq');box.innerHTML='';
-  for(let i=1;i<=13;i++){const d=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');q.textContent=T('f'+i+'q');a.textContent=T('f'+i+'a');d.append(q,a);box.appendChild(d)}
-}
-function drawMoney(){drawCalc();drawStories();drawFaq()}
-
-function busy(title,note){$('txT').textContent=title;$('txP').textContent=note||'';$('txR').innerHTML='';$('tx').classList.add('on')}
-function idle(){$('tx').classList.remove('on')}
-function txFailed(e,retry){
-  console.warn(e);
-  busy(T('txFail'),String(e&&e.message||e||'').slice(0,160));
-  const add=(label,go,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(go)b.className='go';b.addEventListener('click',fn);$('txR').appendChild(b)};
-  add(T('txClose'),!retry,idle);
-  if(retry)add(T('txRetry'),true,()=>{idle();retry()});
-}
-function ask(title,note,yes,fn){
-  busy(title,note);
-  const add=(label,go,f)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(go)b.className='go';b.addEventListener('click',f);$('txR').appendChild(b)};
-  add(T('txClose'),false,idle);add(yes,true,()=>{idle();fn()});
-}
-const waitFor=async(fn,tries,ms)=>{for(let i=0;i<tries;i++){const v=await fn();if(v)return v;await new Promise(r=>setTimeout(r,ms))}return null};
-const parseToken=t=>Object.assign(JSON.parse(t.metadata.extra),{token_id:t.token_id,owner_id:t.owner_id});
-async function mySouls(){let out=[];for(let from=0;;from+=50){const t=await view('nft_tokens_for_owner',{account_id:me(),from_index:String(from),limit:50})||[];out=out.concat(t.map(parseToken));if(t.length<50)break}return out}
-
-// The walk is shown once and then kept: its record goes to the soul pictures service, signed by the walker's wallet
-// (NEP-413, nothing goes to the chain), so only the walker can keep it and the soul's page can tell it again.
-function runOf(){return{v:1,M,C,Q,t:S.t,skipped:S.skipped,skipT:S.skipT,seed:String(S.seed),REC:{a:Array.from(REC.a),ev:REC.ev,tempt:REC.tempt,first:REC.first,cancels:REC.cancels,awayN:REC.awayN,away:REC.away,idleMax:REC.idleMax,payOpens:REC.payOpens}}}
-const localRun=id=>{try{return localStorage.getItem('sabir-run-'+id)}catch(e){return null}};
-const hexOf=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
-async function keepRun(id,text){
-  try{
-    const w=await selector.wallet(),nonce=crypto.getRandomValues(new Uint8Array(32));
-    const message='SABIR walk '+id+' '+hexOf(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)));
-    const s=await w.signMessage({message,recipient:CONTRACT,nonce});
-    const sig={message,recipient:CONTRACT,nonce:btoa(String.fromCharCode(...nonce)),accountId:s&&s.accountId,publicKey:s&&s.publicKey,signature:s&&s.signature};
-    const r=await fetch(SOULS_API+id+'/run',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({run:text,sig})});
-    if(r.status===201||r.status===409){try{localStorage.removeItem('sabir-run-'+id)}catch(e){}return true}
-  }catch(e){console.warn('record',e)}
-  return false;
-}
-function askKeep(id,text){
-  busy(T('keepT'),T('keepQ'));
-  const add=(label,go,f)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(go)b.className='go';b.addEventListener('click',f);$('txR').appendChild(b)};
-  add(T('keepLater'),false,idle);
-  add(T('keepGo'),true,async()=>{
-    busy(T('keepWork'),'');
-    const ok=await keepRun(id,text);
-    busy(T(ok?'keepOk':'keepFail'),ok?'':T('keepFailQ'));
-    add(T('txClose'),true,()=>{idle();if(ok&&!$('result').classList.contains('on'))drawMine()});
-  });
-}
-function saveRun(id){
-  const text=JSON.stringify(Object.assign(runOf(),{who:me()}));
-  try{localStorage.setItem('sabir-run-'+id,text)}catch(e){}
-  setTimeout(()=>askKeep(id,text),1200);
-}
-// The chain keeps a soul's name in English; the game's own word lists give it in Turkish.
-function trTitle(en){for(const g of Object.values(ADJ))for(const a of g){if(!en.startsWith(a[0]+' '))continue;const rest=en.slice(a[0].length+1);for(const h of Object.values(JOBS))for(const j of h)if(j[0]===rest)return a[1]+' '+j[1]}return en}
-// A soul minted before walks were kept: what the chain holds of it, its patience line and the trials it passed.
-function drawSketchLog(m){
-  const tr=m.trace||[];let d='';tr.forEach((v,i)=>{const x=i/149*600,y=40-(i%2?1:-.35)*v*32;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)});
-  $('rTrace').innerHTML=`<svg viewBox="0 0 600 80" role="img" aria-label="trace"><path d="M0 40H600" stroke="rgba(212,162,74,.25)"/><path d="${d}" fill="none" stroke="#E8BE72" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
-  const b=m.b||{},lines=[b.tempt?T('pTempt').replace('{n}',b.tempt):T('pNever')];
-  if(b.silent)lines.push(T('pSilent').replace('{n}',b.silent));
-  if(b.awayN)lines.push(T('pAway').replace('{n}',b.awayN).replace('{s}',b.away));
-  $('rPattern').textContent=lines.join(' ');
-  const keys=['m_beggar_help','m_glyph_ok','m_whisper_leave','m_fork_hard','m_bud_bloom','m_balance_end','m_flame_end'],box=$('rMoments');
-  box.innerHTML='';(m.seals||[]).forEach((on,i)=>{if(on&&keys[i]){const li=document.createElement('li');li.textContent=T(keys[i]);box.appendChild(li)}});
-}
-// The soul's page: ?ruh=N. The picture comes from the chain, the texts from the kept walk.
-async function openSoul(id){
-  let v=null,run=null;
-  try{v=await view('get_soul',{token_id:id})}catch(e){}
-  if(!v){busy(T('soulMissing'),'');const b=document.createElement('button');b.type='button';b.className='go';b.textContent=T('txClose');b.addEventListener('click',idle);$('txR').appendChild(b);return}
-  try{const r=await fetch(SOULS_API+id+'/run');if(r.ok)run=await r.json()}catch(e){}
-  if(!run)try{run=JSON.parse(localStorage.getItem('sabir-run-'+id)||'null')}catch(e){}
-  viewing={id,owner:v.owner_id,run:!!run};
-  crossing={entered:0,soul:v};
-  if(run){Object.assign(C,run.C);Object.assign(Q,run.Q);Object.assign(REC,run.REC,{a:Float32Array.from(run.REC.a)});S.t=run.t;S.skipped=run.skipped;S.skipT=run.skipT;M=run.M}
-  else{
-    const d=SOULS.fromChain(v,gameDay()),paid=BigInt(v.toll||'0')>0n;
-    M=Object.assign({},d,{titleEn:d.title,titleTr:trTitle(d.title)});
-    S.skipped=paid;S.skipT=paid?d.t:null;Q.n=(d.b&&d.b.answered)||0;C.lightCarried=d.seals&&d.seals[6]?1:0;
-  }
-  S.seed=v.seed;
-  document.body.classList.add('playing');
-  showResult();
-  if(!run){const g=$('rGap');g.textContent='';g.style.display='none';$('rStory').textContent=T('noRun');drawSketchLog(M)}
-}
-
-function drawWallet(){
-  const box=$('wallet');if(!box||!selector)return;
-  box.innerHTML='';
-  const who=me(),b=document.createElement('button'),p=document.createElement('p');
-  b.type='button';b.className='wbtn';p.className='note';
-  if(who){b.textContent=T('walletOut');b.addEventListener('click',()=>signOut());p.textContent=T('walletAs').replace('{w}',nm(who));box.append(p,b)}
-  else{b.textContent=T('walletConnect');b.addEventListener('click',()=>{wantWalk=false;connectWallet()});p.textContent=T('walletNote');box.append(b,p)}
-  refreshChain();
-}
-async function refreshChain(){
-  const who=me();
-  holder=who?await view('get_holder',{account_id:who}):null;
-  $('begin').textContent=T(!who?'start':!holder||!holder.ticket?'realStart':holder.ticket.passed?'realMine':'realContinue');
-  drawMine();drawMarket();drawBook();drawVault();
-}
-function soulCard(v,price,fill,forSale){
-  v._at=Date.now();
-  const a=SOULS.fromChain(v,gameDay()),el=document.createElement('article'),tier=SOULS.traits(a).tier;
-  el.className='soulc';
-  el.innerHTML='<div class="art">'+SOULS.pool(a)+'</div><h3></h3><ul class="kv"></ul><div class="acts"></div>';
-  el.querySelector('h3').textContent=T('soulN').replace('{n}',a.no.replace(/^0+/,''))+' · '+(lang==='tr'?SOULS.TIER_TR:SOULS.TIER_EN)[tier]+' · '+(lang==='tr'?SOULS.AGE_TR:SOULS.AGE_EN)[SOULS.ageStage(a.days)];
-  const kv=el.querySelector('.kv'),row=(k,val)=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');s.textContent=k;b.append(val);li.append(s,b);kv.appendChild(li);return b},dep=nearNum(v.deposit),priceOf=price?num(nearNum(price),3)+' NEAR':null;
-  row(T('inside'),num(dep,3)+' NEAR');
-  if(forSale){
-    row(T('acctRank'),T('rank'+Math.max(0,RANK_ID.indexOf(v.rank))));
-    row(T('saleP'),priceOf);
-    row(T('ifBought'),num((g=>g-svcOn(g))(dep*(1-taxBps(Math.floor(v.age_secs/2))/1e4)),3)+' NEAR');
-  }else{
-    const e=document.createElement('span'),base=tokNum(v.earned),left=Math.ceil((+P().full_patience_secs-v.age_secs)/gameDay());
-    e.className='earn';e.dataset.e=base;e.dataset.at=Date.now();e.textContent=num(base,5);
-    row(T('earned'),e).append(' SABIR');
-    const live=k=>{const x=document.createElement('span');x.dataset.live=k;x.dataset.age=v.age_secs;x.dataset.at=v._at;x.dataset.dep=dep;return x};
-    const lt=live('tax');lt.textContent=pct(v.tax_bps);row(T('taxNow'),lt);
-    if(left>0){const ll=live('left');ll.textContent=dayText(left);row(T('taxIn'),ll)}
-    const lb=live('break');lb.textContent=num(nearNum(v.break_value),3)+' NEAR';row(T('breakNow'),lb);
-    if(priceOf)row(T('saleP'),priceOf);
-    if(price&&BigInt(price)<BigInt(v.break_value)){const w=document.createElement('p');w.textContent=T('stale');el.insertBefore(w,el.querySelector('.acts'))}
-  }
-  const acts=el.querySelector('.acts'),btn=(label,go,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(go)b.className='go';b.addEventListener('click',fn);acts.appendChild(b);return b};
-  fill(btn,acts);
-  btn(T('soulPage'),false,()=>{location.href=APP_URL+'?ruh='+v.token_id});
-  return el;
-}
-async function act(method,args,deposit){try{busy(T('txWork'),'');await send(method,args,deposit);idle();await refreshChain()}catch(e){txFailed(e)}}
-async function drawMarket(more){
-  const box=$('market');if(!box)return;
-  const from=more?marketFrom:0,list=await view('get_listings',{from_index:from,limit:12})||[];
-  if(more){const m=box.querySelector('.more');if(m)m.remove()}else box.innerHTML='';
-  if(!list.length&&!more){const p=document.createElement('p');p.className='note';p.textContent=T('marketNone');box.appendChild(p);return}
-  const who=me();
-  list.forEach(l=>box.appendChild(soulCard(l.soul,l.price,btn=>{
-    if(who===l.seller)return;
-    btn(T('buy').replace('{x}',num(nearNum(l.price),3)),true,()=>{if(!me()){connectWallet();return}askBuy(l)});
-  },true)));
-  marketFrom=from+list.length;
-  if(list.length===12){const b=document.createElement('button');b.type='button';b.className='wbtn more';b.textContent=T('more');b.addEventListener('click',()=>drawMarket(true));box.appendChild(b)}
-}
-async function drawMine(){
-  const sec=$('mineBox'),who=me();
-  if(!sec)return;
-  if(!who){sec.hidden=true;return}
-  sec.hidden=false;
-  const list=await mySouls(),box=$('mine'),acct=$('acct');
-  acct.innerHTML='';
-  if(holder&&BigInt(holder.balance)>0n){
-    [[T('acctBal'),num(tokNum(holder.balance),4)],[T('acctRank'),T('rank'+Math.max(0,RANK_ID.indexOf(holder.rank)))],[T('acctTax'),lang==='tr'?'%'+num(holder.tax_bps/100,1):num(holder.tax_bps/100,1)+'%'],[T('acctExit'),num(nearNum(holder.exit_value),4)+' NEAR']].forEach(x=>{const d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');s.textContent=x[0];b.textContent=x[1];d.append(s,b);acct.appendChild(d)});
-    if(BigInt(holder.exit_value)>0n){const b=document.createElement('button');b.type='button';b.textContent=T('leaveAll');b.addEventListener('click',()=>ask(T('leaveT'),T('leaveQ').replace('{s}',num(tokNum(holder.balance),4)).replace('{x}',num(nearNum(holder.exit_value),4)).replace('{t}',pct(holder.tax_bps)).replace('{z}',SVC()&&nearNum(holder.exit_value)>2*SVC()?' '+T('svcGone').replace('{v}',num(SVC(),5)):''),T('leaveAll'),()=>act('leave',{amount:holder.balance},1n)));acct.appendChild(b)}
-  }
-  box.innerHTML='';
-  if(!list.length){const p=document.createElement('p');p.className='note';p.textContent=T('mineNone');box.appendChild(p);return}
-  const seen=Date.now();
-  list.forEach(v=>box.appendChild(soulCard(v,v.price,(btn,acts)=>{
-    const kept=localRun(v.token_id);if(kept)btn(T('keepCard'),true,()=>askKeep(v.token_id,kept));
-    if(BigInt(v.earned)>0n){const cb=btn(T('collect').replace('{x}',num(tokNum(v.earned),4)),true,()=>act('collect',{token_id:v.token_id},0n));cb.dataset.collect=tokNum(v.earned);cb.dataset.at=Date.now()}
-    if(v.price)btn(T('delist'),false,()=>act('delist_soul',{token_id:v.token_id},1n));
-    else{
-      const row=document.createElement('div'),inp=document.createElement('input'),go=document.createElement('button');
-      row.className='sell';inp.type='number';inp.min=String(floorOf(v,seen));inp.step='0.001';inp.placeholder=T('sellP')+' ≥ '+num(floorOf(v,seen),3);inp.setAttribute('aria-label',T('sellP'));
-      go.type='button';go.className='go';go.textContent=T('sell');
-      go.addEventListener('click',()=>{const n=parseFloat(inp.value);if(!(n>0))return;const floor=floorOf(v,seen);if(n<floor){busy(T('lowT'),T('lowQ').replace('{x}',num(floor,3)));const b=document.createElement('button');b.type='button';b.className='go';b.textContent=T('txClose');b.addEventListener('click',idle);$('txR').appendChild(b);return}const vc=P().sale_vault_bps/1e4,cc=P().sale_creator_bps/1e4,note=T('sellQ').replace('{p}',num(n,3)).replace('{s}',num(n*(1-vc-cc),3)).replace('{v}',num(n*vc,3)).replace('{c}',num(n*cc,3));ask(T('sellT'),note,T('sell'),()=>act('list_soul',{token_id:v.token_id,price:String(toYocto(n))},1n))});
-      row.append(inp,go);acts.appendChild(row);
-    }
-    btn(T('breakIt'),false,()=>askBreak(v));
-  })));
-}
-function askBuy(l){
-  const v=l.soul,half=Math.floor((v.age_secs+(Date.now()-(v._at||Date.now()))/1000)/2),dep=nearNum(v.deposit),gross=dep*(1-taxBps(half)/1e4),back=gross-svcOn(gross);
-  ask(T('buyT'),T('buyQ').replace('{p}',num(nearNum(l.price),3)).replace('{d}',num(dep,3)).replace('{a}',dayText(Math.floor(v.age_secs/gameDay()))).replace('{b}',dayText(Math.floor(half/gameDay()))).replace('{r}',num(back,3)),T('buyGo'),()=>act('buy_soul',{token_id:l.token_id,price:l.price},BigInt(l.price)+RECORD));
-}
-function askBreak(v){
-  const dep=nearNum(v.deposit),back=dep*(1-taxBps(v.age_secs+(Date.now()-(v._at||Date.now()))/1000)/1e4),tax=dep-back,svc=svcOn(back),row=$('txR');
-  busy(T('breakT'),T('breakQ').replace('{x}',num(back-svc,3)).replace('{y}',num(tax,3)).replace('{z}',svc?' '+T('svcNote').replace('{v}',num(svc,5)):''));
-  [1,2,3,4,5,0].forEach(i=>{const b=document.createElement('button');b.type='button';b.textContent=T('r'+i);b.addEventListener('click',()=>{idle();act('break_soul',{token_id:v.token_id,reason:i},1n)});row.appendChild(b)});
-  const stay=document.createElement('button');stay.type='button';stay.className='go';stay.textContent=T('stay');stay.addEventListener('click',idle);row.appendChild(stay);
-}
-async function drawVault(){
-  const box=$('vaultStats');if(!box)return;
-  const s=await view('get_state',{});
-  box.innerHTML='';
-  if(s)[[T('vaultNow'),num(nearNum(s.vault),3)+' NEAR'],[T('vaultDeposits'),num(nearNum(s.deposits),3)+' NEAR'],[T('vaultSouls'),num(s.souls_minted-s.souls_broken,0)],[T('vaultEarned'),num(tokNum(BigInt(s.total_supply)+BigInt(s.uncollected)+BigInt(s.burned)-BigInt(P().seed)),2)]].forEach(x=>{const d=document.createElement('div'),t=document.createElement('small'),b=document.createElement('b');t.textContent=x[0];b.textContent=x[1];d.append(t,b);box.appendChild(d)});
-  const row=document.createElement('div'),inp=document.createElement('input'),go=document.createElement('button');
-  row.className='feed';inp.type='number';inp.min='0.01';inp.step='0.01';inp.placeholder=T('feedP');inp.setAttribute('aria-label',T('feedP'));
-  go.type='button';go.className='go';go.textContent=T('feedGo');
-  go.addEventListener('click',()=>{const n=parseFloat(inp.value);if(!(n>=.01))return;if(!me()){connectWallet();return}ask(T('feedT'),T('feedQ').replace('{x}',num(n,3)),T('feedGo'),()=>act('feed_vault',{},toYocto(n)))});
-  row.append(inp,go);box.appendChild(row);
-}
-async function drawBook(){
-  const box=$('book');if(!box)return;
-  const b=await view('get_exit_book',{});
-  box.innerHTML='';
-  if(!b||!b.broken_by_reason.some(x=>x>0)){const p=document.createElement('p');p.className='note';p.textContent=T('bookEmpty');box.appendChild(p);return}
-  const wall=(title,rows)=>{const d=document.createElement('div'),h=document.createElement('h3'),u=document.createElement('ul');d.className='wall';h.textContent=title;rows.forEach(r=>{const li=document.createElement('li'),t=document.createElement('span'),n=document.createElement('b');t.textContent=r[0];n.textContent=r[1];li.append(t,n);u.appendChild(li)});d.append(h,u);box.appendChild(d)};
-  wall(T('bookWhy'),[1,2,3,4,5,0].map(i=>[T('r'+i),b.broken_by_reason[i]]));
-  wall(T('bookWhen'),b.broken_by_days.map((n,i)=>[T('d'+i),n]));
-  wall(T('bookWho'),b.born_by_layer.map((n,i)=>[T('k'+i),T('bookOf').replace('{b}',b.broken_by_layer[i]).replace('{n}',n)]));
-}
-function drawOnchain(){
-  const box=$('onchain');box.hidden=false;box.innerHTML='';
-  if(!crossing||!crossing.soul){box.hidden=true;return}
-  const s=crossing.soul,b=document.createElement('b'),p=document.createElement('p');
-  b.textContent=T('soulN').replace('{n}',s.token_id);
-  p.textContent=T('onchainP').replace('{x}',num(nearNum(s.deposit),3));
-  box.append(b,p);
-  $('again').textContent=T(viewing&&viewing.owner!==me()?'viewGo':'toMarket');
-}
-
-// Walking for real
-async function enterNow(){
-  const who=me();
-  try{
-    busy(T('txEnter'),T('txWork'));
-    await send('enter_gate',{},BigInt(P().entry_fee));
-    const h=await waitFor(async()=>{const x=await view('get_holder',{account_id:who});return x&&x.ticket?x:null},20,700);
-    idle();
-    if(!h)return;
-    crossing={entered:h.ticket.entered,soul:null};
-    begin(Math.max(0,Math.min(DUR-1,chainNow()-h.ticket.entered)));
-  }catch(e){txFailed(e,enterNow)}
-}
-// No wallet, no bridge: open the wallet list, and once a wallet is in, go on to the entry.
-let wantWalk=false;
-async function startClick(){
-  const who=me();
-  if(!who){wantWalk=true;chainInit().then(()=>connectWallet()).then(()=>{if(wantWalk&&me()){wantWalk=false;startClick()}}).catch(e=>console.warn('wallet',e));return}
-  try{
-    busy(T('txEnter'),'');
-    const h=await view('get_holder',{account_id:who});
-    idle();
-    if(!h||!h.ticket){ask(T('enterT'),T('enterQ'),T('enterGo'),enterNow);return}
-    if(h.ticket.passed){$('mineBox').scrollIntoView({behavior:'smooth'});return}
-    crossing={entered:h.ticket.entered,soul:null};
-    begin(Math.max(0,Math.min(DUR-1,chainNow()-h.ticket.entered)));
-  }catch(e){txFailed(e,startClick)}
-}
-function packRun(){
-  M=measure();M.title=M.titleEn;
-  M.seals=[C.generous>0,C.glyphOk>0,C.resisted>0,C.forkHard>0,C.bloomed>0,C.balance>0,C.lightCarried>0&&!C.overheld];
-  try{sessionStorage.setItem('sabir-run',JSON.stringify({M,C,Q,t:S.t,skipped:S.skipped,skipT:S.skipT,REC:Object.assign({},REC,{a:Array.from(REC.a)})}))}catch(e){}
-  return toB64(SOULS.encodeSketch(M));
-}
-async function crossNow(skip){
-  try{
-    const sketch=packRun();
-    busy(T('txCross'),T('txWork'));
-    if(!skip){const w=crossing.entered+DUR+2-chainNow();if(w>0&&SPEED===1)await new Promise(r=>setTimeout(r,w*1000))}
-    const toll=skip?tollAt(chainNow()-crossing.entered):0;
-    await send('pass_gate',{sketch},skip?toYocto(toll+.01):0n);
-    await crossed(skip);
-  }catch(e){
-    if(skip){S.skipped=false;S.skipT=null;phase='walk';txFailed(e)}
-    else txFailed(e,()=>crossNow(false));
-  }
-}
-async function crossed(skip){
-  const who=me();
-  const got=await waitFor(async()=>(await mySouls()).find(s=>s.crossed_by===who)||null,20,700);
-  idle();
-  crossing.soul=got;
-  if(got)S.seed=got.seed;
-  try{sessionStorage.removeItem('sabir-run')}catch(e){}
-  if(skip){S.skipped=false;S.skipT=null;phase='walk';doSkip()}else toConfess();
-}
-function arrive(){if(!crossing){toConfess();return}phase='sign';crossNow(false)}
-function payGoClick(){
-  if(!crossing){doSkip();return}
-  if(phase!=='walk')return;
-  closePay();S.skipped=true;S.skipT=Math.floor(S.t);phase='sign';crossNow(true);
-}
-async function chainStart(){
-  try{await chainInit()}catch(e){console.warn('wallet',e);return}
-  drawWallet();
-  if(VIEW){openSoul(VIEW);return}
-  const who=me();let run=null;
-  try{run=JSON.parse(sessionStorage.getItem('sabir-run'))}catch(e){}
-  if(!run||!who)return;
-  const h=await view('get_holder',{account_id:who});
-  if(!h||!h.ticket||!h.ticket.passed)return;
-  // Back from a wallet that left the page: finish the crossing that was waiting for it.
-  Object.assign(C,run.C);Object.assign(Q,run.Q);Object.assign(REC,run.REC,{a:Float32Array.from(run.REC.a)});
-  S.t=run.t;S.skipped=run.skipped;S.skipT=run.skipT;M=run.M;
-  crossing={entered:h.ticket.entered,soul:null};
-  document.body.classList.add('playing');phase='sign';
-  await crossed(false);
-}
-let wallData=null;
-function drawWalls(){
-  if(!wallData)return;
-  const short=nm;
-  $('w1').innerHTML=wallData.filter(e=>e.kind==='skip').slice(0,6).map(e=>`<li>${T('wallSkip').replace('{w}',short(e.who)).replace('{t}',e.detail).replace('{x}',money(Number(e.near)/1e24))}</li>`).join('');
-  $('w2').innerHTML=wallData.filter(e=>e.kind==='wait').slice(0,6).map(e=>`<li>${T('wallWait').replace('{w}',short(e.who))}</li>`).join('');
-}
-function loadWalls(){if(wallData){drawWalls();return}view('get_log',{limit:30}).then(d=>{if(d){wallData=d.slice().reverse();drawWalls()}})}
-
+const DUSME=f=>f<0?0:f<2.2?-4.2*f*f:-20.33-20.33*(u=>u-u*u/2)(Math.min(1,(f-2.2)/1.1));
+function payGoClick(){doSkip()}
 if(DEV)document.body.classList.add('dev');
-if(DEV)window.__bridge={SOULS,get connector(){return selector},get crossing(){return crossing},REC,Q,QSLOTS,get curQ(){return curQ},audioTest,S,C,begin,tick,measure,closeTrial,byId,TRIALS,doSkip,get phase(){return phase},get cur(){return cur},confessAnswer(v){const b=[...$('choices').querySelectorAll('button')][v?1:0];if(b)b.click()}};
 applyLang();
-if(DEV&&qs.has('nohero'))document.querySelector('.hero').style.display='none';
-if(DEV&&qs.get('end')){
-  const b=qs.get('end')==='builder';
-  Object.assign(C,b?{generous:1,glyphOk:1,resisted:1,forkHard:1,bloomed:1,balance:1,lightCarried:1,selfPatient:1,selfBrave:1,selfHonest:1,decSum:12,decN:2}:{selfPatient:1,selfBrave:1,selfHonest:1});
-  S.skipped=!b;S.skipT=b?null:41;S.seed='end-'+qs.get('end');
-  document.body.classList.add('playing');phase='weigh';M=measure();S.wt=9;showResult();
-}
-else if(STARTAT!==null)begin(STARTAT);
-if(!FRONT)chainStart();
-setInterval(()=>{document.querySelectorAll('[data-live]').forEach(x=>{const age=+x.dataset.age+(Date.now()-x.dataset.at)/1000,b=taxBps(age);x.textContent=x.dataset.live==='tax'?pct(b):x.dataset.live==='break'?num((g=>g-svcOn(g))(+x.dataset.dep*(1-b/1e4)),3)+' NEAR':dayText(Math.max(0,Math.ceil((+P().full_patience_secs-age)/gameDay())))});if(bridgeEnd&&chainNow()>=bridgeEnd)return;document.querySelectorAll('.earn').forEach(x=>{x.textContent=num(+x.dataset.e+(Date.now()-x.dataset.at)/(gameDay()*1000),5)});document.querySelectorAll('[data-collect]').forEach(x=>{x.textContent=T('collect').replace('{x}',num(+x.dataset.collect+(Date.now()-x.dataset.at)/(gameDay()*1000),4))})},1000);
-let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}if(hiddenAt&&Date.now()-hiddenAt>60000&&phase!=='walk'&&chainUp)chainUp.then(()=>refreshChain()).catch(()=>{});hiddenAt=0});
+if(STARTAT!==null)begin(STARTAT);
 requestAnimationFrame(frame);
 })();
 </script>
